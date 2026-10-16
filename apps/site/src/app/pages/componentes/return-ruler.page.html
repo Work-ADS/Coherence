@@ -1,0 +1,87 @@
+<site-doc-page-shell
+  title="Return Ruler"
+  overline="COMPONENTS"
+  description="La regla de rentabilidad responde a una pregunta: ¿qué rentabilidad necesita el plan y lo exigente que es? Una regla horizontal en cuatro tramos de dificultad con dos marcas: la necesaria (línea continua) y la actual (línea discontinua)."
+  componentName="return-ruler"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Return Ruler</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Full</span> — cabe en un cajón estrecho: regla de 0 a 10 %, marcas con nombre encima, tramos nombrados debajo.</li>
+    <li><span class="use-cases__label">Compact</span> — para huecos estrechos: etiqueta, cifra, chip del tramo y una regla fina.</li>
+    <li><span class="use-cases__label">Rango</span> — con <code>showRange</code>, la cartera actual de pesimista a optimista como un corchete bajo la regla.</li>
+    <li><span class="use-cases__label">Umbrales</span> — son de Afi, no un estándar de mercado: no los presentes así al cliente.</li>
+  </ul>
+
+  <div slot="controls" class="controls">
+    <div class="control-group">
+      <span class="control-group__label">Variant</span>
+      <afi-segmented-control [options]="variantOptions" [(value)]="variant" size="sm" ariaLabel="Variante" />
+    </div>
+    <div class="control-group">
+      <span class="control-group__label">Necesaria</span>
+      <afi-segmented-control [options]="requiredOptions" [(value)]="requiredKey" size="sm" ariaLabel="Rentabilidad necesaria" />
+    </div>
+    <div class="control-group">
+      <span class="control-group__label">Rango</span>
+      <afi-segmented-control [options]="rangeOptions" [(value)]="rangeMode" size="sm" ariaLabel="Rango de escenarios" />
+    </div>
+  </div>
+
+  <div slot="preview" class="preview">
+    <div class="preview__block">
+      <afi-return-ruler
+        [variant]="variant()"
+        [required]="num(requiredKey())"
+        [actual]="2.4"
+        [range]="[1.2, 3.6]"
+        [showRange]="rangeMode() === 'on'"
+        label="Rentabilidad necesaria"
+      />
+    </div>
+    <div class="preview__block">
+      <p class="preview__title">Marcas casi juntas (los rótulos se separan)</p>
+      <afi-return-ruler [required]="4.6" [actual]="4.4" />
+    </div>
+    <div class="preview__block">
+      <p class="preview__title">Cerca del borde</p>
+      <afi-return-ruler [required]="9.8" [actual]="0.2" />
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>El visual entero es una sola imagen (<code>role="img"</code>) con una frase: «Necesaria 4,6 %, actual 2,4 %, tramo exigente de 4 a 7 %». Se cambia con <code>ariaLabel</code>.</li>
+      <li>Todo lo de dentro (rótulos, leyenda, marcas) está oculto a la tecnología asistiva; el rango de escenarios no se describe.</li>
+      <li>Las marcas se distinguen por el trazo (continua o discontinua), no solo por el color; los tramos son una secuencia, no un veredicto, así que no usan verde ni rojo.</li>
+      <li>Una <code>note</code>, si se pasa, queda como texto legible.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Pasa <code>bands</code> si los umbrales o los nombres cambian.</li>
+          <li>Usa <code>compact</code> donde la regla completa no cabe.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No pintes los tramos con los roles de signo: la dificultad no es un veredicto.</li>
+          <li>No presentes los umbrales como un estándar de mercado.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

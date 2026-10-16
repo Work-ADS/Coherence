@@ -197,3 +197,5 @@ export { FigureStripComponent } from './src/figure-strip';
 export type { FigureStripItem } from './src/figure-strip';
 export { SummaryPanelComponent } from './src/summary-panel';
 export type { SummaryPanelItem } from './src/summary-panel';
+export { ReturnRulerComponent, bandIndexOf } from './src/return-ruler';
+export type { ReturnRulerBand, ReturnRulerVariant } from './src/return-ruler';

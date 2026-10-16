@@ -56,4 +56,5 @@ export const componentes_routes: Routes = [
   { path: 'sparkline', loadComponent: () => import('./sparkline.page').then(m => m.SparklinePage) },
   { path: 'figure-strip', loadComponent: () => import('./figure-strip.page').then(m => m.FigureStripPage) },
   { path: 'summary-panel', loadComponent: () => import('./summary-panel.page').then(m => m.SummaryPanelPage) },
+  { path: 'return-ruler', loadComponent: () => import('./return-ruler.page').then(m => m.ReturnRulerPage) },
 ];

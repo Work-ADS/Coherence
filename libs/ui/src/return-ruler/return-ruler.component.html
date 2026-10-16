@@ -1,0 +1,99 @@
+<div class="afi-rr__viz" #viz role="img" [attr.aria-label]="sentence()">
+  <div class="afi-rr__inner" aria-hidden="true">
+    @if (isCompact()) {
+      @if (label()) {
+        <span class="afi-rr__label">{{ label() }}</span>
+      }
+      <div class="afi-rr__head">
+        @if (hasReq()) {
+          <span class="afi-rr__figure">{{ fmt(required()) }}</span>
+        }
+        @if (band(); as b) {
+          <span [class]="'afi-rr__chip afi-rr__chip--' + tone(bandIdx())">{{ b.label }}</span>
+        }
+      </div>
+      <div class="afi-rr__row afi-rr__slim">
+        <ng-container *ngTemplateOutlet="strip" />
+        <ng-container *ngTemplateOutlet="marksTpl" />
+      </div>
+      <div class="afi-rr__ends">
+        <span>{{ ticks()[0]?.text }}</span>
+        <span>{{ ticks()[ticks().length - 1]?.text }}</span>
+      </div>
+      @if (hasAct() || hasReq()) {
+        <div class="afi-rr__legend">
+          @if (hasAct()) {
+            <span class="afi-rr__li"><span class="afi-rr__sw afi-rr__sw--actual"></span>{{ actualLabel() }}<b>{{ fmt(actual()) }}</b></span>
+          }
+          @if (hasReq()) {
+            <span class="afi-rr__li"><span class="afi-rr__sw afi-rr__sw--required"></span>{{ requiredLabel() }}</span>
+          }
+        </div>
+      }
+    } @else {
+      @if (hasAct() || hasReq()) {
+        <div class="afi-rr__row afi-rr__marklabels">
+          @if (hasAct()) {
+            <span class="afi-rr__ml" data-label-group="mark" data-label="actual" [attr.data-x]="labelX(actual()!)" [style]="labelStyle('mark', 'actual', actual()!)">{{ actualLabel() }}<b>{{ fmt(actual()) }}</b></span>
+          }
+          @if (hasReq()) {
+            <span class="afi-rr__ml" data-label-group="mark" data-label="required" [attr.data-x]="labelX(required())" [style]="labelStyle('mark', 'required', required())">{{ requiredLabel() }}<b>{{ fmt(required()) }}</b></span>
+          }
+        </div>
+      }
+      <div class="afi-rr__row afi-rr__strip">
+        <ng-container *ngTemplateOutlet="strip" />
+        <ng-container *ngTemplateOutlet="marksTpl" />
+      </div>
+      @if (rangeBracket(); as br) {
+        <div class="afi-rr__row afi-rr__rangerow">
+          <span class="afi-rr__bracket" [style.left.%]="br.left" [style.width.%]="br.width"></span>
+        </div>
+        <div class="afi-rr__row afi-rr__rangelabels">
+          <span class="afi-rr__ml" data-label-group="range" data-label="low" [attr.data-x]="labelX(range()![0])" [style]="labelStyle('range', 'low', range()![0])">{{ rangeNames()[0] }}<b>{{ fmt(range()![0]) }}</b></span>
+          <span class="afi-rr__ml" data-label-group="range" data-label="high" [attr.data-x]="labelX(range()![1])" [style]="labelStyle('range', 'high', range()![1])">{{ rangeNames()[1] }}<b>{{ fmt(range()![1]) }}</b></span>
+        </div>
+      }
+      <div class="afi-rr__row afi-rr__ticks">
+        @for (t of ticks(); track $index) {
+          <span class="afi-rr__tick" [style.left]="t.end ? 'calc(' + t.left + '% - var(--dimension-0-25))' : t.left + '%'"></span>
+          @if (t.show) {
+            <span class="afi-rr__ticklabel" [class.afi-rr__ticklabel--start]="t.start" [class.afi-rr__ticklabel--end]="t.end" [style.left.%]="t.left">{{ t.text }}</span>
+          }
+        }
+      </div>
+      <div class="afi-rr__bandlabels" [style.grid-template-columns]="gridColumns()">
+        @for (b of bandShapes(); track $index) {
+          <span class="afi-rr__bl" [class.afi-rr__bl--on]="b.isCurrent">
+            <span class="afi-rr__bl-name">{{ b.name }}</span>
+            <span class="afi-rr__bl-range">{{ b.range }}</span>
+          </span>
+        }
+      </div>
+    }
+  </div>
+</div>
+@if (note()) {
+  <p class="afi-rr__note">{{ note() }}</p>
+}
+
+<ng-template #strip>
+  @for (b of bandShapes(); track $index) {
+    <span
+      [class]="'afi-rr__band afi-rr__band--' + b.tone + (b.on ? ' afi-rr__band--on' : '')"
+      [style.left.%]="b.left"
+      [style.width.%]="b.width"
+    ></span>
+  }
+</ng-template>
+
+<ng-template #marksTpl>
+  <div class="afi-rr__marks">
+    @if (marks().actual; as left) {
+      <span class="afi-rr__mark afi-rr__mark--actual" [style.left]="left"></span>
+    }
+    @if (marks().required; as left) {
+      <span class="afi-rr__mark afi-rr__mark--required" [style.left]="left"></span>
+    }
+  </div>
+</ng-template>

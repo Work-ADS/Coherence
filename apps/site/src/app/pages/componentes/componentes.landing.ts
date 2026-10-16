@@ -56,6 +56,7 @@ export class ComponentesLandingPage {
     { slug: 'sparkline', name: 'Sparkline', description: 'Barras o línea del tamaño de una celda' },
     { slug: 'figure-strip', name: 'FigureStrip', description: '2–4 cifras unidas con veredicto y fijado' },
     { slug: 'summary-panel', name: 'SummaryPanel', description: 'Resumen de página con referencia y evidencia' },
+    { slug: 'return-ruler', name: 'ReturnRuler', description: 'Rentabilidad necesaria en cuatro tramos' },
     { slug: 'shell', name: 'Shell', description: '5 tipos via @switch dispatcher' },
   ];
 }

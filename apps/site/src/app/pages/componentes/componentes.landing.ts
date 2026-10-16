@@ -58,6 +58,9 @@ export class ComponentesLandingPage {
     { slug: 'summary-panel', name: 'SummaryPanel', description: 'Resumen de página con referencia y evidencia' },
     { slug: 'return-ruler', name: 'ReturnRuler', description: 'Rentabilidad necesaria en cuatro tramos' },
     { slug: 'data-section', name: 'DataSection', description: 'Caja de datos: cabecera, cifras, cuerpo, detalle' },
+    { slug: 'value-field', name: 'ValueField', description: 'Cifra de solo lectura con anatomía de campo' },
+    { slug: 'field-reveal', name: 'FieldReveal', description: 'Guía discontinua con los campos que abre una elección' },
+    { slug: 'expandable-check-row', name: 'ExpandableCheckRow', description: 'Fila con casilla que se expande a sus ajustes' },
     { slug: 'shell', name: 'Shell', description: '5 tipos via @switch dispatcher' },
   ];
 }

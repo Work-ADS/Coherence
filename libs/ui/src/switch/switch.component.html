@@ -7,6 +7,8 @@
     [attr.aria-label]="!label() ? ariaLabel() : null"
     [attr.aria-labelledby]="label() ? labelTextId : null"
     [attr.aria-describedby]="describedBy()"
+    [attr.aria-expanded]="hasReveal() ? checked() : null"
+    [attr.aria-controls]="hasReveal() ? revealId : null"
     [disabled]="disabled()"
     [class]="trackClasses()"
     (click)="onToggle()"
@@ -30,3 +32,8 @@
     </span>
   }
 </label>
+@if (revealTpl(); as tpl) {
+  <afi-field-reveal [open]="checked()" [inset]="revealInset()" [label]="label()" [attr.id]="revealId">
+    <ng-container [ngTemplateOutlet]="tpl" />
+  </afi-field-reveal>
+}

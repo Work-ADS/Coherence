@@ -58,4 +58,7 @@ export const componentes_routes: Routes = [
   { path: 'summary-panel', loadComponent: () => import('./summary-panel.page').then(m => m.SummaryPanelPage) },
   { path: 'return-ruler', loadComponent: () => import('./return-ruler.page').then(m => m.ReturnRulerPage) },
   { path: 'data-section', loadComponent: () => import('./data-section.page').then(m => m.DataSectionPage) },
+  { path: 'value-field', loadComponent: () => import('./value-field.page').then(m => m.ValueFieldPage) },
+  { path: 'field-reveal', loadComponent: () => import('./field-reveal.page').then(m => m.FieldRevealPage) },
+  { path: 'expandable-check-row', loadComponent: () => import('./expandable-check-row.page').then(m => m.ExpandableCheckRowPage) },
 ];

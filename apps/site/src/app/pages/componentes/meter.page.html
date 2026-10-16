@@ -1,0 +1,98 @@
+<site-doc-page-shell
+  title="Meter"
+  overline="COMPONENTS"
+  description="Medidor en línea para una cantidad frente a un rango conocido: cobertura de una necesidad, avance de una sección del plan. Pista de 8 px, cifra legible y texto de apoyo opcional."
+  componentName="meter"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Meter</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Cobertura</span> — qué parte de una necesidad está cubierta («410.000 € de 500.000 €»).</li>
+    <li><span class="use-cases__label">Avance</span> — cuánto de una sección del plan está completo.</li>
+    <li><span class="use-cases__label">Escenarios</span> — una fila por escenario, misma escala y misma referencia; la fila en foco con <code>tone="data"</code> y <code>strong</code>, el resto <code>muted</code>.</li>
+    <li><span class="use-cases__label">No es</span> — una tarea en curso (carga), una comparación de series (gráfico) ni un estado sin cantidad (badge).</li>
+  </ul>
+
+  <div slot="controls" class="controls">
+    <div class="control-group">
+      <span class="control-group__label">Tone</span>
+      <afi-segmented-control [options]="toneOptions" [(value)]="tone" size="sm" ariaLabel="Tono del medidor" />
+    </div>
+    <div class="control-group">
+      <span class="control-group__label">Valor</span>
+      <afi-segmented-control [options]="valueOptions" [(value)]="valueKey" size="sm" ariaLabel="Valor del medidor" />
+    </div>
+  </div>
+
+  <div slot="preview" class="preview">
+    <div class="preview__block">
+      <afi-meter
+        label="Necesidad cubierta"
+        [value]="num(valueKey())"
+        [figure]="valueKey() + ' %'"
+        [tone]="tone()"
+        meta="410.000 € de 500.000 € previstos hasta 2040."
+      />
+    </div>
+
+    <div class="preview__block">
+      <p class="preview__title">Escenarios, escala compartida y referencia</p>
+      @for (s of scenarios; track s.name; let last = $last) {
+        <afi-meter
+          [label]="s.name"
+          [value]="s.value"
+          [min]="0"
+          [max]="scenarioMax"
+          [figure]="s.figure"
+          [delta]="s.delta"
+          [tone]="s.name === 'Medio' ? 'data' : 'muted'"
+          [strong]="s.name === 'Medio'"
+          [reference]="reference"
+          referenceLabel="Ingreso anual medio actual: 84.000 €"
+          [referenceLegend]="last"
+          [meta]="s.meta"
+        />
+      }
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>La pista es <code>role="meter"</code> con <code>aria-valuemin</code>, <code>aria-valuemax</code> y <code>aria-valuenow</code>. La etiqueta la nombra; sin etiqueta visible, pasa <code>ariaLabel</code>. El texto de apoyo se enlaza con <code>aria-describedby</code>.</li>
+      <li>La cifra es el valor leído (<code>aria-valuetext</code>) y su copia visual se oculta a la tecnología asistiva, de modo que se lee una sola vez. Con <code>delta</code> se lee «96.300 €, +12.300 €».</li>
+      <li>El relleno se limita a la pista, pero <code>aria-valuenow</code> lleva el valor real: 120 % se anuncia como 120 con la barra llena.</li>
+      <li>El color nunca lleva el valor por sí solo: la cifra siempre acompaña. El relleno mantiene 3:1 contra la pista en claro y en oscuro.</li>
+      <li>La referencia es una marca decorativa; su texto (<code>referenceLabel</code>) se lee como descripción.</li>
+      <li>Con movimiento reducido, el relleno no se anima.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Elige el tono según el veredicto del producto para ese valor.</li>
+          <li>Muestra siempre la cifra cuando el número importe.</li>
+          <li>En escenarios, usa la misma escala (<code>min</code> y <code>max</code>) en todas las filas.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No derives el tono del número dentro del componente.</li>
+          <li>No pintes la diferencia (<code>delta</code>) en verde o rojo: es texto gris.</li>
+          <li>No lo uses para una tarea en curso ni para comparar series.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

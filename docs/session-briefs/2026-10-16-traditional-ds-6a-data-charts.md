@@ -24,7 +24,7 @@ Create the zip's data components that `libs/ui` does not have: Meter, RankedBars
 
 | Slice | Branch | Scope | Status |
 |---|---|---|---|
-| **6a-1** | `traditional-ds-6a-1-marks` | Meter, RankedBars, Sparkline, `--meter-fill-*` tokens, three doc pages. | in progress |
+| **6a-1** | `traditional-ds-6a-1-marks` | Meter, RankedBars, Sparkline, `--meter-fill-*` tokens, three doc pages. | done 2026-10-16 |
 | 6a-2 | `traditional-ds-6a-2-figures` | FigureStrip and SummaryPanel (shared status chip), `--summary-*` tokens, doc pages. | planned |
 | 6a-3 | `traditional-ds-6a-3-return-ruler` | ReturnRuler full and compact, bands, range, one-sentence `role=img`. | planned |
 | 6a-4 | `traditional-ds-6a-4-data-section` | DataSection frame and slots, legend swatch kinds, Gráfico/Tabla toggle, `appearance: compact`, `detail`, `readout` side placement. | planned |
@@ -50,3 +50,11 @@ Plan gate before each slice. Full AGENTS.md read order plus `data-viz-skill.md`,
 ## Findings from the session
 
 - **2026-10-16, planning.** Branch cut from Azure `main` (PR 53980 verified in `origin-afi/main` with `git merge-base --is-ancestor`). Plan approved by Richard at the gate: slices 6a-1 to 6a-4, chart separate.
+- **6a-1 done 2026-10-16** on `traditional-ds-6a-1-marks`.
+  - **Built:** `afi-meter` (all zip props; node-valued `label`, `figure`, `meta` are strings here), `afi-ranked-bars`, `afi-sparkline` (bar and line, signed bars with zero baseline, cased objective line with a plate sized from the rendered text, container measuring). Three doc pages under `/componentes/` (meter, ranked-bars, sparkline) with the real components; routes and landing entries added. Sparkline gained an optional `ariaLabel` (zip hides it entirely); without it the strip is decorative.
+  - **Tokens** (`libs/tokens/components.scss`): METER block `--meter-track-height`, `--meter-fill-neutral/positive/caution/negative/data/muted`, dark overrides in the dark block. Replaces the zip's per-theme selectors.
+  - **Deviation from the zip:** RankedBars non-focused bars use `--meter-fill-muted`. The zip paints them `--chart-data-muted`, which equals `--control-track-background` in light (control-200), so the bar is invisible on its own track.
+  - **Verified in the browser (light, dark for Meter):** Meter `role=meter`, valuenow/valuetext (`96.300 €, +12.300 €`), labelledby, describedby (ref then meta), fill 82 %/66 %/80 %/94 %, track 8px, reference dashes and legend; RankedBars bar widths proportional (86 % for 1,2 M of 1,39 M), shortfall in the negative colour; Sparkline measured widths (96 and 416), bar and line, signed bars green and red, plate drawn; no console errors; `tsc` and `npm run build` green.
+  - **Bug found and fixed:** the trail rule outranked the sign rules, so signed bars drew grey.
+  - **Guardian:** REQUEST_CHANGES, fixed: `--meter-fill-neutral` and `--meter-fill-data` re-aliased in the dark block (nested dark themes), doc-page tables name primitives correctly and list every token read. Not changed, accepted: `--meter-fill-muted` points at a primitive (the file already does this; a semantic role can come later), `rx` on the label plate and `opacity` on the area are raw SVG literals.
+  - **Not verified:** the fill transition and reduced motion (the Browser pane freezes animations), ResizeObserver on a live resize, a screen reader pass, Sparkline and RankedBars in dark. The initial bundle shows a budget warning (1.13 MB against 1.10 MB) in `npm run build`; 5g reported only the Sarevi warning, so I could not tell whether it predates this branch.

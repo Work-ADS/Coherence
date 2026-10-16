@@ -51,6 +51,9 @@ export class ComponentesLandingPage {
     { slug: 'loading-overlay', name: 'LoadingOverlay', description: 'Spinner + line-reveal' },
     { slug: 'page-header', name: 'PageHeader', description: 'Chrome adaptativo con slots' },
     { slug: 'focus-field', name: 'FocusField', description: 'Salto a un campo con anillo visible' },
+    { slug: 'meter', name: 'Meter', description: 'Cobertura o avance en una pista de 8 px' },
+    { slug: 'ranked-bars', name: 'RankedBars', description: 'Desglose ordenado con barra por fila' },
+    { slug: 'sparkline', name: 'Sparkline', description: 'Barras o línea del tamaño de una celda' },
     { slug: 'shell', name: 'Shell', description: '5 tipos via @switch dispatcher' },
   ];
 }

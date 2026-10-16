@@ -1,0 +1,33 @@
+<svg
+  [attr.viewBox]="viewBox()"
+  [attr.height]="height()"
+  preserveAspectRatio="none"
+  [attr.role]="ariaLabel() ? 'img' : null"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-hidden]="ariaLabel() ? null : 'true'"
+>
+  @for (bar of bars(); track $index) {
+    <path [attr.class]="bar.cls" [attr.d]="bar.d" />
+  }
+  @if (linePath(); as line) {
+    <path class="afi-sparkline__area" [attr.d]="line.area" />
+    <path class="afi-sparkline__line" [attr.d]="line.line" />
+  }
+  @if (objectiveY(); as oy) {
+    <line class="afi-sparkline__goal-casing" x1="0" [attr.x2]="w()" [attr.y1]="oy" [attr.y2]="oy" />
+    <line class="afi-sparkline__goal" x1="0" [attr.x2]="w()" [attr.y1]="oy" [attr.y2]="oy" />
+    @if (goalLabel()) {
+      @if (plate(); as p) {
+        <rect
+          class="afi-sparkline__goal-plate"
+          x="0"
+          [attr.y]="p.y - 1"
+          [attr.width]="p.w + 8"
+          [attr.height]="p.h + 2"
+          rx="2"
+        />
+      }
+      <text #goalLabelEl class="afi-sparkline__goal-label" x="4" [attr.y]="labelY()">{{ goalLabel() }}</text>
+    }
+  }
+</svg>

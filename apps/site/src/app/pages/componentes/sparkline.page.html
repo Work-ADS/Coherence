@@ -1,0 +1,81 @@
+<site-doc-page-shell
+  title="Sparkline"
+  overline="COMPONENTS"
+  description="Figura del tamaño de una celda: barras o línea, sin ejes, sin leyenda y sin tooltip, con una línea de objetivo opcional rotulada sobre el propio trazado."
+  componentName="sparkline"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Sparkline</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Tendencia en una celda</span> — un trazo junto a una cifra en una tabla.</li>
+    <li><span class="use-cases__label">Evidencia de una cifra</span> — bajo una cifra de un resumen, como respaldo.</li>
+    <li><span class="use-cases__label">Si necesitas ejes, leyenda o tooltip</span> — usa un gráfico en un contenedor más ancho.</li>
+  </ul>
+
+  <div slot="controls" class="controls">
+    <div class="control-group">
+      <span class="control-group__label">Type</span>
+      <afi-segmented-control [options]="typeOptions" [(value)]="type" size="sm" ariaLabel="Tipo de sparkline" />
+    </div>
+  </div>
+
+  <div slot="preview" class="preview">
+    <div class="preview__block">
+      <p class="preview__title">En una celda (ancho fijo)</p>
+      <div class="preview__cell">
+        <afi-sparkline [data]="flows" [type]="type()" ariaLabel="Flujos de los últimos doce meses, al alza" />
+      </div>
+    </div>
+    <div class="preview__block">
+      <p class="preview__title">Con objetivo rotulado, ancho del contenedor</p>
+      <afi-sparkline
+        [data]="wealth"
+        [type]="type()"
+        [height]="96"
+        [objective]="1000"
+        goalLabel="Objetivo 1,00 M €"
+        ariaLabel="Patrimonio previsto frente al objetivo de 1,00 M €"
+      />
+    </div>
+    <div class="preview__block">
+      <p class="preview__title">Con signo: por debajo de cero, rojo, y línea base</p>
+      <afi-sparkline [data]="signed" [type]="type()" [height]="64" ariaLabel="Flujos netos con meses negativos" />
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>Sin <code>ariaLabel</code>, el trazo es decorativo y se oculta a la tecnología asistiva: la cifra o la tabla de al lado ya dice el dato.</li>
+      <li>Con <code>ariaLabel</code> es una imagen con una frase («Patrimonio previsto frente al objetivo de 1,00 M €»). Escribe el hecho, no «gráfico».</li>
+      <li>El signo se ve por el color (rol positivo y negativo) y por la línea base de cero; la cifra o la tabla acompañan, nunca el color solo.</li>
+      <li>La línea de objetivo lleva un ribete claro bajo la tinta oscura para leerse sobre barras y sobre huecos.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Rotula el objetivo (<code>goalLabel</code>) y deja unos 16 px de alto extra.</li>
+          <li>Úsalo donde un gráfico sería mobiliario alrededor de casi ningún dato.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No le pidas tooltip, ejes ni leyenda: eso es un gráfico.</li>
+          <li>No pintes la línea de objetivo según un veredicto: es anotación.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

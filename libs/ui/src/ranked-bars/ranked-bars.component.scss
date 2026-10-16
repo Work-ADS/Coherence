@@ -1,0 +1,67 @@
+// afi-ranked-bars — label, value and a proportional bar per row. The track is
+// the Meter track (full radius, control track surface).
+
+:host {
+  display: block;
+  min-inline-size: 0;
+  font-family: var(--font-family-sans);
+}
+
+.afi-ranked-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-inline-size: 0;
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2xs) var(--space-sm);
+    font: var(--type-body-sm-400);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-primary-default);
+  }
+
+  &__label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    color: var(--foreground-secondary-default);
+  }
+
+  &__value {
+    font: var(--type-body-sm-600);
+    text-align: end;
+
+    &--negative {
+      color: var(--chart-value-negative-label);
+    }
+  }
+
+  &__track {
+    grid-column: 1 / -1;
+    block-size: var(--meter-track-height);
+    border-radius: var(--radius-full);
+    background: var(--control-track-background);
+    overflow: hidden;
+  }
+
+  &__bar {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    // Not --chart-data-muted: in light that is the track colour itself, so the bar
+    // vanished. The comparison grey is the Meter's muted fill (3.9:1 on the track).
+    background: var(--meter-fill-muted);
+
+    &--negative {
+      background: var(--chart-value-negative);
+    }
+  }
+
+  &__row--focus &__bar:not(&__bar--negative) {
+    background: var(--chart-data-primary);
+  }
+}

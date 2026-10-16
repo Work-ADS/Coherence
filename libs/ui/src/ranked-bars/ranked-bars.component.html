@@ -1,0 +1,15 @@
+<ul class="afi-ranked-bars" [attr.aria-label]="ariaLabel()">
+  @for (row of rows(); track row.key) {
+    <li class="afi-ranked-bars__row" [class.afi-ranked-bars__row--focus]="row.focus">
+      <span class="afi-ranked-bars__label">{{ row.label }}</span>
+      <span class="afi-ranked-bars__value" [class.afi-ranked-bars__value--negative]="row.negative">{{ row.text }}</span>
+      <span class="afi-ranked-bars__track" aria-hidden="true">
+        <i
+          class="afi-ranked-bars__bar"
+          [class.afi-ranked-bars__bar--negative]="row.negative"
+          [style.width.%]="row.width"
+        ></i>
+      </span>
+    </li>
+  }
+</ul>

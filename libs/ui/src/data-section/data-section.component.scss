@@ -1,0 +1,211 @@
+// afi-data-section — one framed box, rows split by hairlines, no cards inside.
+// Rows that hold nothing carry [hidden]; the first row that draws takes no
+// hairline above it (--first).
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.afi-data-section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  background: var(--surface-default);
+  border: var(--border-width-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-section);
+  color: var(--foreground-primary-default);
+
+  &__row {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--space-md) var(--space-lg);
+    border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+
+    &--first {
+      border-block-start: 0;
+      padding-block-start: var(--dimension-5);
+    }
+
+    // The answer sits flush under the header, no rule.
+    &--answer {
+      border-block-start: 0;
+      padding-block-start: 0;
+    }
+
+    // The figures row is the only full-bleed row. Where it touches the rounded
+    // edge it is clipped at the inner radius (frame radius minus its hairline).
+    &--figures {
+      padding: 0;
+
+      &.afi-data-section__row--first {
+        border-start-start-radius: calc(var(--radius-section) - var(--border-width-hairline));
+        border-start-end-radius: calc(var(--radius-section) - var(--border-width-hairline));
+        overflow: clip;
+      }
+    }
+  }
+
+  // A title-only header draws no hairline under it: the title sits on the next row.
+  :host(.afi-data-section--head-bare) &__head + &__row {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+
+    // No context line: the title centres on the filter and action row.
+    &--single {
+      align-items: center;
+    }
+  }
+
+  &__heading {
+    min-inline-size: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font: var(--type-section);
+    color: var(--foreground-primary-default);
+  }
+
+  &__context {
+    margin: var(--dimension-0-5) 0 0;
+    font: var(--type-body-sm-400);
+    color: var(--foreground-tertiary-default);
+  }
+
+  // min and max width: a one-row control bar in the filters can shrink to the section.
+  &__tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  &__answer {
+    margin: 0;
+    max-inline-size: 84ch;
+    font: var(--type-body-md-400);
+    color: var(--foreground-secondary-default);
+    text-wrap: pretty;
+  }
+
+  &__bodyhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-block-end: var(--space-xs);
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--dimension-1-5);
+    }
+
+    // With a trailing note the legend takes the row so the note can reach its end.
+    &--trailing {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+  }
+
+  &__swatch {
+    flex: none;
+    inline-size: var(--dimension-2-5);
+    block-size: var(--dimension-2-5);
+    border-radius: var(--dimension-0-5);
+  }
+
+  // Line and reference swatches: a short piece of the mark (colour, width, dash).
+  &__swatch-svg {
+    flex: none;
+    display: block;
+    inline-size: var(--dimension-4);
+    overflow: visible;
+  }
+
+  &__legend-trailing {
+    display: block;
+    margin: 0 0 0 auto;
+    max-inline-size: 100%;
+    text-align: end;
+    text-wrap: pretty;
+  }
+
+  &__toggle {
+    margin-inline-start: auto;
+  }
+
+  &__detail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-md) var(--dimension-10);
+
+    > * {
+      min-inline-size: 0;
+    }
+  }
+
+  &__footer,
+  &__row--footer {
+    font: var(--type-body-sm-400);
+    color: var(--foreground-tertiary-default);
+    text-wrap: pretty;
+  }
+}
+
+// Compact (narrow drawer): no frame, corners, background, padding or row
+// hairlines. The title takes the chart panel label style.
+:host(.afi-data-section--compact) .afi-data-section {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+:host(.afi-data-section--compact) .afi-data-section__row {
+  padding: 0;
+  border-block-start: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+:host(.afi-data-section--compact) .afi-data-section__row + .afi-data-section__row {
+  margin-block-start: var(--space-xs);
+}
+
+:host(.afi-data-section--compact) .afi-data-section__head + .afi-data-section__row {
+  margin-block-start: var(--space-2xs);
+}
+
+:host(.afi-data-section--compact) .afi-data-section__title {
+  font: var(--type-body-md-500);
+  color: var(--foreground-secondary-default);
+}

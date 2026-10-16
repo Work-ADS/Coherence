@@ -1,0 +1,9 @@
+@if (title(); as t) {
+  @switch (level()) {
+    @case (3) { <h3 class="afi-data-section-detail__title">{{ t }}</h3> }
+    @case (4) { <h4 class="afi-data-section-detail__title">{{ t }}</h4> }
+    @case (5) { <h5 class="afi-data-section-detail__title">{{ t }}</h5> }
+    @default { <h6 class="afi-data-section-detail__title">{{ t }}</h6> }
+  }
+}
+<ng-content />

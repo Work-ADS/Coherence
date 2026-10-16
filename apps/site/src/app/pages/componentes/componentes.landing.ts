@@ -57,6 +57,7 @@ export class ComponentesLandingPage {
     { slug: 'figure-strip', name: 'FigureStrip', description: '2–4 cifras unidas con veredicto y fijado' },
     { slug: 'summary-panel', name: 'SummaryPanel', description: 'Resumen de página con referencia y evidencia' },
     { slug: 'return-ruler', name: 'ReturnRuler', description: 'Rentabilidad necesaria en cuatro tramos' },
+    { slug: 'data-section', name: 'DataSection', description: 'Caja de datos: cabecera, cifras, cuerpo, detalle' },
     { slug: 'shell', name: 'Shell', description: '5 tipos via @switch dispatcher' },
   ];
 }

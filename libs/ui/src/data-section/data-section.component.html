@@ -1,0 +1,93 @@
+<section class="afi-data-section" [attr.aria-labelledby]="title() && !ariaLabel() ? 'afi-data-section-title' : null" [attr.aria-label]="ariaLabel()">
+  <div class="afi-data-section__row afi-data-section__head" [hidden]="!showHead()" [class.afi-data-section__row--first]="firstRow() === 'head'" [class.afi-data-section__head--single]="!context()">
+    <div class="afi-data-section__heading">
+      @if (title(); as t) {
+        @switch (headingLevel()) {
+          @case (1) { <h1 id="afi-data-section-title" class="afi-data-section__title">{{ t }}</h1> }
+          @case (3) { <h3 id="afi-data-section-title" class="afi-data-section__title">{{ t }}</h3> }
+          @case (4) { <h4 id="afi-data-section-title" class="afi-data-section__title">{{ t }}</h4> }
+          @case (5) { <h5 id="afi-data-section-title" class="afi-data-section__title">{{ t }}</h5> }
+          @default { <h2 id="afi-data-section-title" class="afi-data-section__title">{{ t }}</h2> }
+        }
+      }
+      @if (context(); as c) {
+        <p class="afi-data-section__context">{{ c }}</p>
+      }
+    </div>
+    <div class="afi-data-section__tools" role="group" aria-label="Filtros">
+      <ng-content select="[slot=filters]" />
+      <ng-content select="[slot=action]" />
+    </div>
+  </div>
+
+  <div class="afi-data-section__row afi-data-section__row--answer" [hidden]="!showAnswer()" [class.afi-data-section__row--first]="firstRow() === 'answer'">
+    <p class="afi-data-section__answer"><ng-content select="[slot=answer]" /></p>
+  </div>
+
+  <div class="afi-data-section__row afi-data-section__row--figures" [hidden]="!showFigures()" [class.afi-data-section__row--first]="firstRow() === 'figures'"><ng-content select="[slot=figures]" /></div>
+
+  <div class="afi-data-section__row afi-data-section__row--body" [hidden]="!showBody()" [class.afi-data-section__row--first]="firstRow() === 'body'">
+    @if (hasBodyHead()) {
+      <div class="afi-data-section__bodyhead">
+        @if (legend() !== null || legendTrailing()) {
+          <ul class="afi-data-section__legend" [class.afi-data-section__legend--trailing]="legendTrailing()">
+            @for (item of legendItems(); track item.key) {
+              <li [attr.data-legend-kind]="item.swatch.kind">
+                @if (item.swatch.kind === 'fill') {
+                  <i class="afi-data-section__swatch" aria-hidden="true" [style.background]="item.swatch.color"></i>
+                } @else {
+                  <svg
+                    class="afi-data-section__swatch-svg"
+                    [attr.data-swatch-shape]="item.swatch.shape"
+                    [attr.width]="swatchWidth"
+                    [attr.height]="item.swatch.h"
+                    [attr.viewBox]="item.swatch.viewBox"
+                    aria-hidden="true"
+                  >
+                    <line
+                      [attr.x1]="item.swatch.x1"
+                      [attr.x2]="item.swatch.x2"
+                      [attr.y1]="item.swatch.h / 2"
+                      [attr.y2]="item.swatch.h / 2"
+                      [attr.stroke]="item.swatch.color"
+                      [attr.stroke-width]="item.swatch.w"
+                      [attr.stroke-dasharray]="item.swatch.dash"
+                      [attr.stroke-linecap]="item.swatch.kind === 'reference' ? 'butt' : 'round'"
+                    />
+                    @switch (item.swatch.shape) {
+                      @case ('circle') { <circle [attr.cx]="item.swatch.cx" [attr.cy]="item.swatch.cy" [attr.r]="item.swatch.r" [attr.fill]="item.swatch.color" /> }
+                      @case ('square') { <rect [attr.x]="item.swatch.square.x" [attr.y]="item.swatch.square.y" [attr.width]="item.swatch.square.size" [attr.height]="item.swatch.square.size" [attr.fill]="item.swatch.color" /> }
+                      @case ('triangle') { <path [attr.d]="item.swatch.triangle" stroke-linejoin="round" [attr.fill]="item.swatch.color" /> }
+                    }
+                  </svg>
+                }
+                {{ item.label }}
+              </li>
+            }
+            @if (legendTrailing(); as note) {
+              <li class="afi-data-section__legend-trailing">{{ note }}</li>
+            }
+          </ul>
+        }
+        @if (hasToggle()) {
+          <div class="afi-data-section__toggle">
+            <afi-segmented-control
+              size="sm"
+              [options]="viewOptions()"
+              [value]="view()!"
+              (valueChange)="view.set($event)"
+              [ariaLabel]="viewLabel()"
+            />
+          </div>
+        }
+      </div>
+    }
+    <ng-content />
+  </div>
+
+  <div class="afi-data-section__row afi-data-section__row--detail" [hidden]="!showDetail()" [class.afi-data-section__row--first]="firstRow() === 'detail'" [attr.aria-live]="detailLive() ? 'polite' : null">
+    <div class="afi-data-section__detail"><ng-content select="[slot=detail]" /></div>
+  </div>
+
+  <div class="afi-data-section__row afi-data-section__row--footer" [hidden]="!showFooter()" [class.afi-data-section__row--first]="firstRow() === 'footer'"><ng-content select="[slot=footer]" /></div>
+</section>

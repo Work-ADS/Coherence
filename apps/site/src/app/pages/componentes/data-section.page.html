@@ -1,0 +1,113 @@
+<site-doc-page-shell
+  title="Data Section"
+  overline="COMPONENTS"
+  description="La sección de datos como un solo componente: una caja con marco, filas separadas por líneas finas y nunca tarjetas dentro. Cabecera, respuesta, cifras, cuerpo (gráfico o tabla), detalle y supuestos; cada hueco es opcional y un hueco vacío no dibuja fila."
+  componentName="data-section"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Data Section</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Una sección de datos de una página</span> — el título dice qué es; la respuesta, el resultado en una frase.</li>
+    <li><span class="use-cases__label">Gráfico o tabla</span> — con <code>view</code> aparece el selector Gráfico/Tabla a la derecha de la leyenda.</li>
+    <li><span class="use-cases__label">Compact</span> — sin marco, para el cajón estrecho bajo un panel de gráfico.</li>
+    <li><span class="use-cases__label">Aún no</span> — el panel lateral de lectura junto al gráfico se añade en su propia entrega.</li>
+  </ul>
+
+  <div slot="controls" class="controls">
+    <div class="control-group">
+      <span class="control-group__label">Appearance</span>
+      <afi-segmented-control [options]="appearanceOptions" [(value)]="appearance" size="sm" ariaLabel="Aspecto de la sección" />
+    </div>
+  </div>
+
+  <div slot="preview" class="preview">
+    <div class="preview__block" [class.preview__drawer]="appearance() === 'compact'">
+      <afi-data-section
+        [appearance]="appearance()"
+        title="Análisis de evolución prevista"
+        context="Valor presente (€ de 2026)"
+        [legend]="legend"
+        legendTrailing="Cobertura: 92 % del objetivo"
+        [(view)]="view"
+      >
+        <afi-select
+          slot="filters"
+          size="sm"
+          [options]="scenarioOptions"
+          [value]="scenario()"
+          (valueChange)="scenario.set($event)"
+        />
+        <afi-icon-button slot="action" variant="outline" size="md" ariaLabel="Exportar">
+          <afi-icon name="download" />
+        </afi-icon-button>
+        <span slot="answer">El plan supera el objetivo en <b>188.620 €</b>, pero el patrimonio se agota a los <b>96 años</b>.</span>
+        <afi-figure-strip slot="figures" [items]="figures" [pinned]="pinned()" (pin)="pinned.set($event)" />
+
+        @if (view() === 'chart') {
+          <afi-chart-bar [data]="bars" title="Patrimonio por año" height="14rem" />
+        } @else {
+          <afi-table [columns]="columns" [rows]="rows" trackByKey="id" />
+        }
+
+        <afi-data-section-detail slot="detail" title="A los 67 años · 2045">
+          <afi-ranked-bars [items]="composition" ariaLabel="Composición del patrimonio" />
+        </afi-data-section-detail>
+        <afi-data-section-detail slot="detail" title="Hipótesis">
+          Inflación 2 % anual · rentabilidad 4 %.
+        </afi-data-section-detail>
+        <span slot="footer">Supuestos: inflación 2 % anual · rentabilidad 4 %.</span>
+      </afi-data-section>
+    </div>
+
+    <div class="preview__block">
+      <p class="preview__title">Solo título y cuerpo (los huecos vacíos no dibujan fila)</p>
+      <afi-data-section title="Composición del patrimonio">
+        <afi-ranked-bars [items]="composition" ariaLabel="Composición del patrimonio" />
+      </afi-data-section>
+    </div>
+
+    <div class="preview__block">
+      <p class="preview__title">Símbolos de leyenda: línea con su trazo y la marca de su serie</p>
+      <afi-data-section title="Escenarios" [legend]="lineLegend">
+        <span class="preview__title">(el cuerpo es un gráfico de líneas)</span>
+      </afi-data-section>
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>La sección es una región con nombre: el título (<code>headingLevel</code>, por defecto 2) la etiqueta; sin título, pasa <code>ariaLabel</code>. Los títulos de las columnas de detalle usan el nivel siguiente.</li>
+      <li>Filtros y acción forman un grupo con nombre «Filtros».</li>
+      <li>El detalle se anuncia con <code>aria-live="polite"</code> salvo que <code>detailLive</code> sea falso.</li>
+      <li>El selector Gráfico/Tabla es un grupo de radio con nombre («Mostrar como»).</li>
+      <li>Los símbolos de la leyenda son decorativos: la etiqueta siempre acompaña, y la línea de objetivo se distingue por su trazo.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Una sola acción de exportación; las demás van en la cabecera de la página.</li>
+          <li>Pasa <code>context</code> solo con la base o las unidades; no repitas los filtros.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No pongas la sección en una tarjeta ni tarjetas dentro de ella.</li>
+          <li>No uses el detalle para la lectura de un año de un gráfico: va en su tooltip.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

@@ -1,0 +1,28 @@
+// =============================================================================
+// data-section.page.scss
+// =============================================================================
+
+@use './_doc-page-shared' as *;
+
+.preview {
+  display: grid;
+  gap: var(--space-2xl);
+  inline-size: 100%;
+  padding: var(--space-xl);
+
+  &__block {
+    display: grid;
+    gap: var(--space-sm);
+    min-inline-size: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font: var(--type-body-sm-600);
+    color: var(--foreground-tertiary-default);
+  }
+
+  &__drawer {
+    max-inline-size: var(--dimension-112);
+  }
+}

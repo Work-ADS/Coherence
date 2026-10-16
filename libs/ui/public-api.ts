@@ -193,3 +193,7 @@ export { RankedBarsComponent } from './src/ranked-bars';
 export type { RankedBarsItem } from './src/ranked-bars';
 export { SparklineComponent } from './src/sparkline';
 export type { SparklineType } from './src/sparkline';
+export { FigureStripComponent } from './src/figure-strip';
+export type { FigureStripItem } from './src/figure-strip';
+export { SummaryPanelComponent } from './src/summary-panel';
+export type { SummaryPanelItem } from './src/summary-panel';

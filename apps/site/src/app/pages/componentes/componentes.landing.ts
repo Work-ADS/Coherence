@@ -54,6 +54,8 @@ export class ComponentesLandingPage {
     { slug: 'meter', name: 'Meter', description: 'Cobertura o avance en una pista de 8 px' },
     { slug: 'ranked-bars', name: 'RankedBars', description: 'Desglose ordenado con barra por fila' },
     { slug: 'sparkline', name: 'Sparkline', description: 'Barras o línea del tamaño de una celda' },
+    { slug: 'figure-strip', name: 'FigureStrip', description: '2–4 cifras unidas con veredicto y fijado' },
+    { slug: 'summary-panel', name: 'SummaryPanel', description: 'Resumen de página con referencia y evidencia' },
     { slug: 'shell', name: 'Shell', description: '5 tipos via @switch dispatcher' },
   ];
 }

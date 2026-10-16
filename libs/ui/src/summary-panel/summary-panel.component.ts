@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, TemplateRef, input } from '@angular/core';
 
-import { FigureStatusComponent, type FigureTone } from '../figure-strip/figure-status.component';
+import { FigureStatusComponent, type FigureTone } from '../figure-strip';
 
 export interface SummaryPanelItem {
   /** Short label above the value. */

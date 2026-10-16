@@ -205,3 +205,5 @@ export { ValueFieldComponent } from './src/value-field';
 export type { ValueFieldLayout } from './src/value-field';
 export { FieldRevealComponent } from './src/field-reveal';
 export { ExpandableCheckRowComponent } from './src/expandable-check-row';
+export { FormGridComponent, FormGridItemComponent } from './src/form-grid';
+export type { FormGridColumns, FormGridAs, FormGridSpan } from './src/form-grid';

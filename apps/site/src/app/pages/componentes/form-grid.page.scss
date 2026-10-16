@@ -1,0 +1,41 @@
+// =============================================================================
+// form-grid.page.scss
+// =============================================================================
+
+@use './_doc-page-shared' as *;
+
+.preview {
+  display: grid;
+  gap: var(--space-lg);
+  inline-size: 100%;
+  padding: var(--space-xl);
+
+  &__title {
+    margin: 0;
+    font: var(--type-body-sm-600);
+    color: var(--foreground-tertiary-default);
+  }
+}
+
+// The container the grid measures: the three widths pick one, two or three tracks.
+.frame {
+  inline-size: 100%;
+  min-inline-size: 0;
+
+  &--wide {
+    max-inline-size: var(--dimension-180);
+  }
+
+  &--medium {
+    max-inline-size: var(--dimension-120);
+  }
+
+  &--narrow {
+    max-inline-size: var(--dimension-80);
+  }
+}
+
+.footer-note {
+  font: var(--type-body-md-500);
+  color: var(--foreground-primary-default);
+}

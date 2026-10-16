@@ -1,0 +1,147 @@
+// afi-form-grid — the canonical responsive form layout. It measures its own
+// container, not the viewport, so a form inside a card, drawer, modal or
+// half-width panel collapses by itself.
+//
+// Steps (container width):
+//   from 588   three-up  (3 fields of 180 plus 2 gaps of 24)
+//   400 to 587 two-up
+//   under 400  one-up
+// `columns="2"` is two-up from 400 and one-up below.
+//
+// The sheet is unencapsulated on purpose (like icon-button): the grid places
+// the fields projected into it, which an emulated sheet cannot reach, and the
+// deep-selector ban rules out the alternative. Every selector is namespaced
+// `afi-form-grid`.
+
+afi-form-grid {
+  display: block;
+  container-type: inline-size;
+  font-family: var(--font-family-sans);
+}
+
+.afi-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  // Fields share a top edge: a hint or error under one field must not stretch
+  // its neighbours to match.
+  align-items: start;
+
+  &[data-columns='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // Trailing slot: one fixed column after the field tracks, for a repeater
+  // row's IconButton. A field that would land there starts the next row (the
+  // layout script marks it), so every row has the same tracks.
+  &[data-trailing] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--control-h-md);
+  }
+
+  &[data-trailing][data-columns='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) var(--control-h-md);
+  }
+
+  > afi-form-grid-item {
+    min-inline-size: 0;
+  }
+
+  > afi-form-grid-item[data-span='2'] {
+    grid-column-end: span 2;
+  }
+
+  > afi-form-grid-item[data-span='full'] {
+    grid-column: 1 / -1;
+  }
+
+  &[data-trailing] > afi-form-grid-item[data-span='full'] {
+    grid-column: 1 / -2;
+  }
+
+  // Longhand, so span and newRow compose.
+  > afi-form-grid-item[data-new-row] {
+    grid-column-start: 1;
+  }
+
+  // The trailing control (an icon button, or an item marked `trailing`) sits in
+  // the last column.
+  &[data-trailing] > [data-afi-form-grid-trail] {
+    grid-column: -2 / -1;
+    justify-self: center;
+  }
+
+  // A field that auto-placed into the slot starts the next row.
+  &[data-trailing] > [data-afi-form-grid-wrap] {
+    grid-column-start: 1;
+  }
+
+  // In a reveal the tracks come from the outer grid (set inline by the layout
+  // script), so the container steps do not decide spans there: data-tracks does.
+  &[data-nested] > afi-form-grid-item[data-span='2'] {
+    grid-column-end: span 2;
+  }
+
+  &[data-nested][data-tracks='1'] > afi-form-grid-item[data-span='2'] {
+    grid-column-end: auto;
+  }
+
+  // A control inside an item sits on the top of its line, so its margin is its offset.
+  > afi-form-grid-item > :is(afi-button, afi-icon-button, [data-afi-control]) {
+    vertical-align: top;
+  }
+}
+
+@container (max-width: 587.98px) {
+  .afi-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 399.98px) {
+  .afi-form-grid,
+  .afi-form-grid[data-columns='2'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // One track: a span is meaningless and would overflow the grid.
+  .afi-form-grid > afi-form-grid-item[data-span='2'] {
+    grid-column-end: auto;
+  }
+}
+
+// Trailing steps sit one trailing column plus a gap (68) above the plain steps.
+@container (max-width: 655.98px) {
+  .afi-form-grid[data-trailing] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) var(--control-h-md);
+  }
+}
+
+@container (max-width: 467.98px) {
+  .afi-form-grid[data-trailing],
+  .afi-form-grid[data-trailing][data-columns='2'] {
+    grid-template-columns: minmax(0, 1fr) var(--control-h-md);
+  }
+
+  .afi-form-grid[data-trailing] > afi-form-grid-item[data-span='2'] {
+    grid-column-end: auto;
+  }
+}
+
+.afi-form-grid__footer {
+  margin-block-start: var(--space-md);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// as="section": a section stack, not a grid. Its children (a grid, a list, a
+// notice) are spaced by --space-lg.
+.afi-form-grid-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-inline-size: 0;
+}

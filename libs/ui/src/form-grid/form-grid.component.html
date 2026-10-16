@@ -1,0 +1,15 @@
+@if (layout() === 'section') {
+  <section class="afi-form-grid-section" [attr.aria-label]="label()">
+    <ng-content />
+  </section>
+} @else {
+  <div
+    #grid
+    class="afi-form-grid"
+    [attr.data-columns]="columns() === 2 ? '2' : null"
+    [attr.data-trailing]="trailing() ? '' : null"
+  >
+    <ng-content />
+  </div>
+  <div class="afi-form-grid__footer"><ng-content select="[slot=footer]" /></div>
+}

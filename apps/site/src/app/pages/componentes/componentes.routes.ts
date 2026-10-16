@@ -51,4 +51,7 @@ export const componentes_routes: Routes = [
   { path: 'nav-item', loadComponent: () => import('./nav-item.page').then(m => m.NavItemPage) },
   { path: 'badge', loadComponent: () => import('./badge.page').then(m => m.BadgePage) },
   { path: 'radio-group', loadComponent: () => import('./radio-group.page').then(m => m.RadioGroupPage) },
+  { path: 'meter', loadComponent: () => import('./meter.page').then(m => m.MeterPage) },
+  { path: 'ranked-bars', loadComponent: () => import('./ranked-bars.page').then(m => m.RankedBarsPage) },
+  { path: 'sparkline', loadComponent: () => import('./sparkline.page').then(m => m.SparklinePage) },
 ];

@@ -1,0 +1,138 @@
+// afi-meter — inline meter. Fills read the --meter-fill-* component tokens,
+// which carry the per-theme step (components.scss).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-inline-size: 0;
+  font-family: var(--font-family-sans);
+
+  --meter-reference-width: var(--dimension-0-5);
+}
+
+.afi-meter {
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-inline-size: 0;
+  }
+
+  &__label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font: var(--type-body-md-400);
+    color: var(--foreground-secondary-default);
+  }
+
+  // The row in focus: bold, primary-ink name.
+  :host(.afi-meter--strong) &__label {
+    font: var(--type-body-md-600);
+    color: var(--foreground-primary-default);
+  }
+
+  &__figure {
+    flex: none;
+    white-space: nowrap;
+    font: var(--type-body-md-600);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-primary-default);
+  }
+
+  // The difference beside the figure: plain grey text, never a sign colour.
+  &__value {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    white-space: nowrap;
+  }
+
+  &__delta {
+    font: var(--type-body-sm-400);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-tertiary-default);
+  }
+
+  // The reference marker lives outside the track, which clips its fill.
+  &__bar {
+    position: relative;
+  }
+
+  &__track {
+    position: relative;
+    block-size: var(--meter-track-height);
+    border-radius: var(--radius-full);
+    background: var(--control-track-background);
+    overflow: hidden;
+  }
+
+  &__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-radius: inherit;
+    background: var(--meter-fill-neutral);
+    transition: width var(--duration-base) var(--easing-standard);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  :host(.afi-meter--positive) &__fill { background: var(--meter-fill-positive); }
+  :host(.afi-meter--caution) &__fill  { background: var(--meter-fill-caution); }
+  :host(.afi-meter--negative) &__fill { background: var(--meter-fill-negative); }
+  :host(.afi-meter--data) &__fill     { background: var(--meter-fill-data); }
+  :host(.afi-meter--muted) &__fill    { background: var(--meter-fill-muted); }
+
+  // Dashed line, three pixels beyond the track top and bottom.
+  &__ref {
+    position: absolute;
+    inset-block: calc(-1 * var(--dimension-0-75));
+    inline-size: var(--meter-reference-width);
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--chart-annotation-ink) 0 var(--dimension-0-75),
+      transparent var(--dimension-0-75) calc(var(--dimension-0-75) + var(--dimension-0-5))
+    );
+  }
+
+  &__sr {
+    position: absolute;
+    inline-size: var(--dimension-0-25);
+    block-size: var(--dimension-0-25);
+    margin: calc(-1 * var(--dimension-0-25));
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &__meta {
+    margin: calc(var(--space-2xs) - var(--space-xs)) 0 0;
+    font: var(--type-body-sm-400);
+    color: var(--foreground-tertiary-default);
+    text-wrap: pretty;
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-block-start: var(--space-xs);
+    font: var(--type-body-sm-400);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-secondary-default);
+  }
+
+  &__legend-swatch {
+    flex: none;
+    inline-size: var(--dimension-4);
+    block-size: 0;
+    border-block-start: var(--dimension-0-5) dashed var(--chart-annotation-ink);
+  }
+}

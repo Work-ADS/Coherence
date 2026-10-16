@@ -1,0 +1,54 @@
+@if (label() || figure() !== null) {
+  <div class="afi-meter__head">
+    @if (label()) {
+      <span class="afi-meter__label" [id]="labelId">{{ label() }}</span>
+    }
+    @if (figure() !== null) {
+      @if (delta() !== null) {
+        <span class="afi-meter__value" [attr.aria-hidden]="valuetext() !== null ? 'true' : null">
+          <span class="afi-meter__figure">{{ figure() }}</span>
+          <span class="afi-meter__delta">{{ delta() }}</span>
+        </span>
+      } @else {
+        <span class="afi-meter__figure" [attr.aria-hidden]="valuetext() !== null ? 'true' : null">{{ figure() }}</span>
+      }
+    }
+  </div>
+}
+
+<div class="afi-meter__bar">
+  <div
+    class="afi-meter__track"
+    role="meter"
+    [attr.aria-valuemin]="min()"
+    [attr.aria-valuemax]="max()"
+    [attr.aria-valuenow]="numericValue()"
+    [attr.aria-valuetext]="valuetext()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="!ariaLabel() && label() ? labelId : null"
+    [attr.aria-describedby]="describedBy()"
+  >
+    <span class="afi-meter__fill" [style.width.%]="fillPct()"></span>
+  </div>
+  @if (hasReference()) {
+    <span
+      class="afi-meter__ref"
+      [style.left]="refLeft()"
+      [attr.title]="referenceLabel()"
+      aria-hidden="true"
+    ></span>
+    @if (referenceLabel()) {
+      <span class="afi-meter__sr" [id]="refId">{{ referenceLabel() }}</span>
+    }
+  }
+</div>
+
+@if (meta()) {
+  <p class="afi-meter__meta" [id]="metaId">{{ meta() }}</p>
+}
+
+@if (hasReference() && referenceLegend() && referenceLabel()) {
+  <div class="afi-meter__legend" aria-hidden="true">
+    <span class="afi-meter__legend-swatch"></span>{{ referenceLabel() }}
+  </div>
+}

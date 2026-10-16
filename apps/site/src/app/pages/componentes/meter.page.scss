@@ -1,0 +1,24 @@
+// =============================================================================
+// meter.page.scss
+// =============================================================================
+
+@use './_doc-page-shared' as *;
+
+.preview {
+  display: grid;
+  gap: var(--space-2xl);
+  inline-size: 100%;
+  max-inline-size: var(--dimension-120);
+  padding: var(--space-xl);
+
+  &__block {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  &__title {
+    margin: 0;
+    font: var(--type-body-sm-600);
+    color: var(--foreground-tertiary-default);
+  }
+}

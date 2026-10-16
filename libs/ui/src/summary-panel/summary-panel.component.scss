@@ -1,0 +1,77 @@
+// afi-summary-panel — page-top summary on a tinted surface. Font family and
+// line height are inherited, so it matches the page text.
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  background: var(--afi-summary-surface, var(--surface-subtle));
+  --surface-context: var(--afi-summary-surface, var(--surface-subtle));
+  border-radius: var(--radius-card);
+  padding: var(--space-lg) var(--dimension-7) var(--dimension-5);
+}
+
+.afi-summary-panel {
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--summary-item-min), 1fr));
+    gap: var(--space-lg) var(--dimension-10);
+    padding-block-end: var(--dimension-5);
+  }
+
+  &__label {
+    margin-block-end: var(--space-xs);
+    font-size: var(--summary-label-size);
+    font-weight: 500;
+    color: var(--summary-label-foreground);
+  }
+
+  &__figure {
+    font-size: var(--summary-figure-size);
+    font-weight: 400;
+    letter-spacing: var(--tracking-snug);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-brand-default);
+  }
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    block-size: var(--dimension-6-5);
+    padding: 0 var(--dimension-2-5);
+    border-radius: var(--radius-full);
+    background: var(--summary-pill-background);
+    color: var(--foreground-brand-default);
+    font-size: var(--summary-label-size);
+    font-weight: 600;
+  }
+
+  // The reference point under the figure: same anatomy as the FigureStrip line.
+  // Secondary ink, not tertiary: it sits on the tinted surface and has to hold AA there.
+  &__line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-xs);
+    margin-block-start: var(--space-xs);
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+    text-wrap: pretty;
+  }
+
+  // A Sparkline or a Meter, never wider than its column.
+  &__visual {
+    margin-block-start: var(--space-sm);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  &__footer {
+    border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+    padding-block-start: var(--space-md);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

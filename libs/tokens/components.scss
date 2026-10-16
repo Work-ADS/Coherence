@@ -421,6 +421,18 @@
   // The normal grey for the other rows of a comparison, next to one row in
   // data. 3.9:1 on the light track.
   --meter-fill-muted:      var(--color-afi-control-500);
+
+
+  // ===========================================================================
+  // SUMMARY PANEL — the page-top summary. Label and pill roles that no
+  // existing token carries; everything else reads shared space and type tokens.
+  // ===========================================================================
+
+  --summary-label-size:        13px;
+  --summary-figure-size:       30px;
+  --summary-item-min:          var(--dimension-50);    // 200px: auto-fit column minimum
+  --summary-label-foreground:  var(--color-afi-control-500);
+  --summary-pill-background:   var(--color-afi-azul-50);
 }
 
 
@@ -462,4 +474,7 @@
   --meter-fill-negative:   var(--chart-value-negative);
   // 5.9:1 on the dark track.
   --meter-fill-muted:      var(--color-afi-control-400);
+  // The dark secondary text and the soft info tint; pill text on it is 5.66:1.
+  --summary-label-foreground:  var(--foreground-secondary-default);
+  --summary-pill-background:   var(--feedback-info-background);
 }

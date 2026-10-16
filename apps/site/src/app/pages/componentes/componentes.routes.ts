@@ -54,4 +54,6 @@ export const componentes_routes: Routes = [
   { path: 'meter', loadComponent: () => import('./meter.page').then(m => m.MeterPage) },
   { path: 'ranked-bars', loadComponent: () => import('./ranked-bars.page').then(m => m.RankedBarsPage) },
   { path: 'sparkline', loadComponent: () => import('./sparkline.page').then(m => m.SparklinePage) },
+  { path: 'figure-strip', loadComponent: () => import('./figure-strip.page').then(m => m.FigureStripPage) },
+  { path: 'summary-panel', loadComponent: () => import('./summary-panel.page').then(m => m.SummaryPanelPage) },
 ];

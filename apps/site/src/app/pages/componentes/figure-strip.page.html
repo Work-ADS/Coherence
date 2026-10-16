@@ -1,0 +1,68 @@
+<site-doc-page-shell
+  title="Figure Strip"
+  overline="COMPONENTS"
+  description="De dos a cuatro cifras clave como celdas unidas en una fila: misma altura, divisores finos y sin marco propio. Se usa dentro de una sección de datos, entre sus líneas."
+  componentName="figure-strip"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Figure Strip</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Cifras de una sección de datos</span> — las cifras que resumen el gráfico de debajo.</li>
+    <li><span class="use-cases__label">Con veredicto</span> — un chip ✓ o ✕ con texto dice si la cifra cumple.</li>
+    <li><span class="use-cases__label">Con fijado</span> — una celda con <code>at</code> es un botón que fija el cuerpo de la sección en ese punto.</li>
+    <li><span class="use-cases__label">No es</span> — un conjunto de tarjetas de métrica ni un resumen de página (para eso, el panel de resumen).</li>
+  </ul>
+
+  <div slot="preview" class="preview">
+    <div class="preview__block">
+      <p class="preview__title">Cifras sin veredicto</p>
+      <div class="preview__section">
+        <afi-figure-strip [items]="plain" />
+      </div>
+    </div>
+    <div class="preview__block">
+      <p class="preview__title">Con veredicto y fijado (pulsa una celda)</p>
+      <div class="preview__section">
+        <afi-figure-strip [items]="verdicts" [pinned]="pinned()" (pin)="pinned.set($event)" />
+      </div>
+      <p class="preview__pinned">Punto fijado: {{ pinned() }}</p>
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>El conjunto es un grupo con nombre (<code>ariaLabel</code>, por defecto «Cifras clave»).</li>
+      <li>El chip lleva el veredicto en texto («Supera el objetivo»); la marca ✓ o ✕ es decorativa y el color nunca lo dice solo.</li>
+      <li>Una celda con <code>at</code> es un botón con <code>aria-pressed</code>; la pulsada lleva además un subrayado de 2 px.</li>
+      <li>Con un contenedor estrecho las celdas se apilan y los divisores pasan a horizontales; no hay desplazamiento horizontal.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>De dos a cuatro cifras ya formateadas.</li>
+          <li>Ponlo a sangre entre las líneas de la sección.</li>
+          <li>Sin chip antes que un chip neutro.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No lo metas en una tarjeta ni lo sustituyas por tarjetas de métrica sueltas.</li>
+          <li>No pases de cuatro cifras: es una tabla.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

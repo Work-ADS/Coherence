@@ -1,0 +1,74 @@
+<site-doc-page-shell
+  title="Summary Panel"
+  overline="COMPONENTS"
+  description="Resumen de dos a cuatro cifras clave en lo alto de una página, sobre una superficie teñida: etiqueta, cifra de marca o píldora, línea de referencia y un pie opcional."
+  componentName="summary-panel"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Summary Panel</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Resumen de página</span> — tipo, pensión anual y mensual en lo alto de Jubilación.</li>
+    <li><span class="use-cases__label">Dale un punto de referencia</span> — <code>meta</code> dice frente a qué se mide la cifra; <code>tone</code> y <code>status</code> añaden el veredicto.</li>
+    <li><span class="use-cases__label">Evidencia</span> — <code>visual</code> admite un Meter o un Sparkline bajo la línea, uno por cifra como mucho.</li>
+    <li><span class="use-cases__label">No es</span> — un contenido de tabla, de sección con marco ni de tarjeta. Dentro de una sección usa Figure Strip.</li>
+  </ul>
+
+  <div slot="preview" class="preview">
+    <div class="preview__block">
+      <p class="preview__title">Con píldora y pie</p>
+      <afi-summary-panel [items]="basic" [hasFooter]="true">
+        <span slot="footer">Ver otras opciones de jubilación</span>
+      </afi-summary-panel>
+    </div>
+    <div class="preview__block">
+      <p class="preview__title">Con referencia, veredicto y evidencia</p>
+      <afi-summary-panel [items]="withEvidence()" />
+    </div>
+  </div>
+
+  <ng-template #meterTpl>
+    <afi-meter [value]="72" ariaLabel="Tasa de sustitución" tone="data" />
+  </ng-template>
+  <ng-template #sparkTpl>
+    <afi-sparkline [data]="trend" [height]="32" ariaLabel="Patrimonio previsto, al alza hasta 1,39 M €" />
+  </ng-template>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>Etiqueta y cifra son texto; la píldora es solo una cifra con otro aspecto.</li>
+      <li>La línea de referencia usa tinta secundaria (no terciaria) para mantener contraste AA sobre la superficie teñida; la píldora en oscuro llega a 5,66:1.</li>
+      <li>El veredicto va en texto dentro del chip; la marca ✓ o ✕ es decorativa.</li>
+      <li>El visual (Meter o Sparkline) lleva su propio nombre accesible; no repite la cifra.</li>
+      <li>Las columnas se reparten solas (mínimo 200 px) y se apilan en pantallas estrechas.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Úsalo una vez, arriba de la página.</li>
+          <li>Pasa los valores ya formateados.</li>
+          <li>Da cada cifra un punto de comparación con <code>meta</code>.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No lo pongas dentro de una tabla, una sección con marco ni una tarjeta.</li>
+          <li>No pases de cuatro cifras ni uses la píldora para un número.</li>
+          <li>No pongas un segundo número como visual.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

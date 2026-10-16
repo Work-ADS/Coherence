@@ -1,0 +1,19 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--dimension-0-25) var(--space-xs);
+  border-radius: var(--radius-full);
+  font: var(--type-body-sm-600);
+  white-space: nowrap;
+}
+
+:host(.afi-figure-status--ok) {
+  color: var(--feedback-success-foreground);
+  background: var(--feedback-success-background);
+}
+
+:host(.afi-figure-status--problem) {
+  color: var(--feedback-error-foreground);
+  background: var(--feedback-error-background);
+}

@@ -25,7 +25,7 @@ Create the zip's data components that `libs/ui` does not have: Meter, RankedBars
 | Slice | Branch | Scope | Status |
 |---|---|---|---|
 | **6a-1** | `traditional-ds-6a-1-marks` | Meter, RankedBars, Sparkline, `--meter-fill-*` tokens, three doc pages. | done 2026-10-16 |
-| 6a-2 | `traditional-ds-6a-2-figures` | FigureStrip and SummaryPanel (shared status chip), `--summary-*` tokens, doc pages. | planned |
+| 6a-2 | `traditional-ds-6a-2-figures` | FigureStrip and SummaryPanel (shared status chip), `--summary-*` tokens, doc pages. | done 2026-10-16 |
 | 6a-3 | `traditional-ds-6a-3-return-ruler` | ReturnRuler full and compact, bands, range, one-sentence `role=img`. | planned |
 | 6a-4 | `traditional-ds-6a-4-data-section` | DataSection frame and slots, legend swatch kinds, Gráfico/Tabla toggle, `appearance: compact`, `detail`, `readout` side placement. | planned |
 | 6a-chart | own brief | `afi-chart` and ChartPanel. | not started |
@@ -58,3 +58,10 @@ Plan gate before each slice. Full AGENTS.md read order plus `data-viz-skill.md`,
   - **Bug found and fixed:** the trail rule outranked the sign rules, so signed bars drew grey.
   - **Guardian:** REQUEST_CHANGES, fixed: `--meter-fill-neutral` and `--meter-fill-data` re-aliased in the dark block (nested dark themes), doc-page tables name primitives correctly and list every token read. Not changed, accepted: `--meter-fill-muted` points at a primitive (the file already does this; a semantic role can come later), `rx` on the label plate and `opacity` on the area are raw SVG literals.
   - **Not verified:** the fill transition and reduced motion (the Browser pane freezes animations), ResizeObserver on a live resize, a screen reader pass, Sparkline and RankedBars in dark. The initial bundle shows a budget warning (1.13 MB against 1.10 MB) in `npm run build`; 5g reported only the Sarevi warning, so I could not tell whether it predates this branch.
+- **6a-1 merged** as Azure PR 53985; 6a-2 was cut from the 6a-1 branch while Azure still lagged, then rebased onto `origin-afi/main` before the push.
+- **6a-2 done 2026-10-16** on `traditional-ds-6a-2-figures`.
+  - **Built:** `afi-figure-strip` and `afi-summary-panel`, sharing an `afi-figure-status` chip (✓ ok / ✕ problem, text carries the verdict) that lives in `figure-strip/` and is not in the public API. Tokens: SUMMARY block in `components.scss` (`--summary-label-size`, `-figure-size`, `-item-min`, `-label-foreground`, `-pill-background`, dark overrides for the last two). Two doc pages, routes and landing entries.
+  - **API differences from the zip (Angular):** SummaryPanel `visual` is a `TemplateRef` (a node cannot sit in a data array); `footer` is projected into `[slot=footer]` with `hasFooter` to show the row; `surface` and `maxWidth` are CSS strings. FigureStrip pins with `(pin)` output and a `pinned` input; a cell with `at` is the toggle button. The narrow-width query is an unnamed `@container` on the host (`container-type: inline-size`), because the clean-code script exempts only that form.
+  - **Verified in the browser:** SummaryPanel figures 30px, pill, chips (✕ Déficit, ✓ Cubre el objetivo), a Meter and a Sparkline in `visual`, footer shown and hidden, three 232px columns; FigureStrip pin toggles `aria-pressed` and the 2px primary underline, group name «Cifras clave», cells stack and dividers turn horizontal when the container is 400px, dark chip colours resolve; no console errors; `tsc` and `npm run build` green.
+  - **Guardian:** REQUEST_CHANGES on the doc tables only (six wrong primitive names, missing rows); fixed. Tokens and SCSS passed. Accepted: `--summary-label-size` and `-figure-size` are raw lengths in `components.scss` (zip values); `--dimension-6-5` and `--dimension-2-5` are off the 4px grid (zip values).
+  - **Not verified:** a screen reader pass, keyboard walk of the pin buttons (focus ring), SummaryPanel in dark mode on screen, the footer disclosure with a real button.

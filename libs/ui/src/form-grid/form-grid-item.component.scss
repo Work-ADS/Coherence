@@ -1,0 +1,7 @@
+// afi-form-grid-item — a plain block. Span, new row and trailing placement are
+// decided by the grid's stylesheet (form-grid.component.scss).
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}

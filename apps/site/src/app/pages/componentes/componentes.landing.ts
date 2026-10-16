@@ -61,6 +61,7 @@ export class ComponentesLandingPage {
     { slug: 'value-field', name: 'ValueField', description: 'Cifra de solo lectura con anatomía de campo' },
     { slug: 'field-reveal', name: 'FieldReveal', description: 'Guía discontinua con los campos que abre una elección' },
     { slug: 'expandable-check-row', name: 'ExpandableCheckRow', description: 'Fila con casilla que se expande a sus ajustes' },
+    { slug: 'form-grid', name: 'FormGrid', description: 'Rejilla de formulario que mide su contenedor' },
     { slug: 'shell', name: 'Shell', description: '5 tipos via @switch dispatcher' },
   ];
 }

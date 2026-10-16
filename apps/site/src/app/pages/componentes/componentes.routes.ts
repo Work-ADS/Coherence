@@ -61,4 +61,5 @@ export const componentes_routes: Routes = [
   { path: 'value-field', loadComponent: () => import('./value-field.page').then(m => m.ValueFieldPage) },
   { path: 'field-reveal', loadComponent: () => import('./field-reveal.page').then(m => m.FieldRevealPage) },
   { path: 'expandable-check-row', loadComponent: () => import('./expandable-check-row.page').then(m => m.ExpandableCheckRowPage) },
+  { path: 'form-grid', loadComponent: () => import('./form-grid.page').then(m => m.FormGridPage) },
 ];

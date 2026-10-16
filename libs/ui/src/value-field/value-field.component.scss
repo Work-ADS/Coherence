@@ -1,0 +1,58 @@
+// afi-value-field — read-only figure with Input anatomy. Label above, then a
+// control-height row: no border, no background, no inline padding.
+
+:host {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  inline-size: 100%;
+  min-inline-size: 0;
+  font-family: var(--font-family-sans);
+}
+
+.afi-value-field {
+  &__label {
+    font: var(--type-body-md-400);
+    color: var(--foreground-secondary-default);
+  }
+
+  &__value {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    block-size: var(--control-h-md);
+    min-inline-size: 0;
+    padding: 0;
+    overflow: hidden;
+    font: var(--type-body-md-600);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-primary-default);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__hint {
+    font: var(--type-body-sm-400);
+    color: var(--foreground-tertiary-default);
+  }
+}
+
+// Inline: label and value on one control-height line, width = content.
+:host(.afi-value-field--inline) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xs);
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: var(--control-h-md);
+  box-sizing: border-box;
+
+  .afi-value-field__label {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .afi-value-field__value {
+    block-size: auto;
+  }
+}

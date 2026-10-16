@@ -1,0 +1,115 @@
+// afi-expandable-check-row — checkable, expandable row. Grid: checkbox
+// column / title and subtitle / value and actions. Below the grid, indented to
+// the text column: the collapsed summary or the off note. The expanded
+// settings start flush with the checkbox.
+
+@use '../styles/focus-ring-v1' as *;
+
+:host {
+  --xcr-check-size: var(--dimension-4-5);
+
+  display: block;
+  padding-block: var(--space-md);
+  border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+  font-family: var(--font-family-sans);
+}
+
+:host(.afi-xcr--first) {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.afi-xcr {
+  &__grid {
+    display: grid;
+    grid-template-columns: var(--xcr-check-size) minmax(0, 1fr) auto;
+    column-gap: var(--space-sm);
+    row-gap: var(--dimension-0-5);
+    align-items: baseline;
+  }
+
+  &__check {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    display: flex;
+  }
+
+  &__title {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 0;
+    font: var(--type-body-md-500);
+    color: var(--foreground-primary-default);
+  }
+
+  &__value {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    font: var(--type-body-md-500);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-primary-default);
+    white-space: nowrap;
+  }
+
+  &__sub {
+    grid-column: 2;
+    grid-row: 2;
+    min-inline-size: 0;
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+  }
+
+  &__end {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  &__below {
+    margin-block-start: var(--space-sm);
+    padding-inline-start: calc(var(--xcr-check-size) + var(--space-sm));
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+  }
+
+  &__summary {
+    display: block;
+    inline-size: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--static {
+      cursor: default;
+    }
+  }
+
+  &__extra {
+    font: var(--type-body-sm-500);
+    color: var(--foreground-primary-default);
+  }
+
+  &__summary + &__extra {
+    margin-block-start: var(--space-xs);
+  }
+
+  &__body {
+    margin-block-start: var(--space-lg);
+  }
+}

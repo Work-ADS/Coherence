@@ -201,3 +201,7 @@ export { ReturnRulerComponent, bandIndexOf } from './src/return-ruler';
 export type { ReturnRulerBand, ReturnRulerVariant } from './src/return-ruler';
 export { DataSectionComponent, DataSectionDetailComponent } from './src/data-section';
 export type { DataSectionLegendItem, DataSectionAppearance, DataSectionViewOption } from './src/data-section';
+export { ValueFieldComponent } from './src/value-field';
+export type { ValueFieldLayout } from './src/value-field';
+export { FieldRevealComponent } from './src/field-reveal';
+export { ExpandableCheckRowComponent } from './src/expandable-check-row';

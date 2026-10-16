@@ -1,0 +1,81 @@
+<site-doc-page-shell
+  title="FieldReveal"
+  overline="COMPONENTS"
+  description="Guía discontinua que agrupa los campos que abre una elección. Va justo debajo de un Select, un SegmentedControl o un RadioGroup; el Switch dibuja la misma línea con su plantilla #reveal."
+  componentName="field-reveal"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>FieldReveal</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Select o Segmented</span> — la opción elegida pide más campos («Cuenta ajena» pide años cotizados).</li>
+    <li><span class="use-cases__label">Switch</span> — al activarlo abre sus campos con la plantilla <code>#reveal</code>; la guía baja desde el centro del interruptor.</li>
+    <li><span class="use-cases__label">Anidado</span> — un reveal dentro de otro abierto se queda bajo la línea exterior: ni segunda línea ni segunda sangría.</li>
+    <li><span class="use-cases__label">No es</span> — un acordeón ni una sección con título: aquí los campos aparecen y desaparecen con la elección.</li>
+  </ul>
+
+  <div slot="preview" class="preview">
+    <div class="preview__col">
+      <afi-select label="Tipo de actividad" [options]="actividades" [value]="actividad()" (valueChange)="actividad.set($event)" />
+      <afi-field-reveal [open]="showActividad()" label="Detalle de la actividad">
+        <afi-input label="Años cotizados" suffix="años" [numeric]="true" value="12" />
+        <div class="preview__col">
+          <afi-segmented-control label="Previsión complementaria" [options]="prevision" [(value)]="previsionValue" />
+          <afi-field-reveal [open]="showAportacion()">
+            <afi-select label="Aportación" [options]="aportacion" value="empresa" />
+          </afi-field-reveal>
+        </div>
+      </afi-field-reveal>
+    </div>
+
+    <div class="preview__col">
+      <afi-switch label="Hay financiación asociada" [checked]="financiacion()" (checkedChange)="financiacion.set($event)">
+        <ng-template #reveal>
+          <afi-input label="Capital pendiente" suffix="€" [numeric]="true" value="182.000" />
+          <afi-switch label="Seguro vinculado" [checked]="seguro()" (checkedChange)="seguro.set($event)">
+            <ng-template #reveal>
+              <afi-input label="Prima anual" suffix="€" [numeric]="true" value="320" />
+            </ng-template>
+          </afi-switch>
+        </ng-template>
+      </afi-switch>
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>Abierto es un <code>role="group"</code> nombrado por <code>label</code>. Cerrado no dibuja nada: los campos se retiran, así que el foco nunca cae en campos ocultos.</li>
+      <li>El Switch con reveal lleva <code>aria-expanded</code> y <code>aria-controls</code> hacia el grupo; sin reveal es el mismo interruptor de siempre.</li>
+      <li>La guía es decorativa (<code>pointer-events: none</code>) y no lleva información: el vínculo entre elección y campos lo da el orden en el DOM.</li>
+      <li>Con movimiento reducido, los campos aparecen sin deslizar ni desvanecer.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Colócalo justo después del control, en la misma columna y sin hueco: aporta su propio espacio.</li>
+          <li>Envuelve un control anidado y su reveal en su propia columna.</li>
+          <li>Bajo un RadioGroup, pasa <code>inset</code> = 9 (centro del anillo).</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No pongas un segundo reveal con su línea dentro de uno abierto.</li>
+          <li>No lo uses para contenido que no depende de la elección.</li>
+          <li>No lo ocultes con CSS: ciérralo con <code>open</code> para retirar los campos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

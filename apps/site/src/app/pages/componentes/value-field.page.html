@@ -1,0 +1,73 @@
+<site-doc-page-shell
+  title="ValueField"
+  overline="COMPONENTS"
+  description="Cifra de solo lectura con la anatomía de un campo: etiqueta encima y una fila de altura de control con el valor en cifras tabulares. Sin borde ni fondo: se lee como dato, no como control."
+  componentName="value-field"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>ValueField</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Cifra calculada</span> — junto a campos editables de un formulario («Ingreso anual mínimo»).</li>
+    <li><span class="use-cases__label">Stacked</span> — en una rejilla de formulario, al lado de campos con etiqueta encima.</li>
+    <li><span class="use-cases__label">Inline</span> — en una fila con otros controles que no llevan etiqueta encima; ocupa lo que mide su contenido.</li>
+    <li><span class="use-cases__label">No es</span> — un campo editable (usa Input) ni un Input con borde que no se puede editar.</li>
+  </ul>
+
+  <div slot="controls" class="controls">
+    <div class="control-group">
+      <span class="control-group__label">Layout</span>
+      <afi-segmented-control [options]="layoutOptions" [(value)]="layout" size="sm" ariaLabel="Disposición del campo de valor" />
+    </div>
+  </div>
+
+  <div slot="preview" class="preview">
+    <div class="preview__row">
+      <afi-value-field label="Ingreso anual mínimo" value="38.400 €" hint="Calculado a partir de los gastos." [layout]="layout()" />
+    </div>
+
+    <p class="preview__title">Junto a campos, base común</p>
+    <div class="preview__grid">
+      <afi-input label="Gasto mensual" suffix="€" [numeric]="true" value="3.200" />
+      <afi-value-field label="Gasto anual" value="38.400 €" />
+      <afi-select label="Titular" [options]="titulares" value="mg" />
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>El campo es un <code>role="group"</code> nombrado por su etiqueta. El valor es texto plano: no recibe foco ni se anuncia como control.</li>
+      <li>La pista (<code>hint</code>) se enlaza con <code>aria-describedby</code>. En <code>layout="inline"</code> no hay línea de pista: el texto pasa a <code>title</code> y a la descripción accesible.</li>
+      <li>Sin etiqueta, el grupo no tiene nombre: da siempre <code>label</code> salvo que el contexto ya nombre la cifra.</li>
+      <li>La cifra usa números tabulares y se trunca con puntos suspensivos si no cabe.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Usa ValueField para toda cifra que el usuario no puede editar.</li>
+          <li>Colócalo en la misma fila que Input y Select: comparten base y altura.</li>
+          <li>Usa <code>inline</code> solo cuando nada más en la fila lleva etiqueta encima.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No dibujes un Input deshabilitado para mostrar un dato.</li>
+          <li>No añadas borde, fondo ni sangría: se leería como control.</li>
+          <li>No uses <code>stacked</code> fuera de una rejilla de campos con etiqueta.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

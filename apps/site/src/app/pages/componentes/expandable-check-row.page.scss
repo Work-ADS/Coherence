@@ -1,0 +1,13 @@
+// =============================================================================
+// expandable-check-row.page.scss
+// =============================================================================
+
+@use './_doc-page-shared' as *;
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: var(--dimension-120);
+  padding: var(--space-xl);
+}

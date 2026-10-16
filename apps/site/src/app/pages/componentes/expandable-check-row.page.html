@@ -1,0 +1,94 @@
+<site-doc-page-shell
+  title="ExpandableCheckRow"
+  overline="COMPONENTS"
+  description="Fila con casilla que se expande a su propia configuración («Generación de liquidez › Configurar»). Apílalas directamente en una columna y marca la primera con first."
+  componentName="expandable-check-row"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>ExpandableCheckRow</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Opciones con ajustes</span> — cada fila se incluye o no en una simulación y, si se incluye, tiene sus propios campos.</li>
+    <li><span class="use-cases__label">Desmarcada</span> — sin botón ni resumen; muestra <code>offNote</code>.</li>
+    <li><span class="use-cases__label">Marcada y plegada</span> — el resumen es un botón que abre la fila.</li>
+    <li><span class="use-cases__label">Sin ajustes</span> — sin plantilla <code>#body</code> no hay botón: la fila solo se marca.</li>
+  </ul>
+
+  <div slot="preview" class="preview">
+    <afi-expandable-check-row
+      [first]="true"
+      [(checked)]="venta"
+      [(expanded)]="ventaOpen"
+      title="Venta de inmueble"
+      value="180.000 €"
+      subtitle="Piso en Valencia"
+      summary="Venta en 2031 · gastos 6 %"
+      summaryExtra="Se usan 180.000 €"
+      checkboxLabel="Incluir en la simulación: Venta de inmueble"
+      offNote="No se incluye en el plan"
+    >
+      <afi-badge slot="meta" intent="info" size="sm">Año 2031</afi-badge>
+      <ng-template #body>
+        <afi-input label="Año de la venta" [numeric]="true" value="2031" />
+      </ng-template>
+    </afi-expandable-check-row>
+
+    <afi-expandable-check-row
+      [(checked)]="alquiler"
+      [(expanded)]="alquilerOpen"
+      title="Alquiler de la vivienda"
+      value="9.600 € al año"
+      subtitle="Apartamento en Madrid"
+      summary="Desde 2028 · subida del 2 %"
+      offNote="No se incluye en el plan"
+    >
+      <ng-template #body>
+        <afi-input label="Alquiler anual" suffix="€" [numeric]="true" value="9.600" />
+      </ng-template>
+    </afi-expandable-check-row>
+
+    <afi-expandable-check-row
+      [(checked)]="fija"
+      title="Pensión pública"
+      value="1.450 € al mes"
+      subtitle="Sin ajustes propios"
+    />
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>La casilla es un checkbox nativo con nombre propio: <code>checkboxLabel</code> o, si falta, el título.</li>
+      <li>El botón de abrir lleva <code>aria-expanded</code> y, abierto, <code>aria-controls</code> hacia los ajustes. El resumen es un botón real con anillo de foco y hace lo mismo.</li>
+      <li>Los ajustes solo se pintan con la fila marcada y abierta, así que el foco no cae en campos ocultos. Con <code>disabled</code> la fila es de solo lectura y no hay botón.</li>
+      <li><code>toggleOnRowClick</code> marca la casilla al pulsar el hueco de la fila, nunca sobre botones, resumen, meta, ajustes ni ningún control interior; la casilla sigue siendo la vía de teclado.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Apila las filas sin contenedor y pasa <code>first</code> en la primera.</li>
+          <li>Pon en <code>meta</code> como mucho un icono con tooltip y un Badge suave sm.</li>
+          <li>Resume los ajustes en una línea que se lea sin abrir la fila.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No metas una tarjeta dentro de cada fila.</li>
+          <li>No uses <code>toggleOnRowClick</code> si la fila lleva controles propios sin aislar.</li>
+          <li>No muestres resumen en una fila desmarcada: para eso está <code>offNote</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

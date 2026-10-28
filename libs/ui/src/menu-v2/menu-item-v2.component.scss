@@ -16,6 +16,8 @@
   gap: var(--dimension-2);
   inline-size: 100%;
   block-size: var(--height-component-md);
+  // Rows keep their height in a capped panel (select-v2): the panel scrolls, rows never squeeze.
+  flex-shrink: 0;
   padding-inline: var(--dimension-2);
   border: none;
   border-radius: var(--radius-md);

@@ -10,8 +10,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { FloatingPanel, onOverlayEscape } from '../floating-panel';
+import { closeWithMotion, openWithMotion } from '../motion-v2';
 import { KbdComponent } from '../kbd';
-import { TooltipPosition } from './tooltip.variants';
+import { TooltipAlign, TooltipPosition } from './tooltip.variants';
 
 let nextId = 0;
 
@@ -47,7 +48,19 @@ let nextId = 0;
 })
 export class TooltipComponent implements OnDestroy {
   readonly text = input.required<string>();
+  /** `auto` picks top, bottom, right or left, whichever fits, and stays inside the viewport. */
   readonly position = input<TooltipPosition>('bottom');
+
+  /** `start` anchors the bubble to the trigger's start edge instead of centring it. */
+  readonly align = input<TooltipAlign>('center');
+
+  /** Renders this word as the trigger, with a dotted underline (a definition) instead of projected content. */
+  readonly term = input<string>('');
+
+  /** A click on the trigger toggles the bubble pinned open (hover / focus can no longer close it);
+   *  Escape and a click outside close it. The trigger's `aria-expanded` is not set here: the
+   *  consumer's own control owns its semantics. */
+  readonly pinnable = input<boolean>(false);
   readonly disabled = input<boolean>(false);
 
   /** Keyboard shortcut keys to display via afi-kbd inside the tooltip. */
@@ -70,8 +83,12 @@ export class TooltipComponent implements OnDestroy {
   private readonly anchorEl = viewChild<ElementRef<HTMLElement>>('anchorEl');
   private readonly bubbleEl = viewChild<ElementRef<HTMLElement>>('bubbleEl');
 
+  /** Logical state: the pointer or focus is on the trigger, or the bubble is pinned. */
   private readonly visible = signal(false);
+  /** The bubble is on screen: true while open and while its exit plays. */
+  private readonly shown = signal(false);
   private readonly dismissed = signal(false);
+  private readonly pinned = signal(false);
   private showTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly floating = new FloatingPanel();
   private disposeEscape: (() => void) | null = null;
@@ -80,7 +97,7 @@ export class TooltipComponent implements OnDestroy {
 
   readonly popClass = computed(() => {
     const parts = ['tooltip__pop'];
-    if (this.visible()) parts.push('tooltip__pop--in');
+    if (this.shown()) parts.push('tooltip__pop--in');
     if (this.multiline()) parts.push('tooltip__pop--multiline');
     return parts.join(' ');
   });
@@ -95,8 +112,12 @@ export class TooltipComponent implements OnDestroy {
     afterRenderEffect(() => {
       const bubble = this.bubbleEl()?.nativeElement;
       const anchor = this.anchorEl()?.nativeElement;
-      if (this.visible() && bubble && anchor) {
-        this.floating.attach(bubble, anchor, { side: this.position(), align: 'center' });
+      if (this.shown() && bubble && anchor) {
+        this.floating.attach(bubble, anchor, {
+          side: this.resolveSide(bubble, anchor),
+          align: this.align() === 'start' ? 'start' : 'center',
+          onOutside: this.pinned() ? () => this.dismiss() : undefined,
+        });
         this.disposeEscape ??= onOverlayEscape(() => this.dismiss());
       } else {
         this.release();
@@ -119,11 +140,24 @@ export class TooltipComponent implements OnDestroy {
 
   onLeave(): void {
     this.clearTimer();
-    this.visible.set(false);
+    if (this.pinned()) return;
+    this.hide();
   }
 
   onClick(): void {
-    if (!this.openOnClick() || this.disabled()) return;
+    if (this.disabled()) return;
+    if (this.pinnable()) {
+      if (this.pinned()) {
+        this.dismiss();
+      } else {
+        this.dismissed.set(false);
+        this.clearTimer();
+        this.pinned.set(true);
+        this.show();
+      }
+      return;
+    }
+    if (!this.openOnClick()) return;
     this.dismissed.set(false);
     this.clearTimer();
     this.show();
@@ -132,11 +166,46 @@ export class TooltipComponent implements OnDestroy {
   private show(): void {
     if (this.disabled() || this.dismissed()) return;
     this.visible.set(true);
+    this.shown.set(true);
+    // Coming back while the exit plays reverses it from where it is (no jump).
+    void openWithMotion(this.bubbleEl()?.nativeElement);
   }
 
   private dismiss(): void {
+    this.pinned.set(false);
     this.dismissed.set(true);
+    this.hide();
+  }
+
+  /** Plays the exit (`pop`, `--mo-dur-exit`), then takes the bubble off screen. */
+  private hide(): void {
     this.visible.set(false);
+    const bubble = this.bubbleEl()?.nativeElement;
+    if (!this.shown()) return;
+    void closeWithMotion(bubble, {
+      kind: 'pop',
+      onDone: () => {
+        if (!this.visible()) this.shown.set(false);
+      },
+    });
+  }
+
+  /** `auto`: the first of top, bottom, right, left whose bubble fits the viewport, else the roomiest. */
+  private resolveSide(bubble: HTMLElement, anchor: HTMLElement): Exclude<TooltipPosition, 'auto'> {
+    const side = this.position();
+    if (side !== 'auto') return side;
+    const a = anchor.getBoundingClientRect();
+    const p = bubble.getBoundingClientRect();
+    const cs = getComputedStyle(bubble);
+    const gapY = parseFloat(cs.marginTop) || 0;
+    const gapX = parseFloat(cs.marginLeft) || 0;
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    if (a.top - gapY - p.height >= 0) return 'top';
+    if (a.bottom + gapY + p.height <= vh) return 'bottom';
+    if (a.right + gapX + p.width <= vw) return 'right';
+    if (a.left - gapX - p.width >= 0) return 'left';
+    return 'bottom';
   }
 
   private clearTimer(): void {

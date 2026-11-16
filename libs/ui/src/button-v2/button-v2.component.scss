@@ -1,11 +1,12 @@
 // afi-button-v2 — identity v2 (foundations-modern tokens only).
 //
-// Layering mirrors the Figma anatomy (Button set 2383:5319):
-//   host background-color = variable-bound base fill (transitions on hover)
-//   ::before (z-index -1)  = face gradient overlay, under the content
-//   ::after  (over content)= effect-style layer: raised / pressed inner shadows
-// Effect-style values live in libs/tokens/foundations-modern/component-button.scss
-// because they cannot be Figma variables (and raw values are banned here).
+// FLAT: no sheen, no raised/pressed depth. Layering:
+//   host background-color = variable-bound base fill (transitions on hover/press)
+//   ::after (over content) = the neutral outline for the secondary variant only
+//                            (--button-raised-neutral / --button-pressed-secondary;
+//                            every other variant resolves to `none`).
+// States are pure base-fill swaps. Values live in
+// libs/tokens/foundations-modern/component-button.scss.
 //
 // Touch targets: all sizes are dense-desktop opt-outs per accessibility.md —
 // heights follow --height-component-* (below the AAA target). Consumers on
@@ -22,7 +23,7 @@
   border: none;
   cursor: pointer;
   white-space: nowrap;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control, var(--radius-md));
   font-family: var(--font-family-primary);
   font-size: var(--type-button-size);
   font-weight: var(--type-button-weight);
@@ -32,18 +33,7 @@
     background-color var(--motion-duration-fast) var(--motion-easing-standard),
     color var(--motion-duration-fast) var(--motion-easing-standard);
 
-  // Face gradient — sits above the host background, below the label/icons.
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
-  }
-
-  // Effect-style layer — Figma draws raised/pressed shadows above the content.
+  // Outline layer — drawn above the content; empty for every variant except secondary.
   &::after {
     content: '';
     position: absolute;
@@ -53,25 +43,8 @@
     transition: box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
-  // Press nudge — the label + icons sink one hairline step (--dimension-0-25)
-  // into the surface on press, pairing with the inset pressed shadow so the
-  // button reads as physically depressed. Container-first would move the whole
-  // box; here we deliberately move only the content for the "inset" feel
-  // Richard specified. Pseudo-elements (::before/::after) are not children, so
-  // they stay put. NB: `> *` is scoped to this component's content attribute
-  // under Emulated encapsulation, so it only reaches template-owned children —
-  // which is why the icons live in `.btn-v2__icon` wrappers (below) rather than
-  // projecting as bare slotted siblings that the nudge would miss.
-  & > * {
-    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
-  }
-
-  &:active:not(:disabled) > * {
-    transform: translateY(var(--dimension-0-25));
-  }
-
-  // Icon slot wrappers — template-owned so the press nudge reaches the projected
-  // icon inside them. Collapsed when no icon is projected so an empty wrapper
+  // Icon slot wrappers — template-owned wrappers around the projected
+  // icons. Collapsed when no icon is projected so an empty wrapper
   // never adds a phantom flex gap around a text-only button.
   &__icon {
     display: inline-flex;
@@ -94,6 +67,7 @@
   // ── Sizes ──────────────────────────────────────────────────────────────────
   &--xs {
     block-size: var(--height-component-xs);
+    border-radius: var(--radius-control-xs);
     padding-inline: var(--pad-control-xs);
     gap: var(--gap-control-xs);
     font-size: var(--button-font-size-xs);
@@ -102,6 +76,7 @@
 
   &--sm {
     block-size: var(--height-component-sm);
+    border-radius: var(--radius-control-sm);
     padding-inline: var(--pad-control-sm);
     gap: var(--gap-control-sm);
   }
@@ -122,17 +97,32 @@
     inline-size: 100%;
   }
 
+  // Edge: the text aligns with the title; the hover tint still reaches past it.
+  &--edge-start.btn-v2--sm {
+    margin-inline-start: calc(-1 * var(--pad-control-sm));
+  }
+
+  &--edge-start.btn-v2--md,
+  &--edge-start.btn-v2--lg {
+    margin-inline-start: calc(-1 * var(--pad-control-lg));
+  }
+
+  &--edge-end.btn-v2--sm {
+    margin-inline-end: calc(-1 * var(--pad-control-sm));
+  }
+
+  &--edge-end.btn-v2--md,
+  &--edge-end.btn-v2--lg {
+    margin-inline-end: calc(-1 * var(--pad-control-lg));
+  }
+
   // ── Primary ────────────────────────────────────────────────────────────────
   &--primary {
     background-color: var(--brand-background-default);
     color: var(--content-inverse);
 
-    &::before {
-      background: var(--button-sheen);
-    }
-
     &::after {
-      box-shadow: var(--button-raised-primary); // Elevation/Raised
+      box-shadow: var(--button-raised-primary); // none (flat)
     }
 
     &:hover:not(:disabled) {
@@ -142,12 +132,9 @@
     &:active:not(:disabled) {
       background-color: var(--brand-background-pressed);
 
-      &::before {
-        opacity: 0;
-      }
 
       &::after {
-        box-shadow: var(--button-pressed-primary); // Elevation/pressed
+        box-shadow: var(--button-pressed-primary); // none (flat)
       }
     }
   }
@@ -158,7 +145,7 @@
     color: var(--content-primary);
 
     &::after {
-      box-shadow: var(--button-raised-neutral); // Elevation/Raised-Neutral
+      box-shadow: var(--button-raised-neutral); // flat outline
     }
 
     &:hover:not(:disabled) {
@@ -169,7 +156,7 @@
       background-color: var(--control-background-active);
 
       &::after {
-        box-shadow: var(--button-pressed-secondary); // Elevation/pressed/secondary
+        box-shadow: var(--button-pressed-secondary); // flat outline
       }
     }
   }
@@ -177,32 +164,78 @@
   // ── Ghost ──────────────────────────────────────────────────────────────────
   &--ghost {
     background-color: transparent;
-    color: var(--content-primary);
+    // Each product sets --btn-ghost-foreground once; the default is the primary text.
+    color: var(--btn-ghost-foreground, var(--content-primary));
+
+    &[data-tone='brand'] {
+      color: var(--brand-afi-blue-strong);
+    }
+
+    &[data-tone='destructive'] {
+      color: var(--error-foreground);
+    }
 
     &:hover:not(:disabled) {
-      background-color: var(--control-background-hover); // hover-tint pattern
+      background-color: var(--button-ghost-hover); // navy 8 % tint
     }
 
     &:active:not(:disabled) {
-      background-color: var(--control-background-active);
+      background-color: var(--button-ghost-active); // navy 14 % tint
+    }
+  }
+
+  // ── Shine ──────────────────────────────────────────────────────────────────
+  // ONE light sweep across a primary button, for the single next step that
+  // matters on a screen. Never loop it. Delay with --button-shine-delay.
+  // Only when the user has not asked for reduced motion.
+  @media (prefers-reduced-motion: no-preference) {
+    &--shine {
+      background-image: linear-gradient(105deg, transparent 38%, var(--button-shine) 50%, transparent 62%);
+      background-size: 250% 100%;
+      background-repeat: no-repeat;
+      background-position: 120% 0;
+      animation: btn-v2-shine var(--button-shine-duration) linear var(--button-shine-delay, 0ms) 1 both;
+    }
+  }
+
+  // ── Hover lift + press (mouse and touch feedback) ──────────────────────────
+  // Hover (mouse only): primary and secondary rise 1 px with a soft shadow, so the
+  // button reads as pressable. Press: the button settles back down and sheds 3 %
+  // of scale in --mo-dur-press (instant feedback); on release it springs back on
+  // the spring token. Ghost gets the press only (it sits flat in bars and lists).
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color var(--motion-duration-base) var(--motion-easing-standard),
+      color var(--motion-duration-base) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-base) var(--motion-easing-standard),
+      translate var(--motion-duration-base) var(--motion-easing-standard),
+      scale var(--motion-duration-spring) var(--motion-easing-spring);
+
+    &:active:not(:disabled) {
+      scale: 0.97;
+      translate: 0 0;
+      box-shadow: none;
+      transition-duration: var(--mo-dur-press);
+      transition-timing-function: var(--motion-easing-standard);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    &--primary:hover:not(:disabled):not(:active),
+    &--secondary:hover:not(:disabled):not(:active) {
+      translate: 0 calc(var(--dimension-0-25) * -1);
+      box-shadow: var(--elevation-2);
     }
   }
 
   // ── Destructive ────────────────────────────────────────────────────────────
-  // Built on the same recipe as Primary: translucent shared sheen (::before)
-  // over a variable-bound base fill, so hover is a pure base swap (700 → 500).
-  // Replaces the old opaque Figma face gradient, which hid the base swap and
-  // made Figma's hover render identical to default (2026-07-13 decision).
+  // Variable-bound base fill; hover and press are pure base swaps (700 → 500 → 900).
   &--destructive {
     background-color: var(--button-destructive-background);
     color: var(--content-inverse);
 
-    &::before {
-      background: var(--button-sheen);
-    }
-
     &::after {
-      box-shadow: var(--button-raised-danger); // Elevation/Raised-Danger
+      box-shadow: var(--button-raised-danger); // none (flat)
     }
 
     &:hover:not(:disabled) {
@@ -212,9 +245,6 @@
     &:active:not(:disabled) {
       background-color: var(--button-destructive-pressed-background);
 
-      &::before {
-        opacity: 0;
-      }
 
       &::after {
         box-shadow: none;
@@ -226,10 +256,6 @@
   &:disabled:not(.btn-v2--loading) {
     background-color: var(--disabled-background);
     color: var(--disabled-content);
-
-    &::before {
-      opacity: 0;
-    }
 
     &::after {
       box-shadow: none;
@@ -253,7 +279,7 @@
     border: var(--stroke-focus) solid transparent;
     border-block-start-color: currentColor;
     border-inline-end-color: currentColor;
-    animation: btn-v2-spin calc(var(--motion-duration-slow) * 2) linear infinite;
+    animation: btn-v2-spin var(--mo-dur-spin) linear infinite;
   }
 
   &--xs &__spinner {
@@ -277,16 +303,25 @@
   }
 }
 
+@keyframes btn-v2-shine {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -20% 0;
+  }
+}
+
 // reduced-motion-collapse (motion-skill §4.6): transitions collapse; the
 // spinner keeps communicating the loading state, slowed down.
 @media (prefers-reduced-motion: reduce) {
   .btn-v2,
-  .btn-v2::before,
   .btn-v2::after {
     transition: none;
   }
 
   .btn-v2__spinner {
-    animation-duration: calc(var(--motion-duration-slow) * 6);
+    animation-duration: var(--mo-dur-spin);
   }
 }

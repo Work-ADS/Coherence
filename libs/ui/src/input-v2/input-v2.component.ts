@@ -48,6 +48,12 @@ export class InputV2Component implements OnInit {
   readonly placeholder = input<string | null>(null);
   readonly disabled = input<boolean>(false);
   readonly readonly = input<boolean>(false);
+
+  /**
+   * Marks the field as the one something else is filling (the calendar of a date
+   * range): the focus look plus a soft halo. Adds `afi-input-v2__field--active`.
+   */
+  readonly active = input<boolean>(false);
   readonly required = input<boolean>(false);
   readonly autocomplete = input<string | null>(null);
   readonly prefix = input<string | null>(null);
@@ -67,6 +73,7 @@ export class InputV2Component implements OnInit {
     if (this.error()) parts.push('afi-input-v2__field--error');
     if (this.disabled()) parts.push('afi-input-v2__field--disabled');
     if (this.readonly()) parts.push('afi-input-v2__field--readonly');
+    if (this.active()) parts.push('afi-input-v2__field--active');
     return parts.join(' ');
   });
 

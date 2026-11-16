@@ -1,0 +1,23 @@
+<div class="afi-app-header-v2__row">
+  @if (name() || brandHref()) {
+    @if (brandHref()) {
+      <a class="afi-app-header-v2__brand" [attr.href]="brandHref()" [attr.aria-label]="brandLabel()" (click)="brandClicked.emit()">
+        <ng-container *ngTemplateOutlet="brand" />
+      </a>
+    } @else {
+      <button type="button" class="afi-app-header-v2__brand" [attr.aria-label]="brandLabel()" (click)="brandClicked.emit()">
+        <ng-container *ngTemplateOutlet="brand" />
+      </button>
+    }
+  }
+  <div class="afi-app-header-v2__middle"><ng-content select="[slot=middle]" /></div>
+  <div class="afi-app-header-v2__end"><ng-content select="[slot=end]" /></div>
+</div>
+
+<ng-template #brand>
+  <ng-content select="[slot=logo]" />
+  @if (name()) {
+    <span class="afi-app-header-v2__sep" aria-hidden="true"></span>
+    <span class="afi-app-header-v2__name">{{ name() }}</span>
+  }
+</ng-template>

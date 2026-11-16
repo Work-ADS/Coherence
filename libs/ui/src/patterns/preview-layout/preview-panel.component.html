@@ -1,0 +1,40 @@
+<afi-card-v2
+  class="afi-preview-panel"
+  [class.is-busy]="busy()"
+  [showHeader]="false"
+  aria-live="polite"
+  [attr.aria-busy]="busy() ? 'true' : 'false'"
+>
+  @if (title() || live()) {
+    <div class="afi-preview-panel__head">
+      @if (title()) {
+        @switch (headingLevel()) {
+        @case (2) {
+          <h2 class="afi-preview-panel__title">{{ title() }}</h2>
+        }
+        @case (3) {
+          <h3 class="afi-preview-panel__title">{{ title() }}</h3>
+        }
+        @case (4) {
+          <h4 class="afi-preview-panel__title">{{ title() }}</h4>
+        }
+      }
+      }
+      @if (live()) {
+        <span class="afi-preview-panel__live">{{ live() }}</span>
+      }
+    </div>
+  }
+  @if (empty()) {
+    <p class="afi-preview-panel__empty">{{ empty() }}</p>
+  } @else {
+    <ng-content />
+    @if (note()) {
+      <p class="afi-preview-panel__note">{{ note() }}</p>
+    }
+  }
+  <div class="afi-preview-panel__busy" [attr.aria-hidden]="busy() ? null : 'true'">
+    <span class="afi-preview-panel__spinner" aria-hidden="true"></span>
+    <span class="afi-preview-panel__busy-label" role="status">{{ busy() ? busyLabel() : '' }}</span>
+  </div>
+</afi-card-v2>

@@ -1,0 +1,65 @@
+// afi-custom-measure-form — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → CustomMeasureForm (bundle.css, v90).
+
+.afi-custom-measure-host {
+  display: block;
+}
+
+.afi-custom-measure > .afi-card-v2__body {
+  display: contents;
+}
+
+.afi-custom-measure.afi-card-v2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--dimension-42);
+  gap: var(--dimension-4) var(--dimension-5);
+  align-items: start;
+  padding: var(--dimension-5);
+  background: var(--background-hover);
+  box-shadow: none;
+  animation: afi-custom-measure-in var(--motion-duration-spring) var(--motion-easing-spring) both;
+}
+
+.afi-custom-measure__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--dimension-5);
+
+  afi-button-v2 {
+    flex: none;
+  }
+}
+
+.afi-custom-measure__hint {
+  margin-inline-end: auto;
+  color: var(--content-secondary);
+  font-size: var(--type-help-size);
+}
+
+@keyframes afi-custom-measure-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-reveal-rise-normal) * -1));
+    filter: blur(var(--motion-reveal-blur-light));
+  }
+}
+
+@media (hover: none), (max-width: 1200px) {
+  .afi-custom-measure__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .afi-custom-measure.afi-card-v2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-custom-measure.afi-card-v2 {
+    animation: none;
+  }
+}

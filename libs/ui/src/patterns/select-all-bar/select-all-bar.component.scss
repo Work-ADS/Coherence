@@ -1,0 +1,90 @@
+// afi-select-all-bar — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → SelectAllBar (bundle.css, v90).
+// The bar is the inner `.afi-sticky-bar-v2` of `afi-sticky-bar-v2`; the stuck
+// state is its `--stuck` modifier (the DS `.is-stuck`).
+
+.afi-select-all-bar-host {
+  display: contents;
+}
+
+.afi-select-all-bar > .afi-sticky-bar-v2 {
+  container-type: inline-size;
+  justify-content: flex-start;
+  margin: 0 0 var(--dimension-3);
+}
+
+.afi-select-all-bar afi-checkbox-v2 .afi-checkbox-v2__label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.afi-select-all-bar__count {
+  margin-inline-start: auto;
+  color: var(--content-secondary);
+  font-size: var(--type-body-small-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.afi-select-all-bar__extra {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--dimension-3);
+  transform: translateY(calc(-50% - var(--dimension-1)));
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-duration-base) var(--motion-easing-standard),
+    transform var(--motion-duration-base) var(--motion-easing-standard),
+    visibility 0s linear var(--motion-duration-base);
+
+  &:empty {
+    display: none;
+  }
+
+  // Element + class: outranks the primitive's own encapsulated rule at any load order.
+  afi-segmented-control-v2 .afi-segmented-control-v2__segment {
+    block-size: var(--height-component-xs);
+  }
+}
+
+.afi-select-all-bar .afi-sticky-bar-v2--stuck .afi-select-all-bar__extra {
+  position: static;
+  transform: none;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0s;
+  margin-inline-end: var(--dimension-4);
+  order: -1;
+}
+
+@container (max-width: 620px) {
+  .afi-select-all-bar__extra,
+  .afi-select-all-bar .afi-sticky-bar-v2--stuck .afi-select-all-bar__extra {
+    position: absolute;
+    inset-inline: calc(-1 * var(--stroke-default));
+    inset-block-start: 100%;
+    margin: 0;
+    padding: var(--dimension-2) var(--dimension-4) var(--dimension-3);
+    order: 0;
+    background: inherit;
+    -webkit-backdrop-filter: inherit;
+    backdrop-filter: inherit;
+    border: var(--stroke-default) solid var(--borders-default);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-sizing: border-box;
+    transform: translateY(calc(-1 * var(--dimension-1)));
+  }
+
+  .afi-select-all-bar .afi-sticky-bar-v2--stuck .afi-select-all-bar__extra {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-select-all-bar__extra {
+    transition: none;
+  }
+}

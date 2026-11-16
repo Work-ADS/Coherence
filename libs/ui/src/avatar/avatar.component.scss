@@ -30,6 +30,12 @@
     color: var(--foreground-secondary-default);
   }
 
+  // Afi navy, white initials (the older tokens are the fallback outside the modern scope).
+  &--brand {
+    background: var(--brand-background-default, var(--brand-secondary-background-default));
+    color: var(--content-inverse, var(--brand-secondary-foreground-default));
+  }
+
   &__img {
     display: block;
     inline-size: 100%;

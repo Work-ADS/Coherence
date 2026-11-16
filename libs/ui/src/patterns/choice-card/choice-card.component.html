@@ -1,0 +1,19 @@
+<afi-card-v2
+  [class]="cardClass()"
+  [choice]="true"
+  [selected]="checked()"
+  [choiceTitle]="title()"
+  [choiceHelp]="help() ?? ''"
+  [showHeader]="false"
+>
+  <span slot="choice-media" class="afi-choice-card__media" aria-hidden="true"><ng-content select="[slot=media]" /></span>
+  <afi-radio-v2
+    slot="choice-control"
+    [value]="value()"
+    [name]="name()"
+    [ariaLabel]="title()"
+    [selected]="checked()"
+    [disabled]="disabled()"
+    (selectedChange)="onSelected($event)"
+  />
+</afi-card-v2>

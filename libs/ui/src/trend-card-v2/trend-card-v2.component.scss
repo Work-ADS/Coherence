@@ -1,0 +1,105 @@
+// afi-trend-card-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → TrendCard.
+@use '../styles/metric-card-v2' as *;
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.afi-trend-card-v2 {
+  @include metric-card-v2;
+
+  &__chevron {
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-1-5);
+    min-inline-size: 0;
+  }
+  &__label {
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-secondary);
+  }
+  &__value-row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dimension-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+
+    svg {
+      inline-size: var(--icon-md);
+      block-size: var(--icon-md);
+    }
+    &--up { color: var(--success-foreground); }
+    &--down { color: var(--error-foreground); }
+    &--flat { color: var(--content-tertiary); }
+  }
+
+  &__chart {
+    position: relative;
+    block-size: var(--dimension-24);
+
+    > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+  }
+  &__stop {
+    stop-color: var(--chart-primary-primary);
+
+    &--top { stop-opacity: 0.18; }
+    &--bottom { stop-opacity: 0; }
+  }
+  &__line {
+    fill: none;
+    stroke: var(--chart-primary-primary);
+    stroke-width: var(--stroke-strong);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  &__point {
+    position: absolute;
+    inline-size: var(--dimension-2);
+    block-size: var(--dimension-2);
+    border-radius: var(--radius-full);
+    background: var(--chart-primary-primary);
+    box-shadow: 0 0 0 var(--stroke-strong) var(--background-surface);
+    transform: translate(-50%, -50%);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dimension-3);
+  }
+  &__footer-text {
+    min-inline-size: 0;
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-secondary);
+  }
+  &__action {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-trend-card-v2__period {
+    transition: none;
+  }
+}

@@ -1,0 +1,35 @@
+// afi-pagination-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → Pagination.
+
+:host {
+  display: block;
+}
+
+.afi-pagination-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimension-4);
+  flex-wrap: wrap;
+  font-family: var(--font-family-primary);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line-height);
+  font-weight: var(--type-caption-weight);
+  color: var(--content-secondary);
+
+  // Empty list: one quiet line, no controls.
+  &__empty {
+    margin: 0;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--dimension-2);
+  }
+  // The projected arrow icons size like the Button v2 contract asks.
+  &__nav svg {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+}

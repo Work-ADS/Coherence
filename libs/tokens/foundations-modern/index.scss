@@ -18,3 +18,5 @@
 @import './semantic-dimensions.scss';
 @import './semantic-spacing.scss';
 @import './semantic-typography.scss';
+@import './afi-theme.scss'; // hand-authored Afi theme: wins over everything above
+@import './motion-exit.scss'; // hand-authored: closing fallback keyframes (afi-exit-pop/fade/slide)

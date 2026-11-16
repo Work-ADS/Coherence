@@ -1,0 +1,42 @@
+// afi-sticky-bar-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → StickyBar, incl. the glass surface while stuck.
+
+:host {
+  display: contents;
+}
+
+.afi-sticky-bar-v2 {
+  position: sticky;
+  inset-block-start: calc(var(--hdr-h, calc(var(--dimension-1) * 0)) + var(--sh-h, calc(var(--dimension-1) * 0)));
+  z-index: var(--z-sticky, 4);
+  display: flex;
+  align-items: center;
+  gap: var(--dimension-4);
+  padding: var(--dimension-3) var(--dimension-4);
+  background: var(--background-surface);
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 transparent;
+  transition: box-shadow var(--motion-duration-base) var(--motion-easing-standard);
+
+  &--stuck {
+    box-shadow: var(--elevation-sticky);
+    background: var(--bar-glass-background);
+    -webkit-backdrop-filter: var(--bar-glass-filter);
+    backdrop-filter: var(--bar-glass-filter);
+  }
+}
+
+// The sentinel is a sibling of the bar (not a child), so it is styled on its own.
+.afi-sticky-bar-v2__sentinel {
+  block-size: var(--dimension-0-25);
+  margin-block-end: calc(-1 * var(--dimension-0-25));
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-sticky-bar-v2 {
+    transition: none;
+  }
+}

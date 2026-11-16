@@ -1,0 +1,115 @@
+// afi-preview-layout — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → PreviewLayout (bundle.css, v90).
+
+.afi-preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'main' 'panel' 'actions';
+  gap: 0 var(--dimension-8);
+}
+
+.afi-preview-layout__main {
+  grid-area: main;
+  min-width: 0;
+  container-type: inline-size;
+
+  // A select panel opening inside the content must clear the sticky panel.
+  &:has(.afi-select-v2__panel) {
+    position: relative;
+    z-index: 6;
+  }
+}
+
+.afi-preview-layout__panel {
+  grid-area: panel;
+  min-width: 0;
+  margin-top: var(--dimension-2);
+}
+
+.afi-preview-layout__actions {
+  grid-area: actions;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--dimension-3);
+  margin-top: var(--dimension-8);
+
+  &:empty {
+    display: none;
+  }
+
+  // A lone primary action sits on the right.
+  > afi-button-v2:only-child {
+    margin-inline-start: auto;
+  }
+}
+
+.afi-preview-layout__bar {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .afi-preview-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(var(--dimension-90), calc(var(--dimension-104) + var(--dimension-1)));
+    grid-template-areas: 'main panel' 'actions actions';
+  }
+
+  .afi-preview-layout__panel {
+    align-self: stretch;
+    margin-top: var(--dimension-6);
+  }
+}
+
+// The panel sticks under the header while it fits on screen.
+@media (min-width: 1000px) and (min-height: 720px) {
+  .afi-preview-layout__panel-in .afi-preview-panel {
+    position: sticky;
+    top: calc(var(--ctl-h, var(--dimension-0)) + var(--sh-h, var(--dimension-0)) + var(--dimension-4));
+  }
+}
+
+// mobile="sheet": on narrow screens the panel is a bottom sheet over the content.
+@media (max-width: 999px) {
+  .afi-preview-layout--sheet {
+    grid-template-areas: 'main' 'actions';
+  }
+
+  .afi-preview-layout--sheet .afi-preview-layout__main {
+    padding-block-end: var(--dimension-19);
+  }
+
+  .afi-preview-layout--sheet .afi-preview-layout__panel {
+    grid-area: main;
+    align-self: end;
+    position: sticky;
+    inset-block-end: env(safe-area-inset-bottom, var(--dimension-0));
+    z-index: 4;
+    margin: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--dimension-2);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  .afi-preview-layout--sheet .afi-preview-layout__bar {
+    display: flex;
+  }
+
+  .afi-preview-layout--sheet .afi-preview-layout__panel-in {
+    display: none;
+  }
+
+  .afi-preview-layout--sheet .afi-preview-layout__panel.is-open .afi-preview-layout__panel-in {
+    display: block;
+  }
+
+  .afi-preview-layout--sheet .afi-preview-panel {
+    max-block-size: min(60vh, calc(var(--dimension-114) + var(--dimension-1)));
+    overflow-y: auto;
+    box-shadow: var(--elevation-4);
+  }
+}

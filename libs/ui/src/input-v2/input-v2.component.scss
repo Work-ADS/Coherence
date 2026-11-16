@@ -22,9 +22,9 @@
 }
 
 .afi-input-v2__label {
-  font-size: var(--type-label-size);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-line-height);
+  font-size: var(--type-field-label-size);
+  font-weight: var(--type-field-label-weight);
+  line-height: var(--type-field-label-line-height);
   color: var(--content-primary);
 }
 
@@ -40,7 +40,7 @@
   align-items: center;
   gap: var(--gap-control-sm);
   inline-size: 100%;
-  border: var(--stroke-default) solid var(--borders-default);
+  border: var(--stroke-default) solid var(--borders-control);
   border-radius: var(--radius-lg);
   background: var(--background-surface);
   color: var(--content-primary);
@@ -52,12 +52,13 @@
   // MD/LG come straight from Figma; SM is extrapolated from the token scale.
   &--sm {
     block-size: var(--height-component-sm);
+    border-radius: var(--radius-control-sm);
     padding-inline: var(--pad-control-sm);
   }
 
   &--md {
-    block-size: var(--height-component-md);
-    padding-inline: var(--pad-control-md);
+    block-size: var(--height-component-lg);
+    padding-inline: var(--pad-control-lg);
   }
 
   &--lg {
@@ -68,7 +69,7 @@
   // ── Hover (hover-tint) — only in the plain editable resting state ───────────
   &:hover:not(.afi-input-v2__field--disabled):not(.afi-input-v2__field--readonly):not(.afi-input-v2__field--error) {
     background: var(--background-hover);
-    border-color: var(--borders-hover);
+    border-color: var(--borders-control-hover);
   }
 
   // ── Focus — inset ring so it never clips inside an overflow-hidden parent.
@@ -76,6 +77,21 @@
   &:focus-within:not(.afi-input-v2__field--disabled):not(.afi-input-v2__field--error) {
     border-color: var(--borders-focus);
     box-shadow: inset 0 0 0 var(--stroke-focus) var(--borders-focus);
+  }
+
+  // ── Active — a field something else is filling (the calendar of a date range):
+  //    the focus look (border + inset ring) plus a soft halo. ──────────────────
+  &--active:not(&--error) {
+    border-color: var(--borders-focus);
+    box-shadow:
+      inset 0 0 0 var(--stroke-focus) var(--borders-focus),
+      0 0 0 var(--dimension-0-75) color-mix(in srgb, var(--borders-focus) 28%, transparent);
+  }
+
+  &--active#{&}--error {
+    box-shadow:
+      inset 0 0 0 var(--stroke-focus) var(--error-border),
+      0 0 0 var(--dimension-0-75) color-mix(in srgb, var(--error-border) 24%, transparent);
   }
 
   // ── Error — light fill + error border; keeps a same-colour focus ring so the
@@ -110,9 +126,9 @@
   background: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: var(--type-body-small-size);
+  font-size: var(--dimension-3-25);
   font-weight: var(--type-body-small-weight);
-  line-height: var(--type-body-small-line-height);
+  line-height: var(--dimension-4-5);
   padding: 0;
 
   &::placeholder {
@@ -187,13 +203,35 @@
 // ── Help / error message ─────────────────────────────────────────────────────
 .afi-input-v2__help {
   margin: 0;
-  font-size: var(--type-help-size);
+  // Caption size (12): set here, --type-help-size stays as it is for charts, avatars and menus.
+  font-size: var(--type-caption-size);
   font-weight: var(--type-help-weight);
-  line-height: var(--type-help-line-height);
+  line-height: var(--type-caption-line-height);
   color: var(--content-secondary);
 
   &--error {
     color: var(--error-foreground);
+  }
+
+  // A new error fades in and drops into place on the spring (Afi DS).
+  &--error:not(:empty) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        afi-input-v2-err-fade var(--motion-duration-base) var(--motion-easing-standard),
+        afi-input-v2-err-drop var(--motion-duration-spring) var(--motion-easing-spring);
+    }
+  }
+}
+
+@keyframes afi-input-v2-err-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes afi-input-v2-err-drop {
+  from {
+    transform: translateY(calc(var(--dimension-2-5) * -1)) scale(0.98);
   }
 }
 

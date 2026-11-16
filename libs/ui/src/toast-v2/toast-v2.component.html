@@ -1,6 +1,10 @@
-@if (visible()) {
-  <div class="afi-toast-v2__anchor afi-toast-v2__anchor--{{ placement() }}">
-    <div class="afi-toast-v2__pill" role="status" aria-live="polite">
+@if (presence.mounted()) {
+  <div
+    class="afi-toast-v2__anchor afi-toast-v2__anchor--{{ placement() }}"
+    [style.--toast-l]="bounds() ? bounds()!.l + 'px' : null"
+    [style.--toast-r]="bounds() ? bounds()!.r + 'px' : null"
+  >
+    <div #pill class="afi-toast-v2__pill" role="status" aria-live="polite">
       @if (showUndo()) {
         <button
           type="button"

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
-import { SegmentedControlComponent, type SegmentedOption } from '@coherence/ui';
+import { SegmentedControlComponent, type SegmentedOption } from '@coherence/ui/segmented-control';
 
 import { LanguageService, type Lang } from '../../services/language.service';
 

@@ -1,0 +1,38 @@
+<div class="afi-slider-v2">
+  <div class="afi-slider-v2__head">
+    <label [attr.for]="rangeId">{{ label() }}</label>
+    <label class="afi-slider-v2__value" [attr.for]="numberId">
+      <input
+        [id]="numberId"
+        class="afi-slider-v2__number"
+        type="text"
+        inputmode="numeric"
+        [value]="shown()"
+        [attr.aria-label]="numberLabel()"
+        [style.--n]="chars()"
+        (input)="onDraft($event)"
+        (blur)="commit()"
+        (keydown.enter)="onEnter($event)"
+      />
+      @if (unit()) {
+        <span class="afi-slider-v2__unit" aria-hidden="true">{{ unit() }}</span>
+      }
+    </label>
+  </div>
+  <input
+    [id]="rangeId"
+    class="afi-slider-v2__range"
+    type="range"
+    [min]="min()"
+    [max]="max()"
+    [step]="step()"
+    [value]="current()"
+    [style.--pct]="pct()"
+    [attr.aria-valuetext]="valueText()"
+    (input)="onRange($event)"
+  />
+  <div class="afi-slider-v2__scale">
+    <span>{{ minText() }}</span>
+    <span>{{ maxText() }}</span>
+  </div>
+</div>

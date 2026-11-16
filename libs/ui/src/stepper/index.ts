@@ -6,3 +6,4 @@ export type {
   StepperSize,
   StepperState,
 } from './stepper.variants';
+export { stepperAdvance } from './stepper-advance';

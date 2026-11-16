@@ -19,9 +19,12 @@
   // so the rest of the page stays clickable underneath.
   pointer-events: none;
 
+  // Centred between --toast-l and --toast-r (both default to the viewport edges).
+  // Set them on the host, or pass `container` to centre on a card.
   &--bottom-center {
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
+    inset-inline: var(--toast-l, var(--dimension-0)) var(--toast-r, var(--dimension-0));
+    margin-inline: auto;
+    inline-size: fit-content;
   }
 
   &--bottom-end {
@@ -44,18 +47,26 @@
   color: var(--content-inverse);
   box-shadow: var(--elevation-2);
   font-family: var(--font-family-primary);
-  animation: afi-toast-v2-enter var(--motion-duration-base) var(--motion-easing-enter);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: afi-toast-v2-enter var(--motion-duration-spring) var(--motion-easing-spring) backwards;
+  }
 }
 
-// Rises into place — the toast arrives from the edge it is anchored to.
+// Springs into place (Afi DS): rises --dimension-7, scales up from .92 and
+// de-blurs, so the toast arrives from the edge it is anchored to.
 @keyframes afi-toast-v2-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--motion-reveal-rise-light));
+    translate: 0 var(--dimension-7);
+    scale: 0.92;
+    filter: blur(calc(var(--motion-reveal-blur-light) * 1.5));
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
+    scale: 1;
+    filter: blur(0);
   }
 }
 

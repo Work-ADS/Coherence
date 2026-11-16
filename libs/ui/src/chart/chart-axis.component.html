@@ -4,7 +4,7 @@
     @for (tick of ticks(); track tick.value) {
       <g [attr.transform]="'translate(' + scaleX(tick.value) + ',0)'">
         <line y2="4" stroke="var(--color-neutral-400)" stroke-width="1" />
-        <text y="16" text-anchor="middle" class="fill-neutral-500" style="font-size: var(--font-size-body-sm)">
+        <text y="16" [attr.text-anchor]="tickAnchor(tick.value)" class="fill-neutral-500" style="font-size: var(--font-size-body-sm)">
           {{ tick.label }}
         </text>
       </g>

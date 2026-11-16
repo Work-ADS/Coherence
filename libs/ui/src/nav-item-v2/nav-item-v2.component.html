@@ -1,4 +1,4 @@
-<afi-tooltip [text]="label()" position="right" [disabled]="!collapsed()">
+<afi-tooltip [text]="accessibleName()" position="right" [disabled]="!collapsed()">
   @if (href(); as h) {
     <a
       #ctrl
@@ -6,7 +6,7 @@
       [class]="classes()"
       [attr.aria-current]="selected() ? 'page' : null"
       [attr.aria-disabled]="disabled() ? 'true' : null"
-      [attr.aria-label]="collapsed() ? label() : null"
+      [attr.aria-label]="ariaName()"
       [attr.tabindex]="disabled() ? -1 : null"
       (click)="onClick($event)"
     >
@@ -19,7 +19,7 @@
       [class]="classes()"
       [disabled]="disabled()"
       [attr.aria-current]="selected() ? 'page' : null"
-      [attr.aria-label]="collapsed() ? label() : null"
+      [attr.aria-label]="ariaName()"
       (click)="onClick($event)"
     >
       <ng-container [ngTemplateOutlet]="content" />
@@ -32,4 +32,7 @@
     <ng-content select="[slot=icon]" />
   </span>
   <span class="afi-nav-item-v2__label">{{ label() }}</span>
+  @if (hasCount()) {
+    <span class="afi-nav-item-v2__count" aria-hidden="true"><afi-badge-v2 tone="neutral" [label]="countText()" /></span>
+  }
 </ng-template>

@@ -15,7 +15,7 @@ import {
  *
  * Figma source of truth: AFI-FOUNDATIONS-MODERN → nav item (2974:9905),
  * four states:
- *   • Default  — IBM Plex Sans Medium, `nav-item/size` 13 / 16, `content/tertiary`
+ *   • Default  — Libre Franklin Medium, `nav-item/size` 13 / 16, `content/tertiary`
  *   • Hover    — Medium, `content/primary`
  *   • Selected — Bold (`display/weight`), `content/primary`
  *   • Disabled — Medium, `disabled/content`

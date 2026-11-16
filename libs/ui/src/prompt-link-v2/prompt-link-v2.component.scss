@@ -1,0 +1,50 @@
+// afi-prompt-link-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → PromptLink.
+
+:host {
+  display: contents;
+}
+
+.afi-prompt-link-v2 {
+  margin: 0;
+  color: var(--content-secondary);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line-height);
+
+  &__link {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    color: var(--brand-afi-blue);
+    text-decoration: underline;
+    text-underline-offset: calc(var(--dimension-0-5) + var(--dimension-0-25));
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0-5);
+      border-radius: var(--dimension-0-5);
+    }
+
+    &:hover {
+      color: var(--brand-background-default);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .afi-prompt-link-v2__link {
+    transition:
+      color var(--motion-duration-fast) var(--motion-easing-standard),
+      text-decoration-thickness var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+}
+
+@media (hover: hover) {
+  .afi-prompt-link-v2__link:hover {
+    text-decoration-thickness: var(--stroke-strong);
+  }
+}

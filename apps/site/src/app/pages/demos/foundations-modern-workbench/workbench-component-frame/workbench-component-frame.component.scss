@@ -1,0 +1,119 @@
+// Frame of a workbench component page. Reads foundations-modern tokens (scoped
+// by data-foundation="modern" on the shell).
+
+// The frame adds no box of its own to the shell's main column.
+:host {
+  display: contents;
+}
+
+.workbench-frame {
+  display: flex;
+  flex-direction: column;
+  // Heading to content: one small step. The sections own the rhythm among
+  // themselves (see workbench-blocks).
+  gap: var(--dimension-5);
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-2);
+  }
+
+  &__crumbs {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-control-md);
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-tertiary);
+  }
+
+  &__crumb {
+    color: var(--content-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+
+    &:hover {
+      color: var(--content-primary);
+      text-decoration: underline;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0);
+    }
+  }
+
+  // The component name is the page's h1, at the page-title size.
+  &__title {
+    font-size: var(--type-h2-size);
+    font-weight: var(--type-h2-weight);
+    line-height: var(--type-h2-line-height);
+    letter-spacing: var(--font-letter-spacing-tight);
+    color: var(--content-primary);
+  }
+
+    &__states {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // Reserved for documentation; empty until it is written.
+  &__docs:empty {
+    display: none;
+  }
+
+  &__pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--layout-gap-default);
+    margin-block-start: var(--dimension-5);
+    padding-block-start: var(--layout-gap-default);
+    border-block-start: var(--stroke-hairline) solid var(--borders-default);
+  }
+
+  &__pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-0-5);
+    padding: var(--pad-control-xs) var(--pad-control-sm);
+    border-radius: var(--radius-sm);
+    color: var(--content-primary);
+    text-decoration: none;
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+    &:hover {
+      background: var(--background-hover);
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0);
+    }
+
+    &--next {
+      margin-inline-start: auto;
+      text-align: end;
+    }
+  }
+
+  &__pager-label {
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-tertiary);
+  }
+
+  &__pager-name {
+    font-size: var(--type-body-small-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--type-body-small-line-height);
+  }
+}

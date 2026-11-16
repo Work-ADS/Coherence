@@ -1,0 +1,60 @@
+// afi-link-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → Link (`.afi-link-v2`), incl. the Afi-blue
+// skin and its hover shift to the brand dark.
+
+:host {
+  display: contents;
+}
+
+.afi-link-v2 {
+  display: inline-block;
+  margin: 0;
+  padding: var(--dimension-1);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  color: var(--brand-afi-blue);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--dimension-0-5) + var(--dimension-0-25));
+  cursor: pointer;
+
+  &--inline {
+    padding: 0;
+  }
+
+  &:focus-visible {
+    outline: var(--stroke-focus) solid var(--borders-focus);
+    outline-offset: var(--dimension-0-5);
+    border-radius: var(--dimension-0-5);
+  }
+
+  &:hover:not(:disabled):not([aria-disabled='true']) {
+    color: var(--brand-background-default);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    color: var(--content-disabled);
+    cursor: not-allowed;
+  }
+}
+
+// Inside a Callout the link takes the callout's colour.
+:host-context(.afi-callout-v2) .afi-link-v2:not(:disabled) {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .afi-link-v2 {
+    transition:
+      color var(--motion-duration-fast) var(--motion-easing-standard),
+      text-decoration-thickness var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+}
+
+@media (hover: hover) {
+  .afi-link-v2:hover:not(:disabled) {
+    text-decoration-thickness: var(--stroke-strong);
+  }
+}

@@ -16,7 +16,16 @@
   overflow-x: auto;
   background: var(--background-surface);
   border: var(--stroke-default) solid var(--borders-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface); // 16 px shell
+
+  // Outline modifiers: a table inside a bordered card / beside cards in a panel.
+  &--subtle {
+    border-color: var(--borders-subtle);
+  }
+
+  &--raised {
+    box-shadow: var(--elevation-card);
+  }
 
   // Reserve space so the loader has room when there are no rows yet.
   &--loading {
@@ -36,10 +45,10 @@
   padding-inline: var(--pad-table-cell-inline-default);
   vertical-align: middle;
   text-align: start;
-  border-block-end: var(--stroke-hairline) solid var(--borders-default);
-  color: var(--content-secondary);
+  border-block-end: var(--stroke-hairline) solid var(--brand-background-default); // navy rule under the header
+  color: var(--content-primary);
   font-size: var(--type-table-size);
-  font-weight: var(--type-table-header-weight);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--type-table-line-height);
   white-space: nowrap;
 }
@@ -139,7 +148,7 @@
 .afi-table-v2__td {
   padding-inline: var(--pad-table-cell-inline-default);
   vertical-align: middle;
-  border-block-end: var(--stroke-hairline) solid var(--borders-default);
+  border-block-end: var(--stroke-hairline) solid var(--borders-subtle); // light row lines
   color: var(--content-primary);
   font-size: var(--type-table-size);
   font-weight: var(--type-table-weight);
@@ -171,10 +180,15 @@
 .afi-table-v2__cell-text {
   display: inline-block;
   max-inline-size: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  white-space: normal; // wraps; end-aligned figures and header labels stay on one line
   vertical-align: middle;
+}
+
+.afi-table-v2__td--end .afi-table-v2__cell-text,
+.afi-table-v2__th--end,
+.afi-table-v2__th-label {
+  white-space: nowrap;
 }
 
 // ── Density — row/cell height + cell inline padding (header is constant) ──────
@@ -206,7 +220,7 @@
 }
 
 .afi-table-v2__row--highlighted {
-  background: var(--background-selected);
+  background: var(--control-background-default); // grey (total) row
 }
 
 // Last row's divider coincides with the shell's bottom border — drop it.
@@ -284,8 +298,20 @@
 .afi-table-v2__row:focus-within .afi-table-v2__td-select afi-checkbox-v2,
 .afi-table-v2__row--selected .afi-table-v2__td-select afi-checkbox-v2,
 .afi-table-v2__row:hover .afi-table-v2__actions,
-.afi-table-v2__row:focus-within .afi-table-v2__actions {
+.afi-table-v2__row:focus-within .afi-table-v2__actions,
+.afi-table-v2__row[data-reveal] .afi-table-v2__actions {
   opacity: 1;
+}
+
+// Touch has no hover: the row actions are always visible there.
+@media (hover: none) {
+  .afi-table-v2__actions {
+    opacity: 1;
+  }
+}
+
+.afi-table-v2__row--clickable {
+  cursor: pointer;
 }
 
 .afi-table-v2__table--reveal-always {
@@ -368,7 +394,7 @@
   border: var(--stroke-focus) solid transparent;
   border-block-start-color: var(--content-secondary);
   border-inline-end-color: var(--content-secondary);
-  animation: afi-table-v2-spin calc(var(--motion-duration-slow) * 2) linear infinite;
+  animation: afi-table-v2-spin var(--mo-dur-spin) linear infinite;
 }
 
 .afi-table-v2__sr-only {

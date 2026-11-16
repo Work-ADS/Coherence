@@ -53,9 +53,9 @@ export const routes: Routes = [
   // Workbench — first-class nav destination (previously a demo route).
   {
     path: 'workbench',
-    loadComponent: () =>
-      import('./pages/demos/foundations-modern-workbench/foundations-modern-workbench.page').then(
-        (m) => m.FoundationsModernWorkbenchPage,
+    loadChildren: () =>
+      import('./pages/demos/foundations-modern-workbench/workbench.routes').then(
+        (m) => m.workbench_routes,
       ),
   },
   { path: 'demos/foundations-modern/workbench', redirectTo: '/workbench' },

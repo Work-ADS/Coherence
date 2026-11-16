@@ -1,0 +1,12 @@
+@if (summary(); as s) {
+  <div class="afi-action-bar-v2__summary" aria-live="polite">
+    <span class="afi-action-bar-v2__label">{{ s.label }}</span>
+    <b class="afi-action-bar-v2__value">{{ empty() ? '—' : s.value }}</b>
+    @if (note()) {
+      <small class="afi-action-bar-v2__note">{{ note() }}</small>
+    }
+  </div>
+}
+<ng-content />
+<ng-content select="[slot=secondary]" />
+<ng-content select="[slot=primary]" />

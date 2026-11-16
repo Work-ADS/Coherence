@@ -1,0 +1,108 @@
+// afi-energy-scale-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → EnergyScale (+ fill / inverse / still, v76).
+
+.afi-energy-scale-v2 {
+  display: flex;
+  align-items: center;
+  gap: var(--dimension-1-5);
+
+  // The grade now: outlined chip.
+  &__item--from {
+    outline: var(--stroke-focus) solid var(--content-secondary);
+    outline-offset: calc(var(--stroke-focus) * -1);
+  }
+
+  // Fillers blur with distance from the new grade.
+  .afi-energy-label-v2--muted {
+    filter: blur(calc(min(var(--d, 1), 3) * 0.3px));
+  }
+
+  &__caption {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: var(--dimension-1-5);
+    white-space: nowrap;
+    font-size: var(--type-caption-size);
+    font-weight: var(--type-label-weight);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-secondary);
+  }
+  &__item--to &__caption {
+    font-weight: 600;
+    color: var(--content-primary);
+  }
+
+  // Entrance: letters fade in, the new grade pops on the spring after 650ms.
+  .afi-energy-label-v2 {
+    animation: afi-energy-scale-v2-fade var(--motion-duration-base) var(--motion-easing-standard) backwards;
+  }
+  .afi-energy-scale-v2__item--to {
+    animation: afi-energy-scale-v2-pop var(--motion-duration-spring) var(--motion-easing-spring) 650ms backwards;
+  }
+
+  // Fill: the small letters share the free width as flat chips.
+  &--fill .afi-energy-label-v2--sm {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    inline-size: auto;
+    block-size: var(--dimension-8);
+    padding: 0;
+    border-radius: var(--radius-md);
+    font-size: var(--dimension-3-5);
+  }
+
+  // Inverse: for a dark or action-colour surface.
+  &--inverse {
+    .afi-energy-label-v2:not(.afi-energy-scale-v2__item--to) {
+      font-weight: 700;
+    }
+    .afi-energy-label-v2--muted {
+      opacity: 1;
+      background: transparent;
+      box-shadow: none;
+      outline: 0;
+      cursor: default;
+      pointer-events: none;
+      color: color-mix(in srgb, var(--content-inverse) 55%, transparent);
+    }
+    .afi-energy-label-v2.afi-energy-scale-v2__item--from[data-grade] {
+      background: color-mix(in srgb, var(--content-inverse) 22%, transparent);
+      color: color-mix(in srgb, var(--content-inverse) 88%, transparent);
+      outline: 0;
+      box-shadow: inset 0 0 0 calc(var(--dimension-0-25) * 1.5) color-mix(in srgb, var(--content-inverse) 80%, transparent);
+    }
+    .afi-energy-scale-v2__caption {
+      color: color-mix(in srgb, var(--content-inverse) 82%, transparent);
+    }
+  }
+
+  // Still: no built-in entrance.
+  &--still .afi-energy-label-v2,
+  &--still .afi-energy-scale-v2__item--to {
+    animation: none;
+  }
+}
+
+@keyframes afi-energy-scale-v2-fade {
+  from { opacity: 0; }
+}
+@keyframes afi-energy-scale-v2-pop {
+  from { opacity: 0; transform: scale(0.72); }
+}
+
+@media (max-width: 400px) {
+  .afi-energy-scale-v2__item--from {
+    inline-size: var(--dimension-8);
+    block-size: var(--dimension-8);
+    font-size: var(--dimension-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-energy-scale-v2 .afi-energy-label-v2,
+  .afi-energy-scale-v2 .afi-energy-scale-v2__item--to {
+    animation: none;
+  }
+}

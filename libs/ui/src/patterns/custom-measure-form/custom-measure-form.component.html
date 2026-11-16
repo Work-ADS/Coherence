@@ -1,0 +1,32 @@
+<afi-card-v2
+  class="afi-custom-measure"
+  role="group"
+  aria-label="Nueva medida personalizada"
+  [showHeader]="false"
+  (keydown)="onKey($event)"
+>
+  <afi-input-v2
+    [label]="nameLabel()"
+    [value]="name()"
+    [placeholder]="namePlaceholder()"
+    [error]="nameErr()"
+    autocomplete="off"
+    (valueChange)="name.set($event)"
+  />
+  <afi-input-v2
+    [label]="costLabel()"
+    [value]="cost()"
+    placeholder="0"
+    [suffix]="unit()"
+    [error]="costErr()"
+    autocomplete="off"
+    (valueChange)="cost.set($event)"
+  />
+  <div class="afi-custom-measure__actions">
+    @if (hint()) {
+      <span class="afi-custom-measure__hint">{{ hint() }}</span>
+    }
+    <afi-link-v2 (clicked)="cancelled.emit()">{{ cancelLabel() }}</afi-link-v2>
+    <afi-button-v2 variant="secondary" size="sm" (clicked)="save()">{{ saveLabel() }}</afi-button-v2>
+  </div>
+</afi-card-v2>

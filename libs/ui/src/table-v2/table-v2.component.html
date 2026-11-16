@@ -4,7 +4,12 @@
   overflow ⋯ menu renders position:fixed so it escapes the horizontal-scroll
   region; only one is open at a time.
 -->
-<div class="afi-table-v2__scroll" [class.afi-table-v2__scroll--loading]="state() === 'loading'">
+<div
+  class="afi-table-v2__scroll"
+  [class.afi-table-v2__scroll--loading]="state() === 'loading'"
+  [class.afi-table-v2__scroll--subtle]="outline() === 'subtle'"
+  [class.afi-table-v2__scroll--raised]="outline() === 'raised'"
+>
   <table [class]="tableClasses()" [attr.aria-label]="ariaLabel()">
     <thead>
       <tr class="afi-table-v2__head-row">
@@ -89,6 +94,7 @@
             [class.afi-table-v2__row--reveal]="reveal() === 'stagger'"
             [style.--reveal-index]="rowIndex"
             [attr.data-row-key]="row[trackByKey()]"
+            [attr.data-reveal]="isMenuOpen(row) ? '' : null"
             (click)="onRowClick(row, $event)"
           >
             @if (selectable()) {
@@ -117,9 +123,10 @@
             @if (hasRowActions()) {
               <td class="afi-table-v2__td afi-table-v2__td-actions" (click)="$event.stopPropagation()">
                 <div class="afi-table-v2__actions">
-                  @for (action of inlineActionsFor(row); track action.key) {
+                  @for (action of inlineActionsFor(row); track action.key; let first = $first) {
                     @if (action.icon) {
                       <afi-icon-button-v2
+                        [attr.data-row-action]="first ? '' : null"
                         size="sm"
                         [variant]="iconVariantFor(action)"
                         [ariaLabel]="action.ariaLabel ?? action.label"

@@ -160,7 +160,7 @@ export class ChartLineComponent {
     return Array.from({ length: steps + 1 }, (_, i) => min + step * i);
   });
 
-  readonly xTicks = computed<Array<{ value: number; cx: number; label: string }>>(() => {
+  readonly xTicks = computed<Array<{ value: number; cx: number; label: string; anchor: 'middle' | 'end' }>>(() => {
     const series = this.data();
     if (series.length === 0) return [];
     const uniq = new Set<number>();
@@ -178,11 +178,20 @@ export class ChartLineComponent {
     const picked: number[] = [];
     for (let i = 0; i < sorted.length; i += stride) picked.push(sorted[i]!);
     const last = sorted[sorted.length - 1]!;
-    if (picked[picked.length - 1] !== last) picked.push(last);
+    if (picked[picked.length - 1] !== last) {
+      // The final tick is always shown. When the stride left it close to the
+      // previous label, drop that one so the two never overlap.
+      const prev = picked[picked.length - 1]!;
+      if (sorted.indexOf(last) - sorted.indexOf(prev) < stride * 0.75) picked.pop();
+      picked.push(last);
+    }
     const isDate = firstX instanceof Date;
+    // The last label is right-aligned to the plot edge (as in the DS LineChart), so
+    // it is never cut by the narrow right margin; the others stay centred.
     return picked.map((value) => ({
       value,
       cx: this.scaleX(value),
+      anchor: value === last && picked.length > 1 ? 'end' : 'middle',
       label: isDate
         ? formatDate(new Date(value), this.locale())
         : formatNumber(value, this.locale()),

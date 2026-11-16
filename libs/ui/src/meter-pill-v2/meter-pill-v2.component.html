@@ -1,0 +1,15 @@
+<div
+  [class]="classes()"
+  role="meter"
+  aria-valuemin="0"
+  [attr.aria-valuemax]="max()"
+  [attr.aria-valuenow]="value()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-valuetext]="label()"
+>
+  <div class="afi-meter-pill-v2__fill" [style.inline-size]="fillSize()">
+    @if (label() !== null && label() !== '') {
+      <b class="afi-meter-pill-v2__label">{{ label() }}</b>
+    }
+  </div>
+</div>

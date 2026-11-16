@@ -1,0 +1,103 @@
+// afi-energy-label-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → EnergyLabel.
+
+.afi-energy-label-v2 {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: none;
+  position: relative;
+  font-family: var(--font-family-primary);
+  font-weight: 600;
+  line-height: normal;
+  transition:
+    inline-size var(--motion-duration-base) var(--motion-easing-standard),
+    block-size var(--motion-duration-base) var(--motion-easing-standard),
+    font-size var(--motion-duration-base) var(--motion-easing-standard),
+    opacity var(--motion-duration-base) var(--motion-easing-standard);
+
+  &--xs {
+    inline-size: var(--dimension-3-25);
+    block-size: var(--dimension-3-25);
+    border-radius: var(--dimension-1);
+    font-size: var(--dimension-2);
+  }
+  &--inline {
+    inline-size: calc(var(--dimension-5) + var(--dimension-0-5));
+    block-size: calc(var(--dimension-5) + var(--dimension-0-5));
+    border-radius: var(--radius-sm);
+    font-size: var(--dimension-3);
+  }
+  &--cell {
+    inline-size: var(--dimension-7);
+    block-size: var(--dimension-7);
+    border-radius: var(--radius-md);
+    font-size: var(--dimension-3-5);
+  }
+  &--sm {
+    inline-size: var(--dimension-8);
+    block-size: var(--dimension-8);
+    border-radius: var(--radius-lg);
+    font-size: var(--dimension-4);
+  }
+  &--md {
+    inline-size: var(--dimension-10);
+    block-size: var(--dimension-10);
+    border-radius: var(--dimension-2-5);
+    font-size: var(--dimension-4-5);
+  }
+  &--lg {
+    inline-size: var(--dimension-13);
+    block-size: var(--dimension-13);
+    border-radius: var(--dimension-3);
+    font-size: var(--dimension-6);
+  }
+
+  &[data-grade='A'] { background: var(--energy-a); color: var(--energy-a-on); }
+  &[data-grade='B'] { background: var(--energy-b); color: var(--energy-b-on); }
+  &[data-grade='C'] { background: var(--energy-c); color: var(--energy-c-on); }
+  &[data-grade='D'] { background: var(--energy-d); color: var(--energy-d-on); }
+  &[data-grade='E'] { background: var(--energy-e); color: var(--energy-e-on); }
+  &[data-grade='F'] { background: var(--energy-f); color: var(--energy-f-on); }
+  &[data-grade='G'] { background: var(--energy-g); color: var(--energy-g-on); }
+
+  // A grade inside a line of text keeps the secondary letter on every grade.
+  &--inline[data-grade] { color: var(--content-secondary); }
+  &--dim { opacity: 0.42; }
+  &--muted[data-grade] {
+    background: transparent;
+    color: var(--content-secondary);
+    opacity: 0.42;
+  }
+
+  // Grade picker (radio).
+  &--select {
+    cursor: pointer;
+    opacity: 0.55;
+    transition:
+      opacity var(--motion-duration-base) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-base) var(--motion-easing-standard);
+
+    &:hover { opacity: 0.8; }
+    &[aria-checked='true'] {
+      opacity: 1;
+      box-shadow:
+        0 0 0 var(--dimension-0-5) var(--background-canvas),
+        0 0 0 var(--dimension-1) var(--content-primary);
+      animation: afi-energy-label-v2-pick var(--motion-duration-spring) var(--motion-easing-spring);
+    }
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-1-5);
+    }
+  }
+}
+
+@keyframes afi-energy-label-v2-pick {
+  from { scale: 0.86; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-energy-label-v2 { transition: none; }
+  .afi-energy-label-v2--select[aria-checked='true'] { animation: none; }
+}

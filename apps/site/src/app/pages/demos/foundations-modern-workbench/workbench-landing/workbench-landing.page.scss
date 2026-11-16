@@ -1,0 +1,35 @@
+@use '../workbench-cards' as cards;
+
+// Landing page of the workbench. Reads foundations-modern tokens (scoped by
+// data-foundation="modern" on the shell).
+
+// Title block, then one moderate gap to the cards; the page owns its own rhythm.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-8);
+}
+
+.workbench-landing {
+  @include cards.workbench-card-grid;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-field-label);
+  }
+
+  &__title {
+    font-size: var(--type-h2-size);
+    font-weight: var(--type-h2-weight);
+    line-height: var(--type-h2-line-height);
+    letter-spacing: var(--font-letter-spacing-tight);
+  }
+
+  &__subtitle {
+    font-size: var(--type-body-default-size);
+    font-weight: var(--type-body-default-weight);
+    line-height: var(--type-body-default-line-height);
+    color: var(--content-tertiary);
+  }
+}

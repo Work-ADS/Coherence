@@ -44,6 +44,11 @@
   }
 
   &--md {
+    max-inline-size: var(--dimension-100);
+  }
+
+  // The 480 token width: the old `md`, now its own size.
+  &--wide {
     max-inline-size: var(--width-drawer-md);
   }
 
@@ -115,10 +120,15 @@
   font-size: var(--type-h4-size);
   font-weight: var(--type-h4-weight);
   line-height: var(--type-h4-line-height);
+  letter-spacing: var(--font-letter-spacing-heading);
   color: var(--content-primary);
 }
 
 .afi-drawer-v2__description {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dimension-1-5);
   margin: 0;
   font-family: var(--font-family-primary);
   font-size: var(--type-body-default-size);
@@ -140,6 +150,10 @@
   min-height: 0;
   overflow-y: auto;
   padding: var(--pad-drawer);
+  // Projected sections stack with a 20 px rhythm.
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-5);
 }
 
 // ─── Footer ──────────────────────────────────────────────────────────────────
@@ -165,26 +179,31 @@
 }
 
 // ─── Entrance — slide in from the right ──────────────────────────────────────
-// The panel slides in from the trailing edge (Figma MOVE_IN, 300ms ease-out →
-// --motion-duration-slow · --motion-easing-enter); the scrim fades in.
+// Afi DS recipe: the panel travels a short way (--dimension-14) while it fades in,
+// on the spring (--motion-reveal-duration-heavy · --motion-easing-spring); the
+// scrim fades in on base.
 @keyframes afi-drawer-v2-panel-in {
   from {
-    transform: translateX(100%);
+    transform: translateX(var(--dimension-14));
+    opacity: 0;
   }
 
   to {
     transform: translateX(0);
+    opacity: 1;
   }
 }
 
 // Left anchor slides in from the leading edge.
 @keyframes afi-drawer-v2-panel-in-left {
   from {
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--dimension-14) * -1));
+    opacity: 0;
   }
 
   to {
     transform: translateX(0);
+    opacity: 1;
   }
 }
 
@@ -199,15 +218,15 @@
 }
 
 .afi-drawer-v2[open] .afi-drawer-v2__panel {
-  animation: afi-drawer-v2-panel-in var(--motion-duration-slow) var(--motion-easing-enter);
+  animation: afi-drawer-v2-panel-in var(--motion-reveal-duration-heavy) var(--motion-easing-spring) both;
 }
 
 .afi-drawer-v2--left[open] .afi-drawer-v2__panel {
-  animation: afi-drawer-v2-panel-in-left var(--motion-duration-slow) var(--motion-easing-enter);
+  animation: afi-drawer-v2-panel-in-left var(--motion-reveal-duration-heavy) var(--motion-easing-spring) both;
 }
 
 .afi-drawer-v2[open]::backdrop {
-  animation: afi-drawer-v2-backdrop-in var(--motion-duration-slow) var(--motion-easing-enter);
+  animation: afi-drawer-v2-backdrop-in var(--motion-duration-base) var(--motion-easing-standard) both;
 }
 
 // reduced-motion-collapse (motion-skill §4.6): drop the entrance choreography;

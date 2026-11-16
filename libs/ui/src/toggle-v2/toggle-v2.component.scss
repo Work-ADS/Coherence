@@ -97,11 +97,8 @@
   background: var(--background-canvas);
   box-shadow: var(--elevation-1);
   transform: translateX(var(--_travel));
-  // Spring slide — the overshoot carries the thumb a hair past its endpoint into
-  // the track wall before settling, reading as a physical "thunk" (motion-skill
-  // §4.8 easing; trial per checkbox/radio family retune — revert to
-  // --motion-easing-standard if it reads as a glitch).
-  transition: transform var(--motion-duration-fast) var(--motion-easing-spring);
+  // Plain slide, no spring (Afi DS: the thumb travels on base / standard).
+  transition: transform var(--motion-duration-base) var(--motion-easing-standard);
 
   .afi-toggle-v2__track--on & {
     --_travel: calc(var(--width-toggle) - 2 * var(--pad-toggle-track) - var(--size-toggle-thumb));

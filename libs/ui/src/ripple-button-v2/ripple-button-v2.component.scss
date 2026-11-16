@@ -1,0 +1,36 @@
+// afi-ripple-button-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → RippleButton (MagicUI ripple-button pattern).
+// Unencapsulated: it clips the inner Button v2 (`.btn-v2`) to its own shape.
+
+.afi-ripple-button-v2 .btn-v2 {
+  overflow: hidden;
+}
+
+.afi-ripple-button-v2__layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.afi-ripple-button-v2__wave {
+  position: absolute;
+  border-radius: var(--radius-full);
+  transform: scale(0);
+  opacity: 1;
+  animation: afi-ripple-button-v2-wave var(--motion-duration-slow) var(--motion-easing-standard) forwards;
+}
+
+@keyframes afi-ripple-button-v2-wave {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-ripple-button-v2__wave {
+    display: none;
+  }
+}

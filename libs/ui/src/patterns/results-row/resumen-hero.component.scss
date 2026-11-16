@@ -1,0 +1,83 @@
+// afi-resumen-hero — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → ResumenHero (bundle.css, v90).
+
+.afi-resumen-hero-host {
+  display: flex;
+}
+
+.afi-resumen-hero-host > .afi-resumen-hero {
+  flex: 1;
+  min-width: 0;
+}
+
+.afi-resumen-hero > .afi-card-v2__body {
+  display: contents;
+}
+
+.afi-resumen-hero.afi-card-v2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--dimension-8);
+  border-radius: var(--radius-surface, var(--radius-xl));
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--content-inverse);
+  // The Afi blue gradient (same tokens as the highlighted metric tile).
+  background: linear-gradient(
+      135deg,
+      var(--highlight-gradient-from) 0%,
+      var(--highlight-gradient-via) 55%,
+      var(--highlight-gradient-to) 100%
+    )
+    border-box;
+  --hero-sub: color-mix(in srgb, var(--content-inverse) 82%, transparent);
+}
+
+.afi-resumen-hero__main {
+  padding-bottom: var(--dimension-6);
+}
+
+.afi-resumen-hero__label {
+  display: block;
+  margin-bottom: var(--dimension-1-5);
+  font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line-height) var(--font-family-primary);
+  color: var(--hero-sub);
+}
+
+.afi-resumen-hero__value {
+  font: 600 clamp(var(--dimension-9), 5vw, var(--dimension-12)) / 1 var(--font-family-primary);
+  letter-spacing: var(--font-letter-spacing-figure, -0.03em);
+  font-variant-numeric: tabular-nums;
+  color: var(--content-inverse);
+
+  small {
+    font-size: 0.4em;
+    margin-left: var(--dimension-1-5);
+    color: var(--hero-sub);
+    letter-spacing: 0;
+  }
+}
+
+.afi-resumen-hero__foot {
+  margin: var(--dimension-2) 0 0;
+  font-size: var(--type-body-small-size);
+  color: var(--hero-sub);
+}
+
+.afi-resumen-hero__grade {
+  margin-top: auto;
+  margin-bottom: calc(var(--dimension-2) * -1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-2);
+  box-sizing: border-box;
+  min-block-size: calc(var(--dimension-32) + var(--dimension-0-25));
+  padding-top: var(--dimension-4);
+  border-top: var(--stroke-default) solid color-mix(in srgb, var(--content-inverse) 35%, transparent);
+}
+
+.afi-resumen-hero__grade-title {
+  font: var(--type-label-weight) var(--type-label-size) / var(--type-label-line-height) var(--font-family-primary);
+  color: var(--hero-sub);
+}

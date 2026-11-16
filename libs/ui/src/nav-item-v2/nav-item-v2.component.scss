@@ -89,6 +89,23 @@ afi-tooltip {
   white-space: nowrap;
 }
 
+.afi-nav-item-v2__count {
+  flex: none;
+  display: inline-flex;
+}
+
+// Collapsed rail: the badge sits on the icon's corner.
+.afi-nav-item-v2--collapsed {
+  position: relative;
+
+  .afi-nav-item-v2__count {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    pointer-events: none;
+  }
+}
+
 .afi-nav-item-v2--collapsed .afi-nav-item-v2__label {
   display: none;
 }

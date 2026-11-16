@@ -1,0 +1,56 @@
+@use '../../workbench-blocks' as blocks;
+
+// Identity v2 workbench — Actions page. Reads foundations-modern tokens
+// (scoped by data-foundation="modern" on the shell).
+
+// The routed host adds no box of its own: the sections stay direct flex items of
+// the shell's main column, so the section-to-section gap is unchanged.
+:host {
+  display: contents;
+}
+
+.workbench {
+  @include blocks.workbench-common-blocks;
+
+
+  &__icon {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+
+    // Fills the parent slot instead of the fixed --icon-sm box — lets
+    // afi-icon-button-v2 drive the icon size per component size (sm vs md/lg).
+    &--fill {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  // Card demo — body copy owns its own type (the card shell never styles the
+  // projected content). Cards fill their grid cell, showing the "fills parent
+  // width" behaviour.
+  &__card-body {
+    margin: 0;
+    font-size: var(--type-body-default-size);
+    line-height: var(--type-body-default-line-height);
+    color: var(--content-secondary);
+  }
+
+  // A title and a ghost button side by side inside a box: the `edge` option pulls the
+  // button's text out to the box's padding edge so it lines up with the title.
+  &__edge-demo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-inline-size: var(--width-drawer-md);
+    padding: var(--pad-control-sm) var(--pad-control-md);
+    border: var(--stroke-hairline) solid var(--borders-default);
+    border-radius: var(--radius-surface);
+  }
+
+  &__edge-title {
+    font-size: var(--type-body-small-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-primary);
+  }
+}

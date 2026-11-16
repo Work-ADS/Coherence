@@ -1,0 +1,19 @@
+<div
+  class="afi-step-progress-v2"
+  [class.afi-step-progress-v2--all]="!phoneOnly()"
+  [attr.data-visible]="visible() ? 'true' : 'false'"
+  [style.--step-progress-total]="total() === 3 ? null : total()"
+  aria-hidden="true"
+>
+  <div class="afi-step-progress-v2__bar">
+    <div class="afi-step-progress-v2__in">
+      <b class="afi-step-progress-v2__name">{{ title() }}</b>
+      <span class="afi-step-progress-v2__count">{{ count() }}</span>
+    </div>
+    <div class="afi-step-progress-v2__track">
+      @for (n of segments(); track n) {
+        <i [class.on]="n <= current()"></i>
+      }
+    </div>
+  </div>
+</div>

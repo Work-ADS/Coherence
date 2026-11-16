@@ -1,0 +1,404 @@
+<site-workbench-component-frame group="forms" [slug]="slug()">
+  @switch (slug()) {
+    @case ('input') {
+      <p class="workbench__hint">{{ t().radiiHint }}</p>
+
+      @for (size of inputSizes; track size) {
+        <section class="workbench__section">
+          <h2 class="workbench__section-title">size="{{ size }}"</h2>
+          <div class="workbench__row workbench__row--inputs">
+            <afi-input-v2
+              class="workbench__input"
+              [size]="size"
+              [label]="t().fieldName"
+              [placeholder]="t().fieldNamePlaceholder"
+              [hint]="t().fieldNameHint"
+            />
+            <afi-input-v2
+              class="workbench__input"
+              [size]="size"
+              [label]="t().fieldName"
+              value="María García"
+              [hint]="t().fieldNameHint"
+            />
+            <afi-input-v2
+              class="workbench__input"
+              [size]="size"
+              [label]="t().fieldName"
+              value="María"
+              [error]="t().fieldRequiredError"
+            />
+            <afi-input-v2
+              class="workbench__input"
+              [size]="size"
+              [label]="t().fieldName"
+              value="María García"
+              [hint]="t().fieldNotEditable"
+              [disabled]="true"
+            />
+            <afi-input-v2
+              class="workbench__input"
+              [size]="size"
+              [label]="t().fieldName"
+              value="María García"
+              [hint]="t().fieldReadOnly"
+              [readonly]="true"
+            />
+          </div>
+        </section>
+      }
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().affixesTitle }}</h2>
+        <div class="workbench__row workbench__row--inputs">
+          <afi-input-v2
+            class="workbench__input"
+            [label]="t().fieldAmount"
+            type="number"
+            suffix="EUR"
+            placeholder="0,00"
+            [hint]="t().fieldAmountHint"
+          />
+          <afi-input-v2
+            class="workbench__input"
+            [label]="t().fieldFilter"
+            type="search"
+            [placeholder]="t().fieldFilterPlaceholder"
+            [hint]="t().fieldFilterHint"
+          >
+            <svg
+              slot="iconStart"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5L14 14" />
+            </svg>
+          </afi-input-v2>
+          <afi-input-v2
+            class="workbench__input"
+            [label]="t().fieldEmail"
+            type="email"
+            [placeholder]="t().fieldEmailPlaceholder"
+            [hint]="t().fieldEmailHint"
+          >
+            <svg
+              slot="iconEnd"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
+              <path d="M2.5 4.5L8 8.5l5.5-4" />
+            </svg>
+          </afi-input-v2>
+        </div>
+        <p class="workbench__hint">{{ t().inputHint }}</p>
+      </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">active · the field state a DateRange gives while its calendar is open</h2>
+        <div class="workbench__row workbench__row--inputs">
+          <afi-input-v2 class="workbench__input" label="Desde" placeholder="dd/mm/aaaa" hint="Use dd/mm/aaaa." [active]="true" />
+          <afi-input-v2 class="workbench__input" label="Hasta" placeholder="dd/mm/aaaa" hint="Use dd/mm/aaaa." />
+        </div>
+        <p class="workbench__hint">{{ t().inputActiveHint }}</p>
+      </section>
+    }
+    @case ('select') {
+      <p class="workbench__hint">{{ t().radiiHint }}</p>
+
+      @for (size of selectSizes; track size) {
+        <section class="workbench__section">
+          <h2 class="workbench__section-title">size="{{ size }}"</h2>
+          <div class="workbench__row workbench__row--inputs">
+            <afi-select-v2
+              class="workbench__input"
+              [size]="size"
+              [options]="selectOptions()"
+              [label]="t().fieldCompanyType"
+              [hint]="t().fieldCompanyTypeHint"
+            />
+            <afi-select-v2
+              class="workbench__input"
+              [size]="size"
+              [options]="selectOptions()"
+              value="sa"
+              [label]="t().fieldCompanyType"
+            />
+            <afi-select-v2
+              class="workbench__input"
+              [size]="size"
+              [options]="selectOptions()"
+              [label]="t().fieldCompanyType"
+              [error]="t().selectAnOption"
+            />
+            <afi-select-v2
+              class="workbench__input"
+              [size]="size"
+              [options]="selectOptions()"
+              value="sl"
+              [label]="t().fieldCompanyType"
+              [disabled]="true"
+            />
+          </div>
+        </section>
+      }
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().longListTitle }}</h2>
+        <div class="workbench__row workbench__row--inputs">
+          <afi-select-v2
+            class="workbench__input"
+            [options]="provinceOptions"
+            [label]="t().fieldProvince"
+            [hint]="t().fieldProvinceHint"
+          />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().selectHint }}</p>
+    }
+    @case ('toggle') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().toggleTitle }}</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-toggle-v2 [label]="t().notifications" />
+          <afi-toggle-v2 [label]="t().notifications" [checked]="true" />
+          <afi-toggle-v2 [label]="t().notifications" [disabled]="true" />
+          <afi-toggle-v2 [label]="t().notifications" [checked]="true" [disabled]="true" />
+          <afi-toggle-v2 [ariaLabel]="t().toggleNoLabel" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().toggleHint }}</p>
+    }
+    @case ('segmented-control') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().segmentedTitle }}</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-segmented-control-v2
+            [options]="segmentedPeriodo()"
+            [(value)]="segPeriodo"
+            [ariaLabel]="t().period"
+          />
+          <afi-segmented-control-v2
+            [options]="segmentedVista()"
+            [(value)]="segVista"
+            [ariaLabel]="t().viewLabel"
+          />
+          <afi-segmented-control-v2
+            [options]="segmentedEstado()"
+            [(value)]="segEstado"
+            [ariaLabel]="t().statusLabel"
+          />
+          <afi-segmented-control-v2
+            [options]="segmentedFrecuencia()"
+            [(value)]="segFrecuencia"
+            [ariaLabel]="t().frequency"
+          />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().segmentedHint }}</p>
+    }
+    @case ('checkbox') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().checkboxTitle }}</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-checkbox-v2 [label]="t().unchecked" />
+          <afi-checkbox-v2 [label]="t().checked" [checked]="true" />
+          <afi-checkbox-v2 [label]="t().indeterminate" [indeterminate]="true" />
+          <afi-checkbox-v2 [label]="t().disabled" [disabled]="true" />
+          <afi-checkbox-v2 [label]="t().checkedDisabled" [checked]="true" [disabled]="true" />
+          <afi-checkbox-v2
+            [label]="t().indeterminateDisabled"
+            [indeterminate]="true"
+            [disabled]="true"
+          />
+          <afi-checkbox-v2 [ariaLabel]="t().checkboxNoLabel" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().checkboxHint }}</p>
+    }
+    @case ('radio') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().radioTitle }}</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-radio-group-v2 [legend]="t().riskProfile" [value]="'moderado'">
+            <afi-radio-v2 value="conservador" [label]="t().conservative" />
+            <afi-radio-v2 value="moderado" [label]="t().moderate" />
+            <afi-radio-v2 value="dinamico" [label]="t().dynamic" />
+          </afi-radio-group-v2>
+
+          <afi-radio-group-v2 [legend]="t().withDisabledOption" [value]="'a'">
+            <afi-radio-v2 value="a" [label]="t().optionA" />
+            <afi-radio-v2 value="b" [label]="t().optionB" />
+            <afi-radio-v2 value="c" [label]="t().optionCDisabled" [disabled]="true" />
+          </afi-radio-group-v2>
+
+          <afi-radio-group-v2
+            [legend]="t().disabledGroup"
+            [value]="'x'"
+            [disabled]="true"
+          >
+            <afi-radio-v2 value="x" [label]="t().optionX" />
+            <afi-radio-v2 value="y" [label]="t().optionY" />
+          </afi-radio-group-v2>
+
+          <afi-radio-group-v2
+            [legend]="t().horizontal"
+            orientation="horizontal"
+            [value]="'si'"
+          >
+            <afi-radio-v2 value="si" [label]="t().yes" />
+            <afi-radio-v2 value="no" [label]="t().no" />
+          </afi-radio-group-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().radioHint }}</p>
+    }
+    @case ('slider') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">value · unit · minLabel/maxLabel · empty</h2>
+        <div class="workbench__grid">
+          <afi-slider-v2 label="Plazo de la financiación" [min]="5" [max]="25" [step]="1" unit="años" minLabel="5" maxLabel="25" [(value)]="sliderValue" />
+          <afi-slider-v2 label="Porcentaje de entrada" [min]="0" [max]="100" [step]="5" unit="%" [(value)]="sliderEmpty" />
+        </div>
+        <p class="workbench__hint">{{ t().hintForms }}</p>
+      </section>
+    }
+    @case ('select-all-bar') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">unchecked · checked · indeterminate · count · slot=stuck</h2>
+        <div class="workbench__stack">
+          <afi-select-all-bar />
+          <afi-select-all-bar [checked]="true" count="5 de 5" />
+          <afi-select-all-bar [indeterminate]="true" count="2 de 5" />
+          <afi-select-all-bar count="0 de 5">
+            <afi-tag-v2 slot="stuck" kind="system" label="Ahorro 1.240 €" />
+          </afi-select-all-bar>
+        </div>
+        <p class="workbench__hint">{{ t().hintPatterns }}</p>
+      </section>
+    }
+    @case ('choice-card') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">afi-choice-card-group · columns=3 · disabled option · value</h2>
+        <afi-choice-card-group label="Tipo de inmueble" name="inmueble" [options]="choiceOptions" [(value)]="choiceValue" />
+        <h2 class="workbench__section-title">afi-choice-card · checked · disabled · hasMedia</h2>
+        <div class="workbench__grid">
+          <afi-choice-card title="Edificio completo" help="Comunidad de propietarios" value="a" [checked]="choiceSingle()" name="solo" (picked)="choiceSingle.set(true)" />
+          <afi-choice-card title="Vivienda" help="Seleccionada" value="b" [checked]="true" name="solo" />
+          <afi-choice-card title="Local" help="No disponible" value="c" [disabled]="true" name="solo" />
+          <afi-choice-card title="Con imagen" help="Slot media" value="d" [hasMedia]="true" name="solo">
+            <afi-property-model class="workbench__model" slot="media" type="vivienda" />
+          </afi-choice-card>
+        </div>
+      </section>
+    }
+    @case ('custom-measure-form') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">saved · cancelled · validation (guarde vacío)</h2>
+        <div class="workbench__row workbench__row--wide">
+          <afi-custom-measure-form (saved)="onMeasureAction($event.name)" (cancelled)="onMeasureAction('Cancelado')" />
+        </div>
+      </section>
+    }
+    @case ('number-stepper') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">value · unit · min · max · step</h2>
+        <div class="workbench__row workbench__row--inputs">
+          <afi-number-stepper-v2 label="Plazo de la financiación" unit="años" [min]="1" [max]="25" [(value)]="stepperTerm" hint="Entre 1 y 25 años." />
+          <afi-number-stepper-v2 label="Superficie" unit="m²" [min]="0" [step]="5" [(value)]="stepperSurface" />
+          <afi-number-stepper-v2 label="Viviendas" [min]="1" [max]="12" [(value)]="stepperDwellings" [required]="true" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">error · disabled · readonly · empty</h2>
+        <div class="workbench__row workbench__row--inputs">
+          <afi-number-stepper-v2 label="Plantas" [min]="1" [max]="10" [value]="0" error="Indique al menos una planta." />
+          <afi-number-stepper-v2 label="Año de construcción" [value]="1978" [disabled]="true" />
+          <afi-number-stepper-v2 label="Orientación (grados)" [value]="180" [readonly]="true" />
+          <afi-number-stepper-v2 label="Sin valor" [(value)]="stepperEmpty" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().numberStepperHint }}</p>
+    }
+    @case ('file-chip') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">icon · file-text · file · image × meta × removable</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-file-chip-v2 name="Informe de rehabilitación.pdf" meta="1,2 MB" />
+          <afi-file-chip-v2 name="Presupuesto.xlsx" meta="86 KB" icon="file" />
+          <afi-file-chip-v2 name="Fachada norte.jpg" meta="3,4 MB" icon="image" />
+          <afi-file-chip-v2 name="Sin tamaño.pdf" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">removable · remove · removeLabel</h2>
+        <div class="workbench__row workbench__row--toggles">
+          @for (file of files(); track file.name) {
+            <afi-file-chip-v2 [name]="file.name" [meta]="file.meta" [icon]="file.icon" [removable]="true" removeLabel="Quitar archivo" (remove)="removeFile(file.name)" />
+          }
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="resetFiles()">{{ t().demoReset }}</afi-button-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().fileChipHint }}</p>
+    }
+    @case ('calendar') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">start · single date · picked</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-calendar-v2 class="workbench__calendar" [start]="calSingle()" [month]="calMonth" [today]="calToday" (picked)="calSingle.set($event)" />
+        </div>
+        <p class="workbench__cell-label">picked = {{ formatDay(calSingle()) }}</p>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">start + end · band · hover preview (pick a day, then hover another)</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-calendar-v2 class="workbench__calendar" [start]="rangeStart()" [end]="rangeEnd()" [month]="calMonth" [today]="calToday" (picked)="pickRange($event)" />
+        </div>
+        <p class="workbench__cell-label">{{ formatDay(rangeStart()) }} → {{ formatDay(rangeEnd()) }}</p>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">min · max · weekStart · monthChange</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-calendar-v2 class="workbench__calendar" [start]="calLimited()" [month]="calMonth" [today]="calToday" [min]="calMin" [max]="calMax" (picked)="calLimited.set($event)" (monthChange)="calMonthSeen.set($event)" />
+          <afi-calendar-v2 class="workbench__calendar" [month]="calMonth" [today]="calToday" [weekStart]="0" />
+        </div>
+        <p class="workbench__cell-label">min {{ formatDay(calMin) }} · max {{ formatDay(calMax) }} · month = {{ formatDay(calMonthSeen()) }}</p>
+      </section>
+      <p class="workbench__hint">{{ t().calendarHint }}</p>
+      <p class="workbench__hint">{{ t().calendarKeyboardHint }}</p>
+    }
+    @case ('date-range') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">empty · filled · rangeChange</h2>
+        <div class="workbench__stack">
+          <afi-date-range-v2 [today]="calToday" (rangeChange)="rangeEchoEmpty.set(formatRange($event))" />
+          <afi-date-range-v2 [start]="filledStart" [end]="filledEnd" [today]="calToday" (rangeChange)="rangeEchoFilled.set(formatRange($event))" />
+        </div>
+        <p class="workbench__cell-label">{{ rangeEchoEmpty() }} · {{ rangeEchoFilled() }}</p>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">min · max · errors: format, order, limits</h2>
+        <div class="workbench__row--wide workbench__row">
+          <afi-date-range-v2 [today]="calToday" [min]="limitMin" [max]="limitMax" />
+        </div>
+        <p class="workbench__hint">{{ t().dateRangeErrorsHint }}</p>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">presets · false · custom list · labels</h2>
+        <div class="workbench__stack">
+          <afi-date-range-v2 [today]="calToday" [presets]="false" />
+          <afi-date-range-v2 [today]="calToday" [presets]="customPresets" fromLabel="Entrada" toLabel="Salida" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().dateRangeHint }}</p>
+    }
+  }
+</site-workbench-component-frame>

@@ -1,0 +1,65 @@
+<div #root class="afi-date-range-v2" (keydown.escape)="onRootKey()" (click)="onRootClick($event)">
+  @for (f of fields(); track f.k) {
+    <div class="afi-date-range-v2__field">
+      <label class="afi-date-range-v2__label" [for]="id(f.k)">{{ f.label }}</label>
+      <div
+        class="afi-date-range-v2__box afi-input-v2__field"
+        [class.afi-date-range-v2__box--error]="error(f.k)"
+        [class.afi-date-range-v2__box--active]="open() && pick() === f.k"
+        [class.afi-input-v2__field--active]="open() && pick() === f.k"
+      >
+        <input
+          class="afi-date-range-v2__control"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          [id]="id(f.k)"
+          [placeholder]="L().placeholder"
+          [value]="text(f.k)"
+          [attr.aria-invalid]="error(f.k) ? 'true' : null"
+          [attr.aria-describedby]="error(f.k) ? id(f.k) + '-h' : null"
+          (input)="onType(f.k, $any($event.target).value)"
+          (blur)="onBlur(f.k)"
+        />
+        <button
+          type="button"
+          class="afi-date-range-v2__open"
+          [attr.data-open]="f.k"
+          [attr.aria-label]="f.pickLabel"
+          [attr.title]="f.pickLabel"
+          aria-haspopup="dialog"
+          [attr.aria-expanded]="open() && pick() === f.k ? 'true' : 'false'"
+          (pointerdown)="onButtonDown()"
+          (click)="onButton(f.k)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg>
+        </button>
+      </div>
+      @if (error(f.k)) {
+        <p class="afi-date-range-v2__help" [id]="id(f.k) + '-h'" role="alert">{{ error(f.k) }}</p>
+      }
+    </div>
+  }
+  <afi-popover-v2 class="afi-date-range-v2__popover" [open]="open()" (openChange)="onOpenChange($event)" [title]="L().dialog" [closeLabel]="L().close" [width]="panelWidth">
+    @if (list().length) {
+      <div class="afi-date-range-v2__presets" role="group" [attr.aria-label]="L().presets">
+        @for (p of list(); track $index) {
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="applyPreset(p)">{{ p.label }}</afi-button-v2>
+        }
+      </div>
+    }
+    <afi-calendar-v2
+      [start]="from()"
+      [end]="to()"
+      [min]="min()"
+      [max]="max()"
+      [today]="today()"
+      [locale]="locale()"
+      [labels]="{ prev: L().prev, next: L().next }"
+      (picked)="onCalendarPick($event)"
+    />
+    @if (from() || to()) {
+      <afi-button-v2 slot="footer" variant="ghost" size="sm" (clicked)="clear()">{{ L().clear }}</afi-button-v2>
+    }
+  </afi-popover-v2>
+</div>

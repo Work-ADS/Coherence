@@ -1,0 +1,61 @@
+// afi-meter-pill-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → MeterPill.
+
+:host {
+  display: block;
+}
+
+.afi-meter-pill-v2 {
+  position: relative;
+  block-size: var(--dimension-7);
+  border-radius: var(--radius-full);
+  // Tick track: a hairline every (dimension-2 + hairline).
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-neutral-300) 0 var(--stroke-default),
+    transparent var(--stroke-default) calc(var(--dimension-2) + var(--stroke-default))
+  );
+
+  &__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    max-inline-size: 100%;
+    // Never narrower than the label: a short bar grows to fit its text.
+    min-inline-size: max-content;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    padding-inline: var(--dimension-3);
+    border-radius: var(--radius-full);
+    transition: inline-size var(--motion-duration-slow) var(--motion-easing-standard);
+  }
+
+  &__label {
+    font: 600 var(--type-caption-size) / 1 var(--font-family-primary);
+    color: var(--content-inverse);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &--before &__fill {
+    background: var(--color-neutral-500);
+  }
+
+  &--after &__fill {
+    background: linear-gradient(
+      90deg,
+      var(--highlight-gradient-from) 0%,
+      var(--highlight-gradient-via) 55%,
+      var(--highlight-gradient-to) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-meter-pill-v2__fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,24 @@
+<ng-template #content><ng-content /></ng-template>
+@if (href(); as url) {
+  <a
+    class="afi-link-v2"
+    [class.afi-link-v2--inline]="inline()"
+    [attr.href]="disabled() ? null : url"
+    [attr.target]="target()"
+    [attr.rel]="rel()"
+    [attr.aria-disabled]="disabled() ? 'true' : null"
+    (click)="clicked.emit($event)"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else {
+  <button
+    type="button"
+    class="afi-link-v2"
+    [class.afi-link-v2--inline]="inline()"
+    [disabled]="disabled()"
+    (click)="clicked.emit($event)"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </button>
+}

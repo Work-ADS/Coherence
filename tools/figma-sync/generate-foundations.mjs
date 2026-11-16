@@ -125,16 +125,16 @@ const files = {};
     const name = cssName(v.name);
     let val = v.values['Modern'];
     if (v.name === 'font/family/primary') {
-      val = `'IBM Plex Sans', sans-serif`; // Figma stores "IBM plex sans"; casing normalized
+      val = `'Libre Franklin Afi', 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif`; // Afi product font is Libre Franklin (decision 2026-11-11). Figma still stores "IBM plex sans": overridden here on purpose
     } else if (v.name === 'font/family/mono') {
-      val = `'IBM Plex Mono', monospace`;
+      val = 'var(--font-family-primary)'; // one family: no separate mono face
     } else if (v.name.startsWith('font/letter-spacing/')) {
       val = val === 0 ? '0' : `${val}em`;
     }
     body += `  --${name}: ${val};\n`;
   }
   body += '}\n';
-  files['primitive-type.scss'] = header('primitive-type.scss — font primitives (mode: Modern)', "// IBM Plex Sans is loaded in apps/site/src/index.html alongside Roboto Serif.") + body;
+  files['primitive-type.scss'] = header('primitive-type.scss — font primitives (mode: Modern)', "// Libre Franklin is loaded in apps/site/src/index.html alongside Roboto Serif.") + body;
 }
 
 // --- primitive-motion.scss -----------------------------------------------------
@@ -274,6 +274,8 @@ files['index.scss'] = header('index.scss — foundations-modern entrypoint', `//
    "@import './semantic-dimensions.scss';",
    "@import './semantic-spacing.scss';",
    "@import './semantic-typography.scss';",
+   "@import './afi-theme.scss'; // hand-authored Afi theme: wins over everything above",
+   "@import './motion-exit.scss'; // hand-authored: closing fallback keyframes (afi-exit-pop/fade/slide)",
   ].join('\n') + '\n';
 
 // --- write ----------------------------------------------------------------------

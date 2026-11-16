@@ -15,7 +15,10 @@ import { LanguageToggleComponent } from './components/language-toggle/language-t
 import { FeedbackOverlayComponent } from './components/feedback-overlay/feedback-overlay.component';
 import { EmbedService } from './services/embed.service';
 import { LanguageService } from './services/language.service';
-import { LogoComponent, TopBarComponent, NavbarItemV2Component, ToastHostComponent } from '@coherence/ui';
+import { LogoComponent } from '@coherence/ui/logo';
+import { TopBarComponent } from '@coherence/ui/top-bar';
+import { NavbarItemV2Component } from '@coherence/ui/navbar-item-v2';
+import { ToastHostComponent } from '@coherence/ui/toast';
 
 @Component({
   selector: 'app-root',

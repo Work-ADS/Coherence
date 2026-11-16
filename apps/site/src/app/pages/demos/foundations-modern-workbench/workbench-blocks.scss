@@ -1,0 +1,98 @@
+// Content blocks every workbench group page shares (headings, sections, grids,
+// rows, hints). Included inside `.workbench { … }` by each group's stylesheet.
+@mixin workbench-common-blocks {
+  // Vertical rhythm of a component page: sections are spaced by their own top
+  // margin (a flex item's margins never collapse), the title sits one step above
+  // its content, and a hint hugs the block it explains.
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-4);
+
+    &:not(:first-child) {
+      margin-block-start: var(--dimension-10);
+    }
+
+    // A hint that opens the page (the radius note) sits close above its first section.
+    .workbench__hint:first-child + & {
+      margin-block-start: var(--dimension-5);
+    }
+  }
+
+  &__section-title {
+    padding-block-end: var(--gap-control-md);
+    border-block-end: var(--stroke-hairline) solid var(--borders-default);
+    font-family: var(--font-family-mono);
+    font-size: var(--type-label-size);
+    font-weight: var(--type-label-weight);
+    line-height: var(--type-label-line-height);
+    color: var(--content-secondary);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-menu-min)), 1fr));
+    gap: var(--layout-gap-default);
+  }
+
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-control-md);
+  }
+
+  &__cell-label {
+    font-family: var(--font-family-mono);
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-tertiary);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--layout-gap-default);
+
+    &--stretch {
+      display: block;
+      max-inline-size: var(--width-drawer-sm);
+    }
+
+    // Room for a form that needs more than a button's width.
+    &--wide {
+      display: block;
+      max-inline-size: var(--width-drawer-lg);
+    }
+
+    &--inputs {
+      align-items: flex-start;
+      gap: var(--layout-gap-comfortable);
+    }
+
+    &--toggles {
+      gap: var(--layout-gap-comfortable);
+    }
+
+    // Room below so a tooltip or popover panel has somewhere to open.
+    &--roomy {
+      padding-block-end: var(--layout-gap-comfortable);
+    }
+  }
+
+  &__hint {
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-placeholder);
+
+    &:not(:first-child) {
+      margin-block-start: var(--dimension-3);
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap-default);
+  }
+}

@@ -1,0 +1,8 @@
+<p class="afi-prompt-link-v2">
+  {{ text() }}
+  @if (href(); as url) {
+    <a class="afi-prompt-link-v2__link" [attr.href]="url" (click)="linkClick.emit($event)">{{ linkLabel() }}</a>
+  } @else {
+    <button type="button" class="afi-prompt-link-v2__link" (click)="linkClick.emit($event)">{{ linkLabel() }}</button>
+  }
+</p>

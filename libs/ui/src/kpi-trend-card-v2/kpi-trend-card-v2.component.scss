@@ -1,0 +1,160 @@
+// afi-kpi-trend-card-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → KpiTrendCard.
+@use '../styles/metric-card-v2' as *;
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.afi-kpi-trend-card-v2 {
+  @include metric-card-v2;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &--chart {
+    padding-block-end: calc(var(--dimension-24) + var(--dimension-6));
+  }
+  > :not(.afi-kpi-trend-card-v2__chart) {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__value {
+    font-size: clamp(var(--type-display-size), 18cqi, var(--dimension-16));
+    line-height: 1;
+  }
+  &__chevron {
+    inline-size: var(--icon-xs);
+    block-size: var(--icon-xs);
+  }
+
+  &__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dimension-2);
+    flex: none;
+    margin-inline-start: auto;
+  }
+  // Delta badge: tinted fill by tone, arrow + signed figure (never colour alone).
+  &__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dimension-1);
+    block-size: var(--height-badge-sm);
+    padding-inline: var(--pad-control-sm);
+    border-radius: var(--radius-chip-sm);
+    font-size: var(--type-label-size);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    svg {
+      inline-size: var(--icon-xs);
+      block-size: var(--icon-xs);
+    }
+  }
+  &--good &__delta {
+    background: var(--success-background);
+    color: var(--success-foreground);
+  }
+  &--bad &__delta {
+    background: var(--error-background);
+    color: var(--error-foreground);
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-2);
+    min-inline-size: 0;
+  }
+  &__sub {
+    align-self: flex-start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-secondary);
+  }
+  &__sub-figure {
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+  &--good &__sub-figure { color: var(--success-foreground); }
+  &--bad &__sub-figure { color: var(--error-foreground); }
+
+  // Chart sits in the lower right 60% and never behind the figure.
+  &__chart {
+    position: absolute;
+    z-index: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inline-size: 60%;
+    block-size: calc(var(--dimension-24) + var(--dimension-6) + var(--dimension-6));
+    pointer-events: none;
+
+    > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+    }
+  }
+  &__stop {
+    &--top { stop-opacity: 0.18; }
+    &--bottom { stop-opacity: 0; }
+  }
+  &--good &__stop { stop-color: var(--success-foreground); }
+  &--bad &__stop { stop-color: var(--error-foreground); }
+  &__line {
+    fill: none;
+    stroke-width: var(--stroke-strong);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  &--good &__line { stroke: var(--success-foreground); }
+  &--bad &__line { stroke: var(--error-foreground); }
+  &__point {
+    position: absolute;
+    inline-size: var(--dimension-2);
+    block-size: var(--dimension-2);
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 0 var(--stroke-strong) var(--background-surface);
+    transform: translate(-50%, -50%);
+  }
+  &--good &__point { background: var(--success-foreground); }
+  &--bad &__point { background: var(--error-foreground); }
+  &__guide {
+    position: absolute;
+    inset-block-end: 0;
+    border-inline-start: var(--stroke-hairline) dashed var(--borders-hover);
+  }
+  &__tip {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-0-25);
+    padding: var(--dimension-1) var(--dimension-2);
+    border: var(--stroke-hairline) solid var(--chart-tooltip-border);
+    border-radius: var(--radius-md);
+    background: var(--chart-tooltip-background);
+    font-size: var(--type-label-size);
+    line-height: var(--type-label-line-height);
+    color: var(--chart-tooltip-text);
+    white-space: nowrap;
+    transform: translate(calc(-100% - var(--dimension-2-5)), -50%);
+
+    strong {
+      font-weight: var(--font-weight-medium);
+      font-variant-numeric: tabular-nums;
+    }
+    span {
+      color: var(--content-secondary);
+    }
+  }
+}

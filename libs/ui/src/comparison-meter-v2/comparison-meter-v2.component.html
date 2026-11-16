@@ -1,0 +1,28 @@
+<div class="afi-comparison-meter-v2">
+  @for (bar of bars(); track bar.kind) {
+    <div class="afi-comparison-meter-v2__row">
+      <span class="afi-comparison-meter-v2__label">{{ bar.row.label }}</span>
+      <span class="afi-comparison-meter-v2__value">
+        {{ bar.row.value }}
+        @if (bar.row.unit) {
+          <span class="afi-comparison-meter-v2__unit">{{ bar.row.unit }}</span>
+        }
+      </span>
+    </div>
+    <div
+      class="afi-comparison-meter-v2__segments"
+      [class.afi-comparison-meter-v2__segments--before]="bar.kind === 'before'"
+      [class.afi-comparison-meter-v2__segments--after]="bar.kind === 'after'"
+      role="img"
+      [attr.aria-label]="bar.ariaLabel"
+    >
+      @for (seg of bar.segments; track $index) {
+        <i
+          class="afi-comparison-meter-v2__segment"
+          [class.afi-comparison-meter-v2__segment--on]="seg.on"
+          [style.--k]="seg.k"
+        ></i>
+      }
+    </div>
+  }
+</div>

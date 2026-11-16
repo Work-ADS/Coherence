@@ -1,0 +1,92 @@
+// afi-slide-button-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → SlideButton. Unencapsulated: it restyles the
+// inner Button v2 (`.btn-v2`) the way the DS composes Button.
+
+.afi-slide-button-v2 {
+  --_on: var(--brand-content-default, var(--content-inverse));
+  --_acc: var(--brand-accent, var(--content-inverse));
+  --_acc-on: var(--brand-accent-content, var(--brand-background-default));
+  --_line: var(--brand-outline, var(--content-primary));
+
+  .btn-v2 {
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    transition: color var(--motion-duration-fast) var(--motion-easing-standard) 100ms;
+  }
+  &--rounded .btn-v2 {
+    border-radius: var(--radius-md);
+  }
+
+  &--filled {
+    --_fill: var(--_acc);
+    --_fill-on: var(--_acc-on);
+
+    .btn-v2 {
+      color: var(--_on);
+    }
+    .btn-v2:hover:not(:disabled),
+    .btn-v2:active:not(:disabled) {
+      background-color: var(--brand-background-default);
+    }
+  }
+  &--outline {
+    --_fill: var(--brand-background-default);
+    --_fill-on: var(--_on);
+
+    .btn-v2,
+    .btn-v2:hover:not(:disabled),
+    .btn-v2:active:not(:disabled) {
+      background-color: transparent;
+    }
+    .btn-v2 {
+      color: var(--_line);
+      box-shadow: inset 0 0 0 var(--stroke-default) var(--_line);
+    }
+  }
+
+  // The layer that slides in from the left, under the label (no layout shift).
+  &__fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--_fill);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--motion-duration-slow) var(--motion-easing-standard);
+  }
+  .btn-v2:disabled .afi-slide-button-v2__fill {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .afi-slide-button-v2 .btn-v2:hover:not(:disabled) .afi-slide-button-v2__fill {
+    clip-path: inset(0);
+  }
+  .afi-slide-button-v2 .btn-v2:hover:not(:disabled) {
+    color: var(--_fill-on);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .afi-slide-button-v2 .btn-v2:active:not(:disabled) .afi-slide-button-v2__fill {
+    clip-path: inset(0);
+  }
+  .afi-slide-button-v2 .btn-v2:active:not(:disabled) {
+    color: var(--_fill-on);
+  }
+}
+// Reduced motion: the colour flips instantly, no slide.
+@media (prefers-reduced-motion: reduce) {
+  .afi-slide-button-v2 .btn-v2,
+  .afi-slide-button-v2__fill {
+    transition: none;
+  }
+  .afi-slide-button-v2 .btn-v2:hover:not(:disabled) .afi-slide-button-v2__fill,
+  .afi-slide-button-v2 .btn-v2:active:not(:disabled) .afi-slide-button-v2__fill {
+    clip-path: inset(0);
+  }
+  .afi-slide-button-v2 .btn-v2:hover:not(:disabled),
+  .afi-slide-button-v2 .btn-v2:active:not(:disabled) {
+    color: var(--_fill-on);
+  }
+}

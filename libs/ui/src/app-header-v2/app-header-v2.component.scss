@@ -1,0 +1,271 @@
+// afi-app-header-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → AppHeader (bundle.css, v90 live). The host is the bar.
+// ViewEncapsulation.None: the rules reach the projected logo, stepper and reference code.
+
+.afi-app-header-v2 {
+  // The bar is its own query container: every layout rule below answers to the bar's
+  // width, not the window's, so it works in any frame and on the page alike.
+  display: block;
+  container-type: inline-size;
+  background: var(--background-surface);
+  color: var(--content-primary);
+  border-block-end: var(--stroke-default) solid var(--borders-default);
+  position: sticky;
+  inset-block-start: var(--app-header-top, var(--dimension-0));
+  z-index: var(--z-header, 15);
+  transition:
+    background-color var(--mo-dur-out) var(--mo-ease-out),
+    border-color var(--mo-dur-out) var(--mo-ease-out);
+
+  &--stuck {
+    background: var(--bar-glass-background);
+    -webkit-backdrop-filter: var(--bar-glass-filter);
+    backdrop-filter: var(--bar-glass-filter);
+  }
+}
+
+.afi-app-header-v2__row {
+  display: flex;
+  align-items: center;
+  gap: var(--dimension-4);
+  padding: var(--dimension-3) var(--dimension-6);
+}
+
+.afi-app-header-v2__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--dimension-3);
+  flex: none;
+  min-inline-size: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: var(--stroke-focus) solid var(--borders-focus);
+    outline-offset: var(--dimension-0-5);
+    border-radius: var(--dimension-1);
+  }
+
+  // The projected logo: an svg or img.
+  > [slot='logo'] {
+    block-size: calc(var(--dimension-5) + var(--dimension-0-5));
+    inline-size: auto;
+    aspect-ratio: var(--app-logo-ratio, 95 / 32);
+    flex: none;
+    display: block;
+    overflow: visible;
+  }
+}
+
+.afi-app-header-v2__sep {
+  flex: none;
+  inline-size: var(--stroke-default);
+  block-size: calc(var(--dimension-4) + var(--dimension-0-25));
+  background: var(--borders-default);
+}
+
+// No hairline without a logo before it.
+.afi-app-header-v2__brand:not(:has(> [slot='logo'])) .afi-app-header-v2__sep {
+  display: none;
+}
+
+.afi-app-header-v2__name {
+  font-family: var(--font-family-primary);
+  font-size: calc(var(--dimension-3-5) + var(--dimension-0-25));
+  font-weight: var(--font-weight-medium);
+  line-height: 1.1;
+  letter-spacing: normal;
+  color: var(--content-primary);
+  white-space: nowrap;
+}
+
+.afi-app-header-v2__middle {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.afi-app-header-v2__end {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  flex: none;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// ── Responsive layout: container queries on the bar's own width ───────────────
+// The centred three-part grid needs room for the brand, the middle slot and the end slot
+// side by side (a wide stepper next to a long product name does not fit in 900); below
+// it the middle slot wraps to its own row, centred, so nothing ever overlaps.
+@container (min-width: 1200px) {
+  .afi-app-header-v2--flow .afi-app-header-v2__row {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    column-gap: var(--dimension-4);
+
+    > .afi-app-header-v2__brand {
+      justify-self: start;
+    }
+
+    > .afi-app-header-v2__middle {
+      justify-self: center;
+    }
+
+    > .afi-app-header-v2__end {
+      justify-self: end;
+      margin-inline-start: 0;
+    }
+  }
+}
+
+@container (max-width: 1199px) {
+  .afi-app-header-v2--flow .afi-app-header-v2__row {
+    flex-wrap: wrap;
+    row-gap: var(--dimension-2);
+
+    > .afi-app-header-v2__middle {
+      order: 3;
+      flex: 1 0 100%;
+      justify-content: center;
+    }
+  }
+
+  // A stepper centred under the brand when the header wraps.
+  .afi-stepper__list {
+    justify-content: center;
+  }
+}
+
+// The reference code gives up its caption first (still read by screen readers).
+@container (max-width: 1100px) {
+  .afi-app-header-v2--flow .afi-copy-code-v2__label {
+    position: absolute;
+    inline-size: var(--dimension-0-25);
+    block-size: var(--dimension-0-25);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+// Phone sizes: a narrow bar, or `compact` at any width.
+@container (max-width: 640px) {
+  .afi-app-header-v2 .afi-copy-code-v2__label {
+    position: absolute;
+    inline-size: var(--dimension-0-25);
+    block-size: var(--dimension-0-25);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .afi-app-header-v2 .afi-copy-code-v2__btn {
+    min-inline-size: 0;
+    padding-inline: var(--dimension-2);
+  }
+
+  .afi-app-header-v2__row {
+    padding: var(--dimension-2-5) var(--dimension-4);
+  }
+
+  .afi-app-header-v2--flow .afi-app-header-v2__row {
+    row-gap: var(--dimension-1-5);
+    column-gap: var(--dimension-2);
+
+    > .afi-app-header-v2__end {
+      margin-inline-start: auto;
+    }
+  }
+
+  .afi-app-header-v2__brand {
+    gap: var(--dimension-2-5);
+
+    > [slot='logo'] {
+      block-size: calc(var(--dimension-4-5) + var(--dimension-0-25));
+    }
+  }
+
+  .afi-app-header-v2__sep {
+    block-size: calc(var(--dimension-3-5) + var(--dimension-0-25));
+  }
+
+  .afi-app-header-v2__name {
+    font-size: var(--dimension-3-5);
+  }
+
+  // A long product name gives way (ellipsis) so the end slot always fits.
+  .afi-app-header-v2__brand {
+    flex: 0 1 auto;
+  }
+
+  .afi-app-header-v2__name {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .afi-app-header-v2:not(.afi-app-header-v2--flow) .afi-app-header-v2__end {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+}
+
+.afi-app-header-v2--compact .afi-app-header-v2__row {
+  padding: var(--dimension-2-5) var(--dimension-4);
+}
+
+.afi-app-header-v2--compact {
+  .afi-app-header-v2__brand {
+    gap: var(--dimension-2-5);
+
+    > [slot='logo'] {
+      block-size: calc(var(--dimension-4-5) + var(--dimension-0-25));
+    }
+  }
+
+  .afi-app-header-v2__sep {
+    block-size: calc(var(--dimension-3-5) + var(--dimension-0-25));
+  }
+
+  .afi-app-header-v2__name {
+    font-size: var(--dimension-3-5);
+  }
+}
+
+@container (max-width: 360px) {
+  .afi-app-header-v2__sep {
+    display: none;
+  }
+
+  .afi-app-header-v2__brand {
+    gap: var(--dimension-1-5);
+
+    > [slot='logo'] {
+      block-size: var(--dimension-4-5);
+    }
+  }
+
+  .afi-app-header-v2--flow .afi-app-header-v2__row {
+    padding-inline: var(--dimension-3);
+    column-gap: var(--dimension-1-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-app-header-v2 {
+    transition: none;
+  }
+}

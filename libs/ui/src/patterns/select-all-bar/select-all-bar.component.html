@@ -1,0 +1,7 @@
+<afi-sticky-bar-v2 class="afi-select-all-bar">
+  <div class="afi-select-all-bar__extra"><ng-content select="[slot=stuck]" /></div>
+  <afi-checkbox-v2 [label]="label()" [checked]="checked()" (checkedChange)="checked.set($event)" [indeterminate]="indeterminate()" />
+  @if (count()) {
+    <span class="afi-select-all-bar__count" aria-live="polite">{{ count() }}</span>
+  }
+</afi-sticky-bar-v2>

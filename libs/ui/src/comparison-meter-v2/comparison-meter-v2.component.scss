@@ -1,0 +1,91 @@
+// afi-comparison-meter-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → ComparisonMeter. The DS layers several rule
+// sets on the same selectors; this file is the merged, final cascade.
+//
+// "after" lights in Afi blue; its lit segments step through the Afi blue
+// gradient (each segment carries --k, 0..1). The container queries react to an
+// ancestor that sets `container-type` (e.g. a card); without one they are inert.
+
+:host {
+  display: block;
+}
+
+.afi-comparison-meter-v2 {
+  --comparison-meter-before: var(--color-neutral-500);
+  --comparison-meter-after: var(--brand-afi-blue);
+  --comparison-meter-track: var(--color-neutral-200);
+  --afi-grad-a: var(--highlight-gradient-from);
+  --afi-grad-c: var(--highlight-gradient-to);
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--dimension-2);
+  }
+
+  &__label {
+    font-size: var(--type-body-small-size);
+    font-weight: 600;
+    color: var(--content-secondary);
+    white-space: nowrap;
+  }
+
+  &__value {
+    font: 700 var(--type-body-large-size) / var(--type-body-large-line-height) var(--font-family-primary);
+    font-variant-numeric: tabular-nums;
+    color: var(--content-primary);
+    letter-spacing: var(--font-letter-spacing-tight);
+    white-space: nowrap;
+  }
+
+  &__unit {
+    margin-inline-start: var(--dimension-1);
+    font-size: var(--type-body-small-size);
+    font-weight: 500;
+    letter-spacing: var(--font-letter-spacing-normal);
+    color: var(--content-secondary);
+  }
+
+  &__segments {
+    display: flex;
+    gap: var(--dimension-0-5);
+  }
+
+  &__segment {
+    flex: 1;
+    block-size: var(--dimension-3);
+    border-radius: var(--dimension-0-75);
+    background: var(--comparison-meter-track);
+    transition: background-color var(--motion-duration-base) var(--motion-easing-standard);
+  }
+
+  &__segments--before &__segment--on {
+    background: var(--comparison-meter-before);
+  }
+
+  &__segments--after &__segment--on {
+    background: color-mix(in srgb, var(--afi-grad-c) calc(var(--k, 0) * 100%), var(--afi-grad-a));
+  }
+}
+
+@container (min-width: 740px) {
+  .afi-comparison-meter-v2__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@container (min-width: 700px) {
+  .afi-comparison-meter-v2__value {
+    font-size: var(--type-h4-size);
+    line-height: var(--type-h4-line-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-comparison-meter-v2__segment {
+    transition: none;
+  }
+}

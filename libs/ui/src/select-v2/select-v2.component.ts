@@ -16,6 +16,7 @@ import {
   viewChildren,
 } from '@angular/core';
 
+import { presenceV2 } from '../motion-v2';
 import { MenuV2Component } from '../menu-v2/menu-v2.component';
 import { MenuItemV2Component } from '../menu-v2/menu-item-v2.component';
 
@@ -70,6 +71,7 @@ interface PanelCoords {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MenuV2Component, MenuItemV2Component],
+  host: { '[class.afi-select-v2--open]': 'open()' },
   templateUrl: './select-v2.component.html',
   styleUrls: ['./select-v2.component.scss'],
 })
@@ -94,6 +96,7 @@ export class SelectV2Component implements OnInit {
   // `read: ElementRef` — #optionEl sits on a component, so the default read would
   // return the MenuItemV2Component instance, not its host element.
   private readonly optionEls = viewChildren('optionEl', { read: ElementRef });
+  private readonly panelEl = viewChild('panel', { read: ElementRef });
 
   readonly triggerId = `afi-select-v2-${nextId++}`;
   readonly listboxId = `${this.triggerId}-listbox`;
@@ -101,6 +104,9 @@ export class SelectV2Component implements OnInit {
   readonly errorId = `${this.triggerId}-error`;
 
   readonly open = signal(false);
+
+  /** Keeps the list mounted until its exit (`pop`, `--mo-dur-exit`) has played; reopening reverses it. */
+  readonly presence = presenceV2(this.open, () => this.panelEl(), { kind: 'pop' });
   readonly activeIndex = signal(-1);
   readonly #coords = signal<PanelCoords | null>(null);
 
@@ -241,7 +247,7 @@ export class SelectV2Component implements OnInit {
     if (!this.open()) return;
     this.open.set(false);
     this.activeIndex.set(-1);
-    this.#coords.set(null);
+    // The coordinates stay put: the list is still on screen while its exit plays.
     this.closed.emit();
     if (opts.refocus !== false) {
       this.triggerRef()?.nativeElement.focus();

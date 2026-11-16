@@ -1,0 +1,82 @@
+// afi-callout-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → Callout.
+
+:host {
+  display: block;
+}
+
+.afi-callout-v2 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dimension-3);
+  padding: var(--dimension-3) var(--dimension-4);
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--radius-lg);
+  background: var(--control-background-default);
+  color: var(--content-secondary);
+  font-size: var(--dimension-3-25);
+
+  &__icon {
+    flex: none;
+    display: inline-flex;
+    color: var(--content-secondary);
+    margin-block-start: var(--dimension-0-25);
+
+    svg {
+      inline-size: var(--dimension-4);
+      block-size: var(--dimension-4);
+    }
+  }
+
+  &__title {
+    display: block;
+    color: inherit;
+    font-weight: 600;
+    font-size: var(--dimension-3-5);
+  }
+
+  &__body {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  // A link or ghost button at the end; it takes the callout's colour.
+  &__action {
+    flex: none;
+    margin-inline-start: auto;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // Links and ghost buttons inside take the callout's colour.
+  afi-link-v2 .afi-link-v2,
+  &__action afi-button-v2 {
+    color: inherit;
+  }
+
+  &:has(.afi-callout-v2__action > *) {
+    align-items: center;
+  }
+
+  &--info {
+    background: var(--info-background);
+    border-color: var(--info-border);
+    color: var(--info-foreground);
+
+    .afi-callout-v2__icon {
+      color: inherit;
+    }
+  }
+
+  &--error {
+    background: var(--error-background);
+    border-color: var(--error-border);
+    color: var(--error-foreground);
+
+    .afi-callout-v2__icon {
+      color: inherit;
+    }
+  }
+}

@@ -161,7 +161,7 @@ export { resolveSeriesVisual, buildPatternDefs, resolveDivergentColor, formatNum
 export { IconButtonComponent } from './src/icon-button';
 export type { IconButtonVariant, IconButtonSize } from './src/icon-button';
 export { AvatarComponent } from './src/avatar';
-export type { AvatarSize } from './src/avatar';
+export type { AvatarSize, AvatarTone } from './src/avatar';
 export { AvatarGroupComponent } from './src/avatar-group';
 export { SegmentedControlComponent } from './src/segmented-control';
 export type {
@@ -187,6 +187,87 @@ export { AnimatedChartComponent } from './src/animated-chart';
 export type { AnimatedChartSize, AnimatedChartSeries, ChartColumn } from './src/animated-chart';
 export { StepperComponent } from './src/stepper';
 export type { StepperItem, StepperLayout, StepperOrientation, StepperSize, StepperState } from './src/stepper';
+
+// ── Afi Apps DS v90 ports (v2) ──
+export {
+  closeWithMotion,
+  openWithMotion,
+  presenceV2,
+  prefersReducedMotion,
+  appBarsOffset,
+  observeAppBars,
+  scrollThreshold,
+} from './src/motion-v2';
+export type {
+  CloseMotionKind,
+  CloseWithMotionOptions,
+  PresenceV2,
+  PresenceV2Options,
+  AppBarsOffset,
+  AppBarsOffsetOptions,
+  ScrollThresholdOptions,
+  ScrollThresholdStop,
+} from './src/motion-v2';
+export { PopoverV2Component } from './src/popover-v2';
+export type { PopoverV2Align } from './src/popover-v2';
+export { AnimatedNumberV2Component } from './src/animated-number-v2';
+export { MeterPillV2Component } from './src/meter-pill-v2';
+export type { MeterPillV2Tone } from './src/meter-pill-v2';
+export { StickyBarV2Component } from './src/sticky-bar-v2';
+export { CalloutV2Component } from './src/callout-v2';
+export type { CalloutV2Tone, CalloutV2Icon } from './src/callout-v2';
+export { AccordionV2Component } from './src/accordion-v2';
+export type { AccordionV2Tone } from './src/accordion-v2';
+export { LinkV2Component } from './src/link-v2';
+export { PromptLinkV2Component } from './src/prompt-link-v2';
+export { SummaryListV2Component } from './src/summary-list-v2';
+export type { SummaryListV2Row } from './src/summary-list-v2';
+export { SheetBarV2Component } from './src/sheet-bar-v2';
+export { ProgressSegmentsV2Component } from './src/progress-segments-v2';
+export { SliderV2Component } from './src/slider-v2';
+export { ComparisonMeterV2Component } from './src/comparison-meter-v2';
+export type { ComparisonMeterV2Row } from './src/comparison-meter-v2';
+export { OfferCardV2Component } from './src/offer-card-v2';
+export * from './src/patterns';
+export { RevealV2Component, springInV2, foldOutV2 } from './src/reveal-v2';
+export type { SpringInOptions } from './src/reveal-v2';
+export { stepperAdvance } from './src/stepper';
+export { StepProgressV2Component } from './src/step-progress-v2';
+export { StepperBarV2Component } from './src/stepper-bar-v2';
+export { ActionBarV2Component } from './src/action-bar-v2';
+export type { ActionBarV2Variant, ActionBarV2Summary } from './src/action-bar-v2';
+export { AppHeaderV2Component } from './src/app-header-v2';
+export { ShellBarV2Component } from './src/shell-bar-v2';
+
+// ── Afi Apps DS motion audit batch 3 (v2): visual components ──
+export { EnergyLabelV2Component } from './src/energy-label-v2';
+export type { EnergyGrade, EnergyLabelV2Size } from './src/energy-label-v2';
+export { EnergyScaleV2Component, energyScaleLeave } from './src/energy-scale-v2';
+export { MediaCardV2Component } from './src/media-card-v2';
+export type { MediaCardV2Layout, MediaCardV2ActionStyle } from './src/media-card-v2';
+export { MeterCardV2Component } from './src/meter-card-v2';
+export type { MeterCardV2DeltaTone } from './src/meter-card-v2';
+export { TrendCardV2Component } from './src/trend-card-v2';
+export type { TrendCardV2Trend } from './src/trend-card-v2';
+export { KpiTrendCardV2Component } from './src/kpi-trend-card-v2';
+export type { KpiTrendCardV2Tone, KpiTrendCardV2Point } from './src/kpi-trend-card-v2';
+export { CopyCodeV2Component, copyCodeSwap } from './src/copy-code-v2';
+export { NumberStepperV2Component } from './src/number-stepper-v2';
+export { OrbButtonV2Component } from './src/orb-button-v2';
+export type { OrbButtonV2Motion } from './src/orb-button-v2';
+export { SlideButtonV2Component } from './src/slide-button-v2';
+export type { SlideButtonV2Appearance, SlideButtonV2Shape } from './src/slide-button-v2';
+export { RippleButtonV2Component } from './src/ripple-button-v2';
+
+// ── Afi Apps DS v146–157 ports (v2): pagination, file chip, calendar, date range ──
+export { PaginationV2Component } from './src/pagination-v2';
+export type { PaginationV2Labels } from './src/pagination-v2';
+export { FileChipV2Component } from './src/file-chip-v2';
+export type { FileChipV2Icon } from './src/file-chip-v2';
+export { CalendarV2Component, calDay, calAdd, calAddMonths, calSame, calKey, calMonthStart } from './src/calendar-v2';
+export type { CalendarV2Labels } from './src/calendar-v2';
+export { DateRangeV2Component } from './src/date-range-v2';
+export type { DateRangeV2Value, DateRangeV2Preset, DateRangeV2Labels } from './src/date-range-v2';
 export { MeterComponent } from './src/meter';
 export type { MeterTone } from './src/meter';
 export { RankedBarsComponent } from './src/ranked-bars';

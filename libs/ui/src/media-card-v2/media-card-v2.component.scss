@@ -1,0 +1,249 @@
+// afi-media-card-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → MediaCard (+ horizontal layout, ghost action, spring motion).
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.afi-media-card-v2 {
+  --_media-bg: var(--card-media-background, var(--card-media-gradient, var(--background-active)));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: var(--dimension-5);
+  appearance: none;
+  background: var(--background-surface);
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--dimension-4);
+  box-shadow: var(--elevation-card);
+  color: var(--content-primary);
+  font: inherit;
+  font-family: var(--font-family-primary);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-base) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-base) var(--motion-easing-standard),
+    transform var(--motion-duration-base) var(--motion-easing-standard);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--borders-hover);
+    box-shadow: var(--elevation-3);
+    transform: translateY(calc(-1 * var(--dimension-0-5)));
+  }
+  &:focus-visible {
+    outline: var(--stroke-focus) solid var(--borders-focus);
+    outline-offset: var(--dimension-0-5);
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-0-5);
+  }
+  &__title {
+    display: block;
+    font-size: var(--type-h4-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--type-h4-line-height);
+    letter-spacing: var(--font-letter-spacing-tight);
+    color: var(--content-primary);
+  }
+  &__subtitle {
+    display: block;
+    font-size: var(--type-body-default-size);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--type-body-default-line-height);
+    color: var(--content-placeholder);
+  }
+
+  &__media {
+    position: relative;
+    display: block;
+    flex: none;
+    inline-size: 100%;
+    aspect-ratio: 32 / 25;
+    margin-block: var(--dimension-4);
+    overflow: hidden;
+    background: var(--_media-bg);
+    border-radius: var(--dimension-2);
+
+    > * {
+      position: absolute;
+      inset: 0;
+    }
+    // Hover tint layer.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--card-media-gradient-hover, var(--_media-bg));
+      opacity: 0;
+      transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+    }
+    // A 3D model brings its own proportions and no panel.
+    &:has(> afi-property-model) {
+      aspect-ratio: auto;
+      background: none;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+  &:hover &__media::before,
+  &:focus-visible &__media::before {
+    opacity: 1;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dimension-4);
+    margin-block-start: auto;
+    min-block-size: calc(2 * var(--type-caption-line-height));
+  }
+  &__caption {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--type-caption-size);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-tertiary);
+  }
+
+  // Action pill: wears the primary-small button look, never interactive itself.
+  &__pill {
+    flex: none;
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    block-size: var(--height-component-sm);
+    padding-inline: var(--dimension-5);
+    border-radius: var(--radius-full);
+    background-color: var(--brand-background-default);
+    color: var(--content-inverse);
+    font-size: var(--type-button-size);
+    font-weight: var(--type-button-weight);
+    line-height: var(--type-button-line-height);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+    &--ghost {
+      background-color: transparent;
+      color: var(--brand-afi-blue);
+      border-radius: var(--radius-md);
+      padding-inline: var(--pad-control-sm);
+      box-shadow: none;
+    }
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--dimension-2);
+    }
+  }
+  &:hover &__pill,
+  &:focus-visible &__pill {
+    background-color: var(--brand-background-hover);
+  }
+  &:hover &__pill--ghost,
+  &:focus-visible &__pill--ghost {
+    background-color: transparent;
+    color: var(--brand-background-default);
+  }
+  &__arrow {
+    flex: none;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+  &:hover &__arrow,
+  &:focus-visible &__arrow {
+    transform: translateX(calc(var(--dimension-1) * 0.75));
+  }
+
+  // Horizontal: media left, copy right, action bottom right.
+  &--horizontal {
+    display: grid;
+    grid-template-columns: calc(var(--dimension-8) * 5.25) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'media head'
+      'media foot';
+    column-gap: var(--dimension-5);
+    row-gap: var(--dimension-3);
+
+    .afi-media-card-v2__head { grid-area: head; }
+    .afi-media-card-v2__media {
+      grid-area: media;
+      margin: 0;
+      align-self: start;
+    }
+    .afi-media-card-v2__foot {
+      grid-area: foot;
+      align-self: end;
+    }
+  }
+}
+
+// Spring recipe: lift, press and a media that grows on the spring.
+@media (prefers-reduced-motion: no-preference) {
+  .afi-media-card-v2--spring {
+    transition:
+      transform var(--motion-duration-spring) var(--motion-easing-spring),
+      box-shadow var(--motion-duration-base) var(--motion-easing-standard),
+      border-color var(--motion-duration-base) var(--motion-easing-standard);
+
+    &:is(:hover, :focus-visible) {
+      transform: translateY(calc(-1 * var(--dimension-1-5)));
+    }
+    &:active {
+      transform: translateY(calc(-1 * var(--dimension-0-5))) scale(0.985);
+    }
+    .afi-media-card-v2__media > * {
+      transition: transform var(--motion-duration-spring) var(--motion-easing-spring);
+    }
+    &:is(:hover, :focus-visible) .afi-media-card-v2__media > * {
+      transform: scale(1.07);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .afi-media-card-v2--horizontal {
+    display: flex;
+
+    .afi-media-card-v2__media {
+      margin-block: var(--dimension-4);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-media-card-v2,
+  .afi-media-card-v2__media::before,
+  .afi-media-card-v2__arrow {
+    transition: none;
+  }
+  .afi-media-card-v2:hover,
+  .afi-media-card-v2:focus-visible,
+  .afi-media-card-v2:hover .afi-media-card-v2__arrow,
+  .afi-media-card-v2:focus-visible .afi-media-card-v2__arrow {
+    transform: none;
+  }
+}

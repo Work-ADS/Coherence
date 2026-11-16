@@ -1,0 +1,58 @@
+<div class="afi-trend-card-v2">
+  <div class="afi-trend-card-v2__top">
+    <span class="afi-trend-card-v2__title" [attr.title]="title()">{{ title() }}</span>
+    @if (period()) {
+      @if (periodInteractive()) {
+        <button type="button" class="afi-trend-card-v2__period" aria-haspopup="listbox" (click)="periodClicked.emit()">
+          <span>{{ period() }}</span>
+          <svg class="afi-trend-card-v2__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      } @else {
+        <span class="afi-trend-card-v2__period">{{ period() }}</span>
+      }
+    }
+  </div>
+  <div class="afi-trend-card-v2__figure">
+    @if (label()) {
+      <span class="afi-trend-card-v2__label">{{ label() }}</span>
+    }
+    <span class="afi-trend-card-v2__value-row">
+      <span class="afi-trend-card-v2__value">{{ value() }}@if (unit()) {<span class="afi-trend-card-v2__unit">{{ unit() }}</span>}</span>
+      <span class="afi-trend-card-v2__arrow" [class]="'afi-trend-card-v2__arrow afi-trend-card-v2__arrow--' + trend()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          @switch (trend()) {
+            @case ('up') { <path d="M12 19V5" /><path d="m5 12 7-7 7 7" /> }
+            @case ('down') { <path d="M12 5v14" /><path d="m19 12-7 7-7-7" /> }
+            @default { <path d="M5 12h14" /> }
+          }
+        </svg>
+        <span class="afi-trend-card-v2__sr">{{ srTrend() }}</span>
+      </span>
+    </span>
+  </div>
+  @if (n() > 0) {
+    <div class="afi-trend-card-v2__chart" role="img" [attr.aria-label]="aria()">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient [attr.id]="gid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" class="afi-trend-card-v2__stop afi-trend-card-v2__stop--top" />
+            <stop offset="100%" class="afi-trend-card-v2__stop afi-trend-card-v2__stop--bottom" />
+          </linearGradient>
+        </defs>
+        <path [attr.d]="area()" [attr.fill]="'url(#' + gid + ')'" />
+        <path class="afi-trend-card-v2__line" [attr.d]="line()" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="afi-trend-card-v2__point" [style.inset-inline-start.%]="pointX()" [style.inset-block-start.%]="pointY()" aria-hidden="true"></span>
+    </div>
+  }
+  @if (footer() || action()) {
+    <div class="afi-trend-card-v2__footer">
+      <span class="afi-trend-card-v2__footer-text">{{ footer() }}</span>
+      @if (action()) {
+        <afi-icon-button-v2 class="afi-trend-card-v2__action" variant="secondary" size="md" [ariaLabel]="actionLabel()" (clicked)="actionClicked.emit()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </afi-icon-button-v2>
+      }
+    </div>
+  }
+</div>

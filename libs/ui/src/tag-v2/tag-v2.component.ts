@@ -40,5 +40,13 @@ export class TagV2Component {
   readonly kind = input<TagV2Kind>('category');
   readonly label = input.required<string>();
 
+  /**
+   * Optional impact level (Impacto bajo / medio / alto): a three-bar glyph before
+   * the label; `level` bars are lit in the action colour. Decorative
+   * (aria-hidden): the label carries the meaning.
+   */
+  readonly level = input<0 | 1 | 2 | 3>(0);
+  readonly bars = [1, 2, 3] as const;
+
   readonly classes = computed(() => `afi-tag-v2 afi-tag-v2--${this.kind()}`);
 }

@@ -1,0 +1,61 @@
+// afi-sheet-bar-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → SheetBar, incl. the glass surface.
+
+:host {
+  display: contents;
+}
+
+.afi-sheet-bar-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimension-3);
+  inline-size: 100%;
+  min-block-size: var(--dimension-13);
+  padding: 0 var(--dimension-4);
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--radius-lg);
+  background: var(--bar-glass-background);
+  -webkit-backdrop-filter: var(--bar-glass-filter);
+  backdrop-filter: var(--bar-glass-filter);
+  color: var(--content-primary);
+  box-shadow: var(--elevation-3);
+  font: 500 var(--type-body-small-size) / var(--type-body-small-line-height) var(--font-family-primary);
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--stroke-focus) solid var(--borders-focus);
+    outline-offset: var(--dimension-0-5);
+  }
+
+  &__text {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__chevron {
+    flex: none;
+    display: inline-flex;
+
+    svg {
+      inline-size: var(--dimension-5);
+      block-size: var(--dimension-5);
+      display: block;
+      transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+    }
+  }
+
+  &[aria-expanded='true'] &__chevron svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-sheet-bar-v2__chevron svg {
+    transition: none;
+  }
+}

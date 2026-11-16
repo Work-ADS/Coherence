@@ -1,0 +1,96 @@
+@use '../../workbench-blocks' as blocks;
+
+// Identity v2 workbench — Data display page. Reads foundations-modern tokens
+// (scoped by data-foundation="modern" on the shell).
+
+// The routed host adds no box of its own: the sections stay direct flex items of
+// the shell's main column, so the section-to-section gap is unchanged.
+:host {
+  display: contents;
+}
+
+.workbench {
+  @include blocks.workbench-common-blocks;
+
+
+  // Charts are measured drawings: capped so the bars keep a sane aspect ratio on
+  // a wide viewport rather than stretching into a flat smear.
+  &__chart {
+    width: 100%;
+    max-width: var(--layout-width-readable, 48rem);
+  }
+
+  &__figure {
+    font-size: var(--type-h3-size);
+    font-weight: var(--type-h3-weight);
+    line-height: var(--type-h3-line-height);
+    color: var(--content-primary);
+  }
+
+  &__icon {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+
+    // Fills the parent slot instead of the fixed --icon-sm box — lets
+    // afi-icon-button-v2 drive the icon size per component size (sm vs md/lg).
+    &--fill {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  // Card demo — body copy owns its own type (the card shell never styles the
+  // projected content). Cards fill their grid cell, showing the "fills parent
+  // width" behaviour.
+  &__card-body {
+    margin: 0;
+    font-size: var(--type-body-default-size);
+    line-height: var(--type-body-default-line-height);
+    color: var(--content-secondary);
+  }
+
+  // ── Table apron demo ───────────────────────────────────────────────────────
+  &__apron-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--layout-gap-default);
+    margin-block-end: var(--layout-gap-comfortable);
+  }
+
+  &__apron-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-control-sm);
+  }
+
+  &__apron-search {
+    inline-size: min(20rem, 100%);
+  }
+
+  // Positioning context for the floating apron — reserves room below the table
+  // so the pill can overlap the bottom edge, centred (the canonical placement).
+  &__apron-frame {
+    position: relative;
+    padding-block-end: var(--dimension-10);
+  }
+
+  &__apron-float {
+    position: absolute;
+    inset-block-end: var(--dimension-4);
+    inset-inline-start: 50%;
+    display: flex;
+    justify-content: center;
+    max-inline-size: calc(100% - 2 * var(--dimension-4));
+    transform: translateX(-50%);
+  }
+
+  // Dark surface for the inverse energy scale (white letters need something to sit on).
+  &__figure-surface {
+    padding: var(--pad-control-md);
+    border-radius: var(--radius-surface);
+    background: var(--content-primary);
+  }
+}

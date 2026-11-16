@@ -1,0 +1,23 @@
+// afi-progress-segments-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → ProgressSegments.
+
+:host {
+  display: contents;
+}
+
+.afi-progress-segments-v2 {
+  display: grid;
+  grid-template-columns: repeat(var(--progress-segments-total, 2), 1fr);
+  gap: var(--dimension-1-5);
+
+  &__seg {
+    display: block;
+    block-size: var(--dimension-1);
+    border-radius: var(--radius-full);
+    background: var(--control-background-active);
+
+    &--done {
+      background: var(--brand-background-default);
+    }
+  }
+}

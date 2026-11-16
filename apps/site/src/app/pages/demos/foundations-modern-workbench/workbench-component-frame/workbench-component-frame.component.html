@@ -1,0 +1,45 @@
+@if (current(); as entry) {
+  <article class="workbench-frame">
+    <header class="workbench-frame__header">
+      <nav class="workbench-frame__crumbs" [attr.aria-label]="t().frameBreadcrumb">
+        <a class="workbench-frame__crumb" routerLink="/workbench">{{ t().frameWorkbench }}</a>
+        <span class="workbench-frame__sep" aria-hidden="true">/</span>
+        <a class="workbench-frame__crumb" [routerLink]="['/workbench', group()]">{{ groupLabel() }}</a>
+        <span class="workbench-frame__sep" aria-hidden="true">/</span>
+        <span class="workbench-frame__here" aria-current="page">{{ entry.name }}</span>
+      </nav>
+      <h1 class="workbench-frame__title">{{ entry.name }}</h1>
+    </header>
+
+    <div class="workbench-frame__states">
+      <ng-content />
+    </div>
+
+    <!-- docs: reserved for the component's documentation. Empty on purpose; project
+         content with [slot=docs] (or fill this region in) without touching the states above. -->
+    <section class="workbench-frame__docs" data-region="docs" [attr.aria-label]="t().frameDocsLabel">
+      <ng-content select="[slot=docs]" />
+    </section>
+
+    <nav class="workbench-frame__pager" [attr.aria-label]="t().framePager">
+      @if (previous(); as prev) {
+        <a class="workbench-frame__pager-link" [routerLink]="['/workbench', group(), prev.slug]" rel="prev">
+          <span class="workbench-frame__pager-label">{{ t().framePrevious }}</span>
+          <span class="workbench-frame__pager-name">{{ prev.name }}</span>
+        </a>
+      } @else {
+        <span></span>
+      }
+      @if (next(); as following) {
+        <a
+          class="workbench-frame__pager-link workbench-frame__pager-link--next"
+          [routerLink]="['/workbench', group(), following.slug]"
+          rel="next"
+        >
+          <span class="workbench-frame__pager-label">{{ t().frameNext }}</span>
+          <span class="workbench-frame__pager-name">{{ following.name }}</span>
+        </a>
+      }
+    </nav>
+  </article>
+}

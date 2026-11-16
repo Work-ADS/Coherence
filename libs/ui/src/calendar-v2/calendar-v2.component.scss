@@ -1,0 +1,130 @@
+// afi-calendar-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → Calendar. No motion.
+
+:host {
+  display: block;
+}
+
+.afi-calendar-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-2);
+  font-family: var(--font-family-primary);
+  color: var(--content-primary);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dimension-2);
+  }
+  &__title {
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    font-weight: 600;
+  }
+  &__nav {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--height-component-sm);
+    block-size: var(--height-component-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--content-secondary);
+    cursor: pointer;
+
+    svg {
+      inline-size: var(--icon-sm);
+      block-size: var(--icon-sm);
+    }
+    &:hover {
+      background: var(--button-ghost-hover, var(--control-background-hover));
+      color: var(--content-primary);
+    }
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0-5);
+    }
+  }
+
+  &__grid {
+    border-collapse: collapse;
+    table-layout: fixed;
+    inline-size: 100%;
+  }
+  &__dow {
+    padding: var(--dimension-1) 0;
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    font-weight: 500;
+    color: var(--content-secondary);
+    text-transform: uppercase;
+    text-align: center;
+  }
+  &__cell {
+    padding: 0;
+    text-align: center;
+    block-size: var(--height-component-md);
+
+    &--band {
+      background: var(--background-selected);
+    }
+    &--band-start {
+      border-start-start-radius: var(--radius-control);
+      border-end-start-radius: var(--radius-control);
+    }
+    &--band-end {
+      border-start-end-radius: var(--radius-control);
+      border-end-end-radius: var(--radius-control);
+    }
+  }
+
+  &__day {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--height-component-md);
+    padding: 0;
+    border: var(--stroke-default) solid transparent;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--content-primary);
+    font: inherit;
+    font-size: var(--type-body-small-size);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--control-background-hover);
+    }
+    &--in {
+      background: transparent;
+      border-radius: 0;
+    }
+    &--today {
+      border-color: var(--borders-strong);
+      font-weight: 600;
+    }
+    &--start,
+    &--end {
+      background: var(--brand-background-default);
+      color: var(--content-inverse);
+      font-weight: 600;
+
+      &:hover:not(:disabled) {
+        background: var(--brand-background-hover);
+      }
+    }
+    &:disabled {
+      color: var(--content-disabled);
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0-25);
+      position: relative;
+    }
+  }
+}

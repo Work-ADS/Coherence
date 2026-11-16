@@ -46,7 +46,7 @@
             <text
               [attr.x]="tick.cx"
               [attr.y]="plotHeight() + 20"
-              text-anchor="middle"
+              [attr.text-anchor]="tick.anchor"
               class="fill-neutral-500"
               style="font-size: var(--font-size-body-sm)"
             >{{ tick.label }}</text>

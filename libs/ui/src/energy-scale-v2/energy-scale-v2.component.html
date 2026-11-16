@@ -1,0 +1,15 @@
+<div [class]="classes()" role="img" [attr.aria-label]="ariaText()">
+  @for (l of letters; track l) {
+    <afi-energy-label-v2
+      [grade]="l"
+      [size]="sizeOf(l)"
+      [muted]="!isTo(l) && !isFrom(l)"
+      [class]="itemClass(l)"
+      [style.--d]="distance(l)"
+    >
+      @if (captionOf(l); as cap) {
+        <span class="afi-energy-scale-v2__caption">{{ cap }}</span>
+      }
+    </afi-energy-label-v2>
+  }
+</div>

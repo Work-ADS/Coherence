@@ -1,0 +1,14 @@
+<div
+  class="afi-progress-segments-v2"
+  role="progressbar"
+  [attr.aria-label]="label() || valueText()"
+  aria-valuemin="0"
+  [attr.aria-valuemax]="t()"
+  [attr.aria-valuenow]="d()"
+  [attr.aria-valuetext]="valueText()"
+  [style.--progress-segments-total]="t()"
+>
+  @for (isDone of segments(); track $index) {
+    <i class="afi-progress-segments-v2__seg" [class.afi-progress-segments-v2__seg--done]="isDone"></i>
+  }
+</div>

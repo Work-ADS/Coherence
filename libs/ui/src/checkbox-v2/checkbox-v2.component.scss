@@ -23,7 +23,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--gap-control-label);
-  min-block-size: var(--height-component-md);
+  min-block-size: 0;
   font-family: var(--font-family-primary);
   cursor: pointer;
 
@@ -53,17 +53,15 @@
   box-sizing: border-box;
   inline-size: var(--size-checkbox);
   block-size: var(--size-checkbox);
-  border: var(--stroke-default) solid var(--borders-default);
+  border: var(--stroke-default) solid var(--borders-control);
   border-radius: var(--radius-sm);
   background: var(--background-canvas);
   color: var(--content-inverse);
-  // Animate UI checkbox recipe (animate-ui.com base checkbox): slow colour
-  // fade on the fill (their exact 500ms — the long crossfade is what gives the
-  // fill its soft "bloom"), springy scale on hover/press.
+  // Afi DS timings: colour fade on base, scale on the spring.
   transition:
-    background-color var(--motion-duration-slower) var(--motion-easing-standard),
-    border-color var(--motion-duration-slower) var(--motion-easing-standard),
-    transform var(--motion-duration-base) var(--motion-easing-spring);
+    background-color var(--motion-duration-base) var(--motion-easing-standard),
+    border-color var(--motion-duration-base) var(--motion-easing-standard),
+    transform var(--motion-duration-spring) var(--motion-easing-spring);
 
   // Hover grow + press squish (Animate UI: whileHover 1.05 / whileTap 0.95) —
   // the box swells slightly under the pointer and dips while pressed, springing
@@ -76,7 +74,7 @@
   }
 
   .afi-checkbox-v2:active:not(.afi-checkbox-v2--disabled) & {
-    transform: scale(0.95);
+    transform: scale(0.78);
   }
 
   // Checked / indeterminate — filled brand square, border folds into the fill.
@@ -87,7 +85,7 @@
 
   // Hover (pointer over the whole row) — only on an enabled control.
   .afi-checkbox-v2:hover:not(.afi-checkbox-v2--disabled) & {
-    border-color: var(--borders-hover);
+    border-color: var(--borders-control-hover);
   }
 
   .afi-checkbox-v2:hover:not(.afi-checkbox-v2--disabled) &--active {
@@ -112,6 +110,22 @@
   }
 }
 
+.afi-checkbox-v2__box--active .afi-checkbox-v2__icon {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: afi-checkbox-v2-pop var(--motion-duration-spring) var(--motion-easing-spring) backwards;
+  }
+}
+
+@keyframes afi-checkbox-v2-pop {
+  from {
+    scale: 0.3;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
 .afi-checkbox-v2__icon {
   inline-size: var(--icon-xs);
   block-size: var(--icon-xs);
@@ -129,13 +143,13 @@
   stroke-dashoffset: 16;
   opacity: 0;
   transition:
-    stroke-dashoffset var(--motion-duration-base) var(--motion-easing-standard),
-    opacity var(--motion-duration-base) var(--motion-easing-standard);
+    stroke-dashoffset var(--motion-duration-close) var(--motion-easing-standard),
+    opacity var(--motion-duration-close) var(--motion-easing-standard);
 
   &--visible {
     stroke-dashoffset: 0;
     opacity: 1;
-    transition-delay: var(--motion-duration-base);
+    transition-delay: var(--motion-reveal-stagger-heavy);
   }
 }
 
@@ -156,9 +170,9 @@
 }
 
 .afi-checkbox-v2__label {
-  font-size: var(--type-body-small-size);
+  font-size: var(--dimension-3-25);
   font-weight: var(--type-body-small-weight);
-  line-height: var(--type-body-small-line-height);
+  line-height: var(--dimension-4-5);
   color: var(--content-primary);
 
   .afi-checkbox-v2--disabled & {

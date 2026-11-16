@@ -40,8 +40,9 @@
   </svg>
 </button>
 
-@if (open()) {
+@if (presence.mounted()) {
   <afi-menu-v2
+    #panel
     [id]="listboxId"
     class="afi-select-v2__panel"
     [role]="'listbox'"

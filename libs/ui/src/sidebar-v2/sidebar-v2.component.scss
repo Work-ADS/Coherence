@@ -34,6 +34,8 @@
 .afi-sidebar-v2__header {
   display: flex;
   align-items: center;
+  // The header spans the full width of the sidebar instead of shrinking to its content.
+  align-self: stretch;
   color: var(--content-primary);
 }
 

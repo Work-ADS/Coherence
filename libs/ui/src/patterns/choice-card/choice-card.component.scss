@@ -1,0 +1,63 @@
+// afi-choice-card / afi-choice-card-group — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → ChoiceCard (bundle.css, v90).
+// The `choice` layout itself (grid, border, hover) lives in afi-card-v2; this
+// file adds the group grid and the media variant.
+
+.afi-choice-card-host {
+  display: block;
+}
+
+// The native radio must cover the whole card, not just its own row: the card
+// is the positioned ancestor.
+.afi-choice-card afi-radio-v2 .afi-radio-v2 {
+  position: static;
+}
+
+.afi-choice-group {
+  display: grid;
+  grid-template-columns: repeat(var(--choice-columns, 3), minmax(0, 1fr));
+  gap: var(--dimension-3);
+}
+
+@media (max-width: 560px) {
+  .afi-choice-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.afi-choice-card__media {
+  display: none;
+}
+
+.afi-choice-card--media.afi-card-v2 {
+  align-items: center;
+}
+
+.afi-choice-card--media .afi-choice-card__media {
+  grid-column: 1 / -1;
+  margin-block-end: var(--dimension-2);
+  display: flex;
+  justify-content: center;
+}
+
+.afi-choice-card--media afi-radio-v2 .afi-radio-v2__ring.afi-radio-v2__ring {
+  margin-block-start: 0;
+}
+
+@media (max-width: 560px) {
+  .afi-choice-card--media.afi-card-v2 {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: var(--dimension-4);
+  }
+
+  .afi-choice-card--media .afi-choice-card__media {
+    grid-column: auto;
+    grid-row: 1;
+    margin-block-end: 0;
+  }
+
+  .afi-choice-card--media .afi-radio-v2,
+  .afi-choice-card--media .afi-card-v2__choice-text {
+    grid-row: 1;
+  }
+}

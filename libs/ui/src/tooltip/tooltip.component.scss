@@ -21,20 +21,25 @@
   background: var(--tooltip-background);
   border-radius: var(--radius-control);
   box-shadow: var(--elevation-lg);
-  max-inline-size: var(--tooltip-max-width);
-  white-space: nowrap;
+  // Wraps at 240 px (never wider than 70 % of the viewport) and reads left-aligned.
+  inline-size: max-content;
+  max-inline-size: min(var(--tooltip-max-width), 70vw);
+  white-space: normal;
+  text-align: start;
   pointer-events: none;
 
   &--in {
     display: inline-flex;
-    animation: afi-tooltip-in var(--duration-fast) var(--easing-enter);
+
+    // Spring pop-in: rises --dimension-1, scales up from .96 and de-blurs.
+    @media (prefers-reduced-motion: no-preference) {
+      animation: afi-tooltip-in var(--mo-dur-out) var(--mo-ease-out-spring) backwards;
+    }
   }
 
   // Help text: wraps instead of running on one line, with leading set for two
   // or three lines. The bubble sizes to its content up to the cap.
   &--multiline {
-    inline-size: max-content;
-    white-space: normal;
     line-height: 1.45;
     text-wrap: pretty;
   }
@@ -45,12 +50,38 @@
 }
 
 @keyframes afi-tooltip-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+    translate: 0 var(--dimension-1);
+    scale: 0.96;
+    filter: blur(calc(var(--motion-reveal-blur-light) * 0.5));
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    filter: blur(0);
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tooltip__pop--in {
-    animation: none;
+// The "definition" trigger (`term` input): a word with a dotted underline instead of an info icon.
+.tooltip__term {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-align: start;
+  text-decoration: underline dotted;
+  text-decoration-thickness: var(--stroke-hairline);
+  text-underline-offset: var(--dimension-0-75);
+
+  &:focus-visible {
+    outline: var(--stroke-focus) solid var(--borders-focus);
+    outline-offset: var(--dimension-0-5);
+    border-radius: var(--radius-xs);
   }
 }

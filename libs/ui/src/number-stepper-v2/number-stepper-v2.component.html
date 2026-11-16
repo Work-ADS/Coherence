@@ -1,0 +1,49 @@
+@if (label()) {
+  <label [for]="inputId" class="afi-number-stepper-v2__label">
+    {{ label() }}
+    @if (required()) {
+      <span class="afi-number-stepper-v2__required" aria-hidden="true"> *</span>
+    }
+  </label>
+}
+<div class="afi-number-stepper-v2" [class.afi-number-stepper-v2--disabled]="disabled()">
+  <div [class]="fieldClasses()">
+    <input
+      [id]="inputId"
+      class="afi-number-stepper-v2__control"
+      type="text"
+      autocomplete="off"
+      role="spinbutton"
+      [attr.inputmode]="inputMode()"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-valuemin]="lo()"
+      [attr.aria-valuemax]="hi()"
+      [attr.aria-valuenow]="value()"
+      [attr.aria-valuetext]="valueText()"
+      [attr.aria-invalid]="error() ? 'true' : null"
+      [attr.aria-required]="required() ? 'true' : null"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [value]="txt()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (blur)="onBlur()"
+    />
+    @if (unit()) {
+      <span class="afi-number-stepper-v2__affix">{{ unit() }}</span>
+    }
+  </div>
+  <div class="afi-number-stepper-v2__spin">
+    <button type="button" class="afi-number-stepper-v2__btn" tabindex="-1" [attr.aria-label]="incrementLabel()" [disabled]="inactive() || atMax()" (pointerdown)="startHold(1, $event)" (mousedown)="$event.preventDefault()" (click)="clickBtn(1, $event)">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 7.5 6 4l3.5 3.5" /></svg>
+    </button>
+    <button type="button" class="afi-number-stepper-v2__btn" tabindex="-1" [attr.aria-label]="decrementLabel()" [disabled]="inactive() || atMin()" (pointerdown)="startHold(-1, $event)" (mousedown)="$event.preventDefault()" (click)="clickBtn(-1, $event)">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+    </button>
+  </div>
+</div>
+@if (error()) {
+  <p class="afi-number-stepper-v2__help afi-number-stepper-v2__help--error" role="alert">{{ error() }}</p>
+} @else if (hint()) {
+  <p class="afi-number-stepper-v2__help">{{ hint() }}</p>
+}

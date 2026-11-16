@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 
+import { BadgeV2Component } from '../badge-v2/badge-v2.component';
 import { TooltipComponent } from '../tooltip';
 import { SidebarV2Component } from '../sidebar-v2/sidebar-v2.component';
 
@@ -38,6 +39,12 @@ import { SidebarV2Component } from '../sidebar-v2/sidebar-v2.component';
  * full label becomes the control's accessible name, and an `afi-tooltip` reveals
  * it on hover AND keyboard focus.
  *
+ * Count: `count` shows a neutral badge after the label for an item whose number is
+ * actionable ("Revisión 2": work waiting); on the collapsed rail it sits on the icon's
+ * corner. Nothing shows when it is unset or 0. The accessible name becomes "label, N"
+ * (or "label, countLabel": pass `countLabel="2 pendientes"`); the badge itself is
+ * decorative. Items without `count` are unchanged.
+ *
  * A11y: the row is `navigation/sidebar/item-height` (40) tall — below the 44pt
  * touch target. This is a deliberate dense-desktop opt-out (WCAG 2.5.5 AAA): the
  * sidebar is a persistent desktop chrome surface, and every collapsed row still
@@ -47,7 +54,7 @@ import { SidebarV2Component } from '../sidebar-v2/sidebar-v2.component';
 @Component({
   selector: 'afi-nav-item-v2',
   standalone: true,
-  imports: [NgTemplateOutlet, TooltipComponent],
+  imports: [NgTemplateOutlet, BadgeV2Component, TooltipComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nav-item-v2.component.html',
   styleUrls: ['./nav-item-v2.component.scss'],
@@ -69,6 +76,12 @@ export class NavItemV2Component {
   /** Fired when a button item (no `href`) is actuated. Suppressed while disabled. */
   readonly selectedChange = output<{ event: MouseEvent }>();
 
+  /** Actionable number shown as a neutral badge. Unset or 0 shows nothing. */
+  readonly count = input<number | null>(null);
+
+  /** Spoken form of the count ("2 pendientes"); replaces the bare number in the accessible name. */
+  readonly countLabel = input<string | null>(null);
+
   /** Parent-assigned position within the sidebar's flattened item list. */
   readonly index = signal(0);
 
@@ -81,6 +94,17 @@ export class NavItemV2Component {
 
   /** True when the parent sidebar is in its collapsed icon-rail layout. */
   readonly collapsed = computed(() => this.sidebar.collapsed());
+
+  readonly hasCount = computed(() => (this.count() ?? 0) > 0);
+  readonly countText = computed(() => String(this.count() ?? ''));
+
+  /** "label, N" (or "label, countLabel") when there is a count, else the label. */
+  readonly accessibleName = computed(() =>
+    this.hasCount() ? `${this.label()}, ${this.countLabel() ?? this.count()}` : this.label(),
+  );
+
+  /** Set explicitly when collapsed (the label is hidden) or when a count extends the name. */
+  readonly ariaName = computed(() => (this.collapsed() || this.hasCount() ? this.accessibleName() : null));
 
   readonly classes = computed(() => {
     const parts = ['afi-nav-item-v2'];

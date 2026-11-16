@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 
-import type { ButtonV2Size, ButtonV2Variant } from './button-v2.variants';
+import type { ButtonV2Edge, ButtonV2Size, ButtonV2Tone, ButtonV2Variant } from './button-v2.variants';
 
 import { AFI_UI_COPY } from '../copy';
 
@@ -46,6 +46,21 @@ export class ButtonV2Component {
     () => this.loadingLabel() ?? this.uiCopy?.()?.loading ?? 'Cargando\u2026',
   );
   readonly fullWidth = input<boolean>(false);
+
+  /** One light sweep across a primary button (the single next step on a screen). */
+  readonly shine = input<boolean>(false);
+
+  /**
+   * Pulls the button's text edge out to align with the surrounding title:
+   * a negative inline margin equal to the button's own padding. For ghost
+   * buttons that sit at the start or end of a row or header.
+   */
+  readonly edge = input<ButtonV2Edge | null>(null);
+
+  /** Ghost only: `brand` (Afi blue) or `destructive` text colour instead of the primary text. */
+  readonly tone = input<ButtonV2Tone | null>(null);
+
+  readonly dataTone = computed(() => (this.variant() === 'ghost' ? this.tone() : null));
   readonly ariaLabel = input<string | null>(null);
 
   /** Menu-trigger support: reflected as `aria-expanded` when non-null. */
@@ -63,6 +78,8 @@ export class ButtonV2Component {
     const parts = ['btn-v2', `btn-v2--${this.variant()}`, `btn-v2--${this.size()}`];
     if (this.fullWidth()) parts.push('btn-v2--full');
     if (this.loading()) parts.push('btn-v2--loading');
+    if (this.shine() && this.variant() === 'primary') parts.push('btn-v2--shine');
+    if (this.edge()) parts.push(`btn-v2--edge-${this.edge()}`);
     return parts.join(' ');
   });
 

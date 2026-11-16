@@ -140,7 +140,18 @@ export class TableV2Component {
     () => this.loadingLabel() ?? this.uiCopy?.()?.loading ?? 'Cargando\u2026',
   );
   readonly density = input<TableV2Density>('default');
+
+  /** Shell outline: `subtle` (inside a bordered card) lightens the border; `raised` adds the card shadow. */
+  readonly outline = input<'default' | 'subtle' | 'raised'>('default');
   readonly rowHoverable = input<boolean>(true);
+
+  /**
+   * Click anywhere in a row, outside a control, presses the row's primary action
+   * (the first inline action, marked `data-row-action`). The button stays the
+   * keyboard and screen-reader path, so it keeps its `ariaLabel`. `rowClicked`
+   * still fires.
+   */
+  readonly rowClick = input<boolean>(false);
   readonly rowActions = input<TableV2RowAction[]>([]);
   readonly actionsReveal = input<TableV2ActionsReveal>('hover');
 
@@ -364,6 +375,7 @@ export class TableV2Component {
       this.rowHoverable() ? 'afi-table-v2__row--hoverable' : '',
       this.isSelected(row) ? 'afi-table-v2__row--selected' : '',
       this.isHighlighted(row) ? 'afi-table-v2__row--highlighted' : '',
+      this.rowClick() ? 'afi-table-v2__row--clickable' : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -511,6 +523,10 @@ export class TableV2Component {
     const target = event.target as HTMLElement;
     if (target.closest('afi-checkbox-v2') || target.closest('button') || target.closest('a')) {
       return;
+    }
+    if (this.rowClick()) {
+      const tr = (event.currentTarget as HTMLElement | null)?.closest('tr');
+      tr?.querySelector<HTMLElement>('[data-row-action] button')?.click();
     }
     this.rowClicked.emit({ row, event });
   }

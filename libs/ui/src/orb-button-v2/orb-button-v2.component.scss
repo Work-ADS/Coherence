@@ -1,0 +1,104 @@
+// afi-orb-button-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → OrbButton. Unencapsulated: it restyles the
+// inner Button v2 (`.btn-v2`) the way the DS composes Button.
+
+.afi-orb-button-v2 {
+  --_on: var(--brand-content-default, var(--content-inverse));
+  --_acc: var(--brand-accent, var(--content-inverse));
+  --_acc-on: var(--brand-accent-content, var(--brand-background-default));
+  --_inset: var(--dimension-1);
+  --_h: var(--height-component-md);
+  --_pad: var(--pad-control-lg);
+
+  &--xs { --_h: var(--height-component-xs); --_pad: var(--pad-control-xs); }
+  &--sm { --_h: var(--height-component-sm); --_pad: var(--pad-control-sm); }
+  &--md { --_h: var(--height-component-md); --_pad: var(--pad-control-lg); }
+  &--lg { --_h: var(--height-component-lg); --_pad: var(--pad-control-lg); }
+
+  .btn-v2 {
+    border-radius: var(--radius-full);
+    color: var(--_on);
+    padding-inline-start: calc(var(--_pad) + var(--dimension-1));
+    padding-inline-end: var(--_inset);
+  }
+  .btn-v2--full {
+    justify-content: space-between;
+  }
+
+  &__orb {
+    --_d: calc(var(--_h) - 2 * var(--_inset));
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_d);
+    block-size: var(--_d);
+    border-radius: var(--radius-full);
+    background-color: var(--_acc);
+    color: var(--_acc-on);
+    transition:
+      transform var(--motion-duration-base) var(--motion-easing-standard),
+      background-color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+  &__icon {
+    display: inline-grid;
+    place-items: center;
+    transition: transform var(--motion-duration-spring) var(--motion-easing-spring);
+
+    > svg {
+      display: block;
+      inline-size: calc(var(--_d) * 0.5);
+      block-size: calc(var(--_d) * 0.5);
+    }
+  }
+  &__spinner {
+    inline-size: calc(var(--_d) * 0.5);
+    block-size: calc(var(--_d) * 0.5);
+    box-sizing: border-box;
+    border: var(--stroke-strong) solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--radius-full);
+    animation: afi-orb-button-v2-spin var(--mo-dur-spin) linear infinite;
+  }
+
+  .btn-v2:disabled:not(.btn-v2--loading) .afi-orb-button-v2__orb {
+    background-color: var(--disabled-content);
+    color: var(--disabled-background);
+  }
+}
+
+@keyframes afi-orb-button-v2-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .afi-orb-button-v2 .btn-v2:hover:not(:disabled) .afi-orb-button-v2__orb {
+    transform: scale(1.08);
+  }
+  .afi-orb-button-v2--spin .btn-v2:hover:not(:disabled) .afi-orb-button-v2__icon {
+    transform: rotate(90deg);
+  }
+  .afi-orb-button-v2--nudge .btn-v2:hover:not(:disabled) .afi-orb-button-v2__icon {
+    transform: translateX(var(--dimension-0-5));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .afi-orb-button-v2 .btn-v2:focus-visible:not(:disabled) .afi-orb-button-v2__orb {
+    transform: scale(1.08);
+  }
+  .afi-orb-button-v2--spin .btn-v2:focus-visible:not(:disabled) .afi-orb-button-v2__icon {
+    transform: rotate(90deg);
+  }
+  .afi-orb-button-v2--nudge .btn-v2:focus-visible:not(:disabled) .afi-orb-button-v2__icon {
+    transform: translateX(var(--dimension-0-5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-orb-button-v2__orb,
+  .afi-orb-button-v2__icon {
+    transition: none;
+  }
+  .afi-orb-button-v2__spinner {
+    animation-duration: calc(var(--mo-dur-spin) * 3);
+  }
+}

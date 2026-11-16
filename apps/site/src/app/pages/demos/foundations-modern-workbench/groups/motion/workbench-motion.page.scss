@@ -1,0 +1,208 @@
+@use '../../workbench-blocks' as blocks;
+
+// Identity v2 workbench — Motion pages. Reads foundations-modern tokens (scoped
+// by data-foundation="modern" on the shell).
+
+// The routed host adds no box of its own to the shell's main column.
+:host {
+  display: contents;
+}
+
+.workbench {
+  @include blocks.workbench-common-blocks;
+
+  &__input {
+    inline-size: var(--width-menu-min);
+  }
+}
+
+// Three-dot-wide, one-line preview of a curve: the dot crosses the track with the
+// token's duration and easing; a new replay count re-creates it, which restarts it.
+@keyframes workbench-motion-slide {
+  from {
+    inset-inline-start: 0;
+  }
+
+  to {
+    inset-inline-start: calc(100% - var(--dimension-3));
+  }
+}
+
+@keyframes workbench-motion-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.workbench-motion {
+  &__sr {
+    position: absolute;
+    inline-size: var(--stroke-hairline);
+    block-size: var(--stroke-hairline);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+    border: var(--stroke-hairline) solid var(--borders-default);
+    border-radius: var(--radius-surface);
+  }
+
+  &__table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+
+    th,
+    td {
+      padding: var(--pad-control-sm) var(--pad-control-md);
+      border-block-end: var(--stroke-hairline) solid var(--borders-subtle);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    thead th {
+      font-size: var(--type-caption-size);
+      font-weight: var(--font-weight-medium);
+      color: var(--content-tertiary);
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: none;
+    }
+  }
+
+  &__token {
+    font-family: var(--font-family-mono);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+
+  &__value {
+    font-family: var(--font-family-mono);
+    color: var(--content-secondary);
+    white-space: nowrap;
+  }
+
+  &__use {
+    min-inline-size: 14rem;
+    color: var(--content-secondary);
+  }
+
+  &__preview {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-control-md);
+  }
+
+  &__track {
+    position: relative;
+    display: block;
+    inline-size: 10rem;
+    block-size: var(--dimension-3);
+    border-radius: var(--radius-sm);
+    background: var(--background-selected);
+  }
+
+  &__dot {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: var(--dimension-3);
+    block-size: var(--dimension-3);
+    border-radius: var(--radius-sm);
+    background: var(--content-primary);
+    animation: workbench-motion-slide var(--wb-dur) var(--wb-ease) both;
+
+    // One turn of the spinner: a ring instead of a dot crossing the track.
+    &--spin {
+      inset-inline-start: calc(50% - var(--dimension-1-5));
+      inset-block-start: calc(50% - var(--dimension-1-5));
+      inline-size: var(--dimension-3);
+      block-size: var(--dimension-3);
+      border: var(--dimension-0-5) solid var(--content-primary);
+      border-block-start-color: transparent;
+      border-radius: 50%;
+      background: transparent;
+      animation: workbench-motion-spin var(--wb-dur) linear both;
+    }
+
+    // Reduced motion: the dot rests at the end of its track.
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      inset-inline-start: calc(100% - var(--dimension-3));
+    }
+  }
+
+  &__text {
+    max-inline-size: 48rem;
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-secondary);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-2);
+    margin: 0;
+    padding-inline-start: var(--dimension-5);
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-secondary);
+  }
+
+  &__fill {
+    flex: 1 1 24rem;
+    min-inline-size: 0;
+  }
+
+  &__reveals {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__chip {
+    margin: 0;
+    padding: var(--pad-control-sm) var(--pad-control-md);
+    margin-block-end: var(--dimension-2);
+    border: var(--stroke-hairline) solid var(--borders-default);
+    border-radius: var(--radius-sm);
+    background: var(--background-selected);
+    font-size: var(--type-body-small-size);
+  }
+
+  &__figure {
+    font-size: var(--type-h3-size);
+    font-weight: var(--type-h3-weight);
+    line-height: var(--type-h3-line-height);
+    color: var(--content-primary);
+  }
+
+  // The demos of the reduced-motion page: forcing sets every duration token to
+  // zero here (the --motion-* roles are re-declared because they were already
+  // resolved where the theme declares them).
+  &__scope--reduced {
+    --mo-dur-out: 0s;
+    --mo-dur-out-spring: 0s;
+    --mo-dur-in-out: 0s;
+    --mo-dur-in-out-spring: 0s;
+    --mo-dur-exit: 0s;
+    --mo-dur-fold: 0s;
+    --mo-dur-grow: 0s;
+    --mo-dur-shrink: 0s;
+    --mo-dur-press: 0s;
+    --motion-duration-fast: 0s;
+    --motion-duration-base: 0s;
+    --motion-duration-slow: 0s;
+    --motion-duration-slower: 0s;
+    --motion-reveal-duration-light: 0s;
+    --motion-duration-spring: 0s;
+    --motion-duration-move: 0s;
+    --motion-duration-move-spring: 0s;
+    --motion-duration-close: 0s;
+    --motion-duration-fold: 0s;
+  }
+}

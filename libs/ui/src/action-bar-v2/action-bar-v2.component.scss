@@ -1,0 +1,135 @@
+// afi-action-bar-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → ActionBar (bundle.css, v90 live), incl. the glass
+// surface (`--bar-glass-*`) and the spring entrance. ViewEncapsulation.None so the rules
+// reach the projected buttons; every selector is rooted at `.afi-action-bar-v2`.
+
+.afi-action-bar-v2 {
+  display: none;
+  align-items: center;
+  gap: var(--dimension-3);
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--z-action-bar, 30);
+  margin: var(--dimension-6) calc(-1 * var(--action-bar-bleed, var(--dimension-6))) 0;
+  padding: var(--dimension-3) var(--action-bar-bleed, var(--dimension-6)) calc(var(--dimension-3) + env(safe-area-inset-bottom, var(--dimension-0)));
+  background: var(--bar-glass-background);
+  -webkit-backdrop-filter: var(--bar-glass-filter);
+  backdrop-filter: var(--bar-glass-filter);
+  border-block-start: var(--stroke-default) solid var(--borders-default);
+  box-shadow: var(--action-bar-shadow, 0 calc(-1 * var(--dimension-1-5)) var(--dimension-4) color-mix(in srgb, var(--content-primary) 8%, transparent));
+  transition:
+    transform var(--motion-duration-close) var(--motion-easing-close),
+    opacity var(--motion-duration-close) var(--motion-easing-close),
+    visibility 0s;
+}
+
+// Shown by the component (it measures its container, not the window).
+.afi-action-bar-v2--show {
+  display: flex;
+}
+
+// The summary bar waits for the page transition before it springs in.
+.afi-action-bar-v2--summary {
+  --action-bar-delay: calc(var(--mo-dur-out) + 20ms);
+}
+
+// Pill: floating, centred, width = its content.
+.afi-action-bar-v2--pill {
+  position: sticky;
+  inset-block-end: var(--dimension-6);
+  margin: var(--dimension-8) auto 0;
+  padding: var(--dimension-2-5) var(--dimension-3) var(--dimension-2-5) var(--dimension-5);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--dimension-3);
+  box-shadow: var(--elevation-4);
+
+  .btn-v2__icon svg {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    display: block;
+  }
+}
+
+.afi-action-bar-v2__sep {
+  inline-size: var(--stroke-default);
+  block-size: var(--dimension-7);
+  background: var(--borders-default);
+}
+
+.afi-action-bar-v2__summary {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+  line-height: 1.25;
+}
+
+.afi-action-bar-v2__label {
+  font-size: var(--type-body-small-size);
+  color: var(--content-secondary);
+}
+
+.afi-action-bar-v2__value {
+  font-size: var(--type-h3-size);
+  line-height: 1.2;
+  color: var(--content-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.afi-action-bar-v2__note {
+  display: flex;
+  align-items: center;
+  gap: var(--dimension-1-5);
+  font-size: var(--type-body-small-size);
+  color: var(--content-secondary);
+  margin-block-start: var(--dimension-0-5);
+}
+
+// The primary / secondary buttons: up to two label lines, at most 48 % of the width.
+.afi-action-bar-v2--summary > afi-button-v2 {
+  flex: none;
+  max-inline-size: 48%;
+}
+
+// Hidden: slides away on the exit tokens, leaves the tab order and the pointer.
+.afi-action-bar-v2[data-hidden='true'],
+:root:has(dialog[open]) .afi-action-bar-v2 {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    transform var(--motion-duration-close) var(--motion-easing-close),
+    opacity var(--motion-duration-close) var(--motion-easing-close),
+    visibility 0s linear var(--motion-duration-close);
+}
+
+@keyframes afi-action-bar-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .afi-action-bar-v2[data-enter='true'] {
+    animation: afi-action-bar-in var(--motion-duration-spring) var(--motion-easing-spring) var(--action-bar-delay, 0s) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-action-bar-v2,
+  .afi-action-bar-v2[data-hidden='true'],
+  :root:has(dialog[open]) .afi-action-bar-v2 {
+    transition: none;
+  }
+}

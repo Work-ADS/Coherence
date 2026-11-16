@@ -1,0 +1,126 @@
+// afi-step-progress-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → StepProgress (bundle.css, v90 live).
+// The host is transparent to layout: the zero-height wrapper is the sticky element.
+
+:host {
+  display: contents;
+}
+
+.afi-step-progress-v2 {
+  display: none;
+  position: sticky;
+  inset-block-start: var(--step-progress-top, calc(var(--ctl-h, var(--dimension-0)) + var(--hdr-h, var(--dimension-0))));
+  block-size: 0;
+  z-index: calc(var(--z-header, 15) - 1);
+
+  &--all {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .afi-step-progress-v2 {
+    display: block;
+  }
+}
+
+.afi-step-progress-v2__bar {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  background: var(--background-surface);
+  border-block-end: var(--stroke-default) solid var(--borders-default);
+  box-shadow:
+    var(--step-progress-shadow, 0 var(--dimension-2) var(--dimension-5) color-mix(in srgb, var(--content-primary) 10%, transparent)),
+    0 var(--dimension-0-25) var(--dimension-0-75) color-mix(in srgb, var(--content-primary) 6%, transparent);
+  transform: translateY(-115%);
+  visibility: hidden;
+  // Out: the exit tokens; visibility waits for the slide to finish.
+  transition:
+    transform var(--motion-duration-close) var(--motion-easing-close),
+    visibility 0s linear var(--motion-duration-close);
+
+  // Entrance cover: the spring overshoots, so a strip of the bar's own surface sits above
+  // it while it enters and collapses once the spring settles (70 % of its duration).
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 0;
+    background: inherit;
+    pointer-events: none;
+  }
+}
+
+@keyframes afi-step-progress-cover {
+  0%,
+  70% {
+    block-size: var(--dimension-4);
+  }
+
+  100% {
+    block-size: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .afi-step-progress-v2[data-visible='true'] .afi-step-progress-v2__bar::before {
+    animation: afi-step-progress-cover var(--motion-duration-spring) linear;
+  }
+}
+
+.afi-step-progress-v2[data-visible='true'] .afi-step-progress-v2__bar {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform var(--motion-duration-spring) var(--motion-easing-spring),
+    visibility 0s;
+}
+
+.afi-step-progress-v2__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimension-3);
+  padding: var(--dimension-3) var(--dimension-6) calc(var(--dimension-3) + var(--step-progress-track, var(--dimension-0-75)));
+  font: 400 var(--type-body-small-size) / var(--type-body-small-line-height) var(--font-family-primary);
+}
+
+.afi-step-progress-v2__name {
+  font-weight: 600;
+  color: var(--content-primary);
+}
+
+.afi-step-progress-v2__count {
+  color: var(--content-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.afi-step-progress-v2__track {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--step-progress-track, var(--dimension-0-75));
+  display: grid;
+  grid-template-columns: repeat(var(--step-progress-total, 3), 1fr);
+  gap: var(--dimension-0-5);
+
+  i {
+    background: var(--borders-default);
+    transition: background-color var(--motion-duration-base) var(--motion-easing-standard);
+
+    &.on {
+      background: var(--brand-background-default);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-step-progress-v2__bar,
+  .afi-step-progress-v2[data-visible] .afi-step-progress-v2__bar,
+  .afi-step-progress-v2__track i {
+    transition: none;
+  }
+}

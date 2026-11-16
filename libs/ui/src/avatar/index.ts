@@ -1,2 +1,2 @@
 export { AvatarComponent } from './avatar.component';
-export type { AvatarSize } from './avatar.variants';
+export type { AvatarSize, AvatarTone } from './avatar.variants';

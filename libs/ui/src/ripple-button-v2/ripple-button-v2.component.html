@@ -1,0 +1,25 @@
+<afi-button-v2
+  class="afi-ripple-button-v2"
+  [variant]="variant()"
+  [size]="size()"
+  [loading]="loading()"
+  [disabled]="disabled()"
+  [fullWidth]="fullWidth()"
+  [ariaLabel]="ariaLabel()"
+  (clicked)="spawn($event)"
+>
+  <ng-content />
+  <span class="afi-ripple-button-v2__layer" aria-hidden="true">
+    @for (w of waves(); track w.key) {
+      <span
+        class="afi-ripple-button-v2__wave"
+        [style.left.px]="w.x"
+        [style.top.px]="w.y"
+        [style.width.px]="w.size"
+        [style.height.px]="w.size"
+        [style.background]="rippleColor() ?? 'color-mix(in srgb, var(--content-inverse) 45%, transparent)'"
+        [style.animation-duration.ms]="duration()"
+      ></span>
+    }
+  </span>
+</afi-button-v2>

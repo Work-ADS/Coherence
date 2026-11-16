@@ -1,0 +1,48 @@
+<div class="afi-calendar-v2">
+  <div class="afi-calendar-v2__head">
+    <button type="button" class="afi-calendar-v2__nav" [attr.aria-label]="L().prev" [attr.title]="L().prev" (click)="step(-1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
+    <span class="afi-calendar-v2__title" aria-live="polite">{{ title() }}</span>
+    <button type="button" class="afi-calendar-v2__nav" [attr.aria-label]="L().next" [attr.title]="L().next" (click)="step(1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
+  </div>
+  <table #grid class="afi-calendar-v2__grid" role="grid" [attr.aria-label]="title()">
+    <thead>
+      <tr>
+        @for (h of heads(); track $index) {
+          <th scope="col" class="afi-calendar-v2__dow" [attr.abbr]="h.long">{{ h.short }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr>
+          @for (c of row; track $index) {
+            @if (c) {
+              <td [class]="c.cellClass" role="gridcell" [attr.aria-selected]="c.selected ? 'true' : 'false'">
+                <button
+                  type="button"
+                  [class]="c.dayClass"
+                  [attr.data-date]="c.key"
+                  [attr.tabindex]="c.tab ? 0 : -1"
+                  [disabled]="c.disabled"
+                  [attr.aria-label]="c.label"
+                  [attr.aria-current]="c.today ? 'date' : null"
+                  (click)="pick(c)"
+                  (keydown)="onKey($event, c.date)"
+                  (mouseenter)="setHover(c.date)"
+                  (mouseleave)="setHover(null)"
+                  (focus)="onFocusDay(c.date)"
+                >{{ c.day }}</button>
+              </td>
+            } @else {
+              <td class="afi-calendar-v2__cell"></td>
+            }
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

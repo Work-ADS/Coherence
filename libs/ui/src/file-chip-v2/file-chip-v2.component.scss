@@ -1,0 +1,58 @@
+// afi-file-chip-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → FileChip. Unencapsulated: it gives the inner
+// Button v2 its destructive tone (Button v2 has no `tone` input).
+
+.afi-file-chip-v2-host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.afi-file-chip-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dimension-3);
+  padding: var(--dimension-2) var(--dimension-3);
+  border: var(--stroke-default) solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--background-selected);
+  color: var(--content-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line-height);
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: var(--dimension-2);
+    min-inline-size: 0;
+  }
+  &__icon {
+    flex: none;
+    display: inline-flex;
+
+    svg {
+      display: block;
+      inline-size: var(--icon-sm);
+      block-size: var(--icon-sm);
+    }
+  }
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Destructive ghost "Quitar".
+  &__remove {
+    flex: none;
+
+    .btn-v2.btn-v2--ghost {
+      color: var(--error-foreground);
+    }
+    .btn-v2.btn-v2--ghost:hover:not(:disabled) {
+      background: var(--error-background);
+      color: var(--error-foreground);
+    }
+  }
+}

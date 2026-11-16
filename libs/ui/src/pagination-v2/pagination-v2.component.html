@@ -1,0 +1,14 @@
+<nav class="afi-pagination-v2" [attr.aria-label]="L().nav">
+  <span class="afi-pagination-v2__range">{{ rangeText() }}</span>
+  <div class="afi-pagination-v2__nav">
+    <afi-button-v2 variant="ghost" size="sm" [disabled]="current() <= 1" (clicked)="go(current() - 1)">
+      <svg slot="iconStart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+      {{ L().prev }}
+    </afi-button-v2>
+    <span class="afi-pagination-v2__page" aria-current="page">{{ pageText() }}</span>
+    <afi-button-v2 variant="ghost" size="sm" [disabled]="current() >= pages()" (clicked)="go(current() + 1)">
+      {{ L().next }}
+      <svg slot="iconEnd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+    </afi-button-v2>
+  </div>
+</nav>

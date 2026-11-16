@@ -1,0 +1,150 @@
+// afi-date-range-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → DateRange. The two fields repeat the Input v2
+// look because each needs a calendar button inside it (Input v2's icon slot is
+// decorative). The panel is Popover v2 (bottom sheet on phones, exit motion).
+
+:host {
+  display: block;
+}
+
+.afi-date-range-v2 {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--dimension-3);
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-field-label);
+    inline-size: calc(var(--dimension-44));
+    max-inline-size: 100%;
+    font-family: var(--font-family-primary);
+  }
+  &__label {
+    font-size: var(--type-field-label-size);
+    font-weight: var(--type-field-label-weight);
+    line-height: var(--type-field-label-line-height);
+    color: var(--content-primary);
+  }
+
+  &__box {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-control-sm);
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--height-component-lg);
+    padding-inline: var(--pad-control-lg);
+    border: var(--stroke-default) solid var(--borders-control);
+    border-radius: var(--radius-lg);
+    background: var(--background-surface);
+    color: var(--content-primary);
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-fast) var(--motion-easing-standard),
+      background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+    &:hover:not(&--error):not(&--active) {
+      background: var(--background-hover);
+      border-color: var(--borders-control-hover);
+    }
+    &:focus-within:not(&--error),
+    &--active:not(&--error) {
+      border-color: var(--borders-focus);
+      box-shadow: inset 0 0 0 var(--stroke-focus) var(--borders-focus);
+    }
+    // The field the open calendar is filling: focus ring plus a soft halo.
+    &--active:not(&--error) {
+      box-shadow:
+        inset 0 0 0 var(--stroke-focus) var(--borders-focus),
+        0 0 0 var(--dimension-1) color-mix(in srgb, var(--borders-focus) 20%, transparent);
+    }
+    &--error {
+      background: var(--error-background);
+      border-color: var(--error-border);
+
+      &:focus-within {
+        box-shadow: inset 0 0 0 var(--stroke-focus) var(--error-border);
+      }
+    }
+  }
+
+  &__control {
+    flex: 1 0 0;
+    min-inline-size: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--dimension-3-25);
+    font-weight: var(--type-body-small-weight);
+    line-height: var(--dimension-4-5);
+    font-variant-numeric: tabular-nums;
+
+    &::placeholder {
+      color: var(--content-placeholder);
+    }
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__open {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--height-component-xs);
+    block-size: var(--height-component-xs);
+    margin-inline-end: calc(var(--dimension-1) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--content-secondary);
+    cursor: pointer;
+
+    svg {
+      inline-size: var(--icon-sm);
+      block-size: var(--icon-sm);
+    }
+    &:hover {
+      background: var(--button-ghost-hover, var(--control-background-hover));
+      color: var(--content-primary);
+    }
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0-25);
+    }
+  }
+
+  &__help {
+    margin: 0;
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--error-foreground);
+  }
+
+  // The popover hangs from the bottom edge of the fields.
+  &__popover {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  &__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dimension-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-date-range-v2__box {
+    transition: none;
+  }
+}

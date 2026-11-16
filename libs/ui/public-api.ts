@@ -161,7 +161,7 @@ export { resolveSeriesVisual, buildPatternDefs, resolveDivergentColor, formatNum
 export { IconButtonComponent } from './src/icon-button';
 export type { IconButtonVariant, IconButtonSize } from './src/icon-button';
 export { AvatarComponent } from './src/avatar';
-export type { AvatarSize } from './src/avatar';
+export type { AvatarSize, AvatarTone } from './src/avatar';
 export { AvatarGroupComponent } from './src/avatar-group';
 export { SegmentedControlComponent } from './src/segmented-control';
 export type {
@@ -258,3 +258,13 @@ export type { OrbButtonV2Motion } from './src/orb-button-v2';
 export { SlideButtonV2Component } from './src/slide-button-v2';
 export type { SlideButtonV2Appearance, SlideButtonV2Shape } from './src/slide-button-v2';
 export { RippleButtonV2Component } from './src/ripple-button-v2';
+
+// ── Afi Apps DS v146–157 ports (v2): pagination, file chip, calendar, date range ──
+export { PaginationV2Component } from './src/pagination-v2';
+export type { PaginationV2Labels } from './src/pagination-v2';
+export { FileChipV2Component } from './src/file-chip-v2';
+export type { FileChipV2Icon } from './src/file-chip-v2';
+export { CalendarV2Component, calDay, calAdd, calAddMonths, calSame, calKey, calMonthStart } from './src/calendar-v2';
+export type { CalendarV2Labels } from './src/calendar-v2';
+export { DateRangeV2Component } from './src/date-range-v2';
+export type { DateRangeV2Value, DateRangeV2Preset, DateRangeV2Labels } from './src/date-range-v2';

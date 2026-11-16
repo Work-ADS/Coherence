@@ -113,3 +113,53 @@
     text-align: start;
   }
 }
+
+// ── Editor reveal ────────────────────────────────────────────────────────────
+// Opening a row's editor grows it from 0 to its height (grid-template-rows
+// 0fr → 1fr) while it fades in. __editor-clip hides the overflow during the
+// grow; __editor-in holds the content below a rule.
+.afi-measure-row__editor {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 1fr;
+  cursor: auto;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: afi-measure-row-editor-in var(--motion-duration-slow) var(--motion-easing-enter) both;
+  }
+}
+
+.afi-measure-row__editor-clip {
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--dimension-1);
+  margin: calc(var(--dimension-1) * -1);
+}
+
+.afi-measure-row__editor-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-4);
+  margin-top: var(--dimension-3);
+  padding-top: var(--dimension-5);
+  border-top: var(--stroke-default) solid var(--borders-default);
+}
+
+@keyframes afi-measure-row-editor-in {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+// Reduced motion: the row hover tint changes instantly; the editor just appears.
+@media (prefers-reduced-motion: reduce) {
+  .afi-measure-row.afi-card-v2 {
+    transition: none;
+  }
+}

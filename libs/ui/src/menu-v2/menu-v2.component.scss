@@ -28,18 +28,20 @@
   //
   // The rows stagger in separately, in menu-item-v2 — deliberately after this
   // finishes, so the container lands empty and then fills.
-  animation: afi-menu-v2-extrude var(--motion-duration-fast) var(--motion-easing-enter) both;
+  animation: afi-menu-v2-extrude var(--motion-duration-fast) var(--motion-easing-enter) backwards;
   transform-origin: top center;
   will-change: clip-path, transform;
 }
 
 @keyframes afi-menu-v2-extrude {
   from {
-    clip-path: inset(0 0 100% 0);
+    // The clip is outset by --dimension-12 on the sides and bottom, so the
+    // shadow and a focus ring are never cut while the panel reveals.
+    clip-path: inset(0 calc(var(--dimension-12) * -1) 100% calc(var(--dimension-12) * -1));
     transform: translateY(calc(-1 * var(--gap-control-xs)));
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 calc(var(--dimension-12) * -1) calc(var(--dimension-12) * -1) calc(var(--dimension-12) * -1));
     transform: translateY(0);
   }
 }

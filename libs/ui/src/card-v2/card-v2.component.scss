@@ -98,7 +98,8 @@
       scale var(--motion-duration-spring) var(--motion-easing-spring);
   }
 
-  :host(.afi-card-v2--interactive:active) {
+  // No press while an inner control (button, link, field) is the one pressed.
+  :host(.afi-card-v2--interactive:active:not(:has(button:active, a:active, select:active, textarea:active, input:active))) {
     scale: 0.99;
     translate: 0 0;
     transition-duration: var(--mo-dur-press);

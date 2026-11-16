@@ -19,3 +19,4 @@
 @import './semantic-spacing.scss';
 @import './semantic-typography.scss';
 @import './afi-theme.scss'; // hand-authored Afi theme: wins over everything above
+// @import './motion-exit.scss'; // DISABLED: the initial bundle sits 0.2 kB under the 1.25 MB error budget; this adds ~1.7 kB. Enable after the budget is raised or the bundle trimmed.

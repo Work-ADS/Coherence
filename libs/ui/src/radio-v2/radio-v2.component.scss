@@ -63,9 +63,9 @@
   border-radius: var(--radius-full);
   background: var(--control-background-default);
   transition:
-    background-color var(--motion-duration-slower) var(--motion-easing-standard),
-    border-color var(--motion-duration-slower) var(--motion-easing-standard),
-    transform var(--motion-duration-base) var(--motion-easing-spring);
+    background-color var(--motion-duration-base) var(--motion-easing-standard),
+    border-color var(--motion-duration-base) var(--motion-easing-standard),
+    transform var(--motion-duration-spring) var(--motion-easing-spring);
 
   // Hover grow + press squish (motion-skill §4.8, Animate UI values shared with
   // checkbox-v2) — the ring swells to 1.05 under the pointer, dips to 0.95 while
@@ -132,7 +132,7 @@
   border-radius: var(--radius-full);
   background: var(--content-inverse);
   transform: scale(0);
-  transition: transform var(--motion-duration-base) var(--motion-easing-spring);
+  transition: transform var(--motion-duration-spring) var(--motion-easing-spring);
 
   &--visible {
     transform: scale(1);

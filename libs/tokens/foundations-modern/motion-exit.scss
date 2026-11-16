@@ -1,0 +1,76 @@
+// =============================================================================
+// motion-exit.scss — the closing fallback — HAND-AUTHORED (not generated)
+// =============================================================================
+// Source: Afi Apps Design System (v90) "exit motion, CSS path".
+//
+// A node that is leaving carries data-state="closing" (or .is-closing). The
+// helper `closeWithMotion` (libs/ui/src/motion-v2) animates it with Web
+// Animations and sets data-motion-js, so the CSS keyframes below step aside;
+// pages that only toggle the attribute and remove the node after
+// --mo-dur-exit get the same choreography from CSS. A leaving node takes no
+// pointer input either way. Reduced motion: no keyframes, the node just goes.
+// =============================================================================
+
+[data-foundation="modern"] {
+  [data-state="closing"],
+  [data-motion-js][data-state="closing"] {
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes afi-exit-pop {
+    to {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--dimension-1));
+      scale: 0.98;
+      filter: blur(calc(var(--motion-reveal-blur-light) * 0.5));
+    }
+  }
+
+  @keyframes afi-exit-fade {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes afi-exit-slide {
+    to {
+      opacity: 0;
+      translate: var(--dimension-14) 0;
+    }
+  }
+
+  @keyframes afi-exit-slide-left {
+    to {
+      opacity: 0;
+      translate: calc(-1 * var(--dimension-14)) 0;
+    }
+  }
+
+  [data-foundation="modern"] {
+    :is(.afi-select-v2__panel, .afi-menu-v2):is([data-state="closing"], .is-closing):not([data-motion-js]) {
+      animation: afi-exit-pop var(--motion-duration-close) var(--motion-easing-close) both;
+    }
+
+    :is(.afi-select-v2__panel, .afi-menu-v2):is([data-state="closing"], .is-closing) .afi-menu-item-v2 {
+      animation: none;
+    }
+
+    dialog.afi-dialog-v2:is([data-state="closing"], .is-closing):not([data-motion-js]) .afi-dialog-v2__panel {
+      animation: afi-exit-pop var(--motion-duration-close) var(--motion-easing-close) both;
+    }
+
+    dialog.afi-drawer-v2:is([data-state="closing"], .is-closing):not([data-motion-js]) .afi-drawer-v2__panel {
+      animation: afi-exit-slide var(--motion-duration-close) var(--motion-easing-close) both;
+    }
+
+    dialog.afi-drawer-v2--left:is([data-state="closing"], .is-closing):not([data-motion-js]) .afi-drawer-v2__panel {
+      animation-name: afi-exit-slide-left;
+    }
+
+    dialog:is(.afi-dialog-v2, .afi-drawer-v2):is([data-state="closing"], .is-closing):not([data-motion-js])::backdrop {
+      animation: afi-exit-fade var(--motion-duration-close) var(--motion-easing-close) both;
+    }
+  }
+}

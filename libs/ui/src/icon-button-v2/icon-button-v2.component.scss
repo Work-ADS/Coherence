@@ -42,11 +42,7 @@
     transition: box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
-  // Press nudge — the icon sinks one hairline step into the surface on press,
-  // pairing with the inset pressed shadow (mirrors afi-button-v2).
-  &:active:not(:disabled) .afi-icon-button-v2__icon {
-    transform: translateY(var(--dimension-0-25));
-  }
+  // No press nudge: the Afi DS buttons are flat, the state is a fill swap.
 
   // focus-ring pattern (motion-skill §4.3) — instant, never transitioned.
   &:focus-visible {

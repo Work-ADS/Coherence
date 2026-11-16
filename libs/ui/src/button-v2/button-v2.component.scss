@@ -170,6 +170,36 @@
     }
   }
 
+  // ── Hover lift + press (mouse and touch feedback) ──────────────────────────
+  // Hover (mouse only): primary and secondary rise 1 px with a soft shadow, so the
+  // button reads as pressable. Press: the button settles back down and sheds 3 %
+  // of scale in --mo-dur-press (instant feedback); on release it springs back on
+  // the spring token. Ghost gets the press only (it sits flat in bars and lists).
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color var(--motion-duration-base) var(--motion-easing-standard),
+      color var(--motion-duration-base) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-base) var(--motion-easing-standard),
+      translate var(--motion-duration-base) var(--motion-easing-standard),
+      scale var(--motion-duration-spring) var(--motion-easing-spring);
+
+    &:active:not(:disabled) {
+      scale: 0.97;
+      translate: 0 0;
+      box-shadow: none;
+      transition-duration: var(--mo-dur-press);
+      transition-timing-function: var(--motion-easing-standard);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    &--primary:hover:not(:disabled):not(:active),
+    &--secondary:hover:not(:disabled):not(:active) {
+      translate: 0 calc(var(--dimension-0-25) * -1);
+      box-shadow: var(--elevation-2);
+    }
+  }
+
   // ── Destructive ────────────────────────────────────────────────────────────
   // Variable-bound base fill; hover and press are pure base swaps (700 → 500 → 900).
   &--destructive {

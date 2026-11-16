@@ -137,3 +137,10 @@
     }
   }
 }
+
+// Reduced motion: the value chip's tint and focus ring change instantly.
+@media (prefers-reduced-motion: reduce) {
+  .afi-slider-v2__value {
+    transition: none;
+  }
+}

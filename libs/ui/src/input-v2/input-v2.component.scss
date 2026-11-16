@@ -196,6 +196,27 @@
   &--error {
     color: var(--error-foreground);
   }
+
+  // A new error fades in and drops into place on the spring (Afi DS).
+  &--error:not(:empty) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        afi-input-v2-err-fade var(--motion-duration-base) var(--motion-easing-standard),
+        afi-input-v2-err-drop var(--motion-duration-spring) var(--motion-easing-spring);
+    }
+  }
+}
+
+@keyframes afi-input-v2-err-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes afi-input-v2-err-drop {
+  from {
+    transform: translateY(calc(var(--dimension-2-5) * -1)) scale(0.98);
+  }
 }
 
 // reduced-motion-collapse (motion-skill §4.6): drop the hover/focus transitions;

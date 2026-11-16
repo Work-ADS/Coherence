@@ -1,0 +1,14 @@
+@use '../../workbench-blocks' as blocks;
+
+// Identity v2 workbench — Motion page (placeholder). Reads foundations-modern
+// tokens (scoped by data-foundation="modern" on the shell).
+
+// The routed host adds no box of its own: the sections stay direct flex items of
+// the shell's main column, so the section-to-section gap is unchanged.
+:host {
+  display: contents;
+}
+
+.workbench {
+  @include blocks.workbench-common-blocks;
+}

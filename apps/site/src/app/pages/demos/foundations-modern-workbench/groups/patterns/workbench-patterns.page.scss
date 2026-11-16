@@ -1,0 +1,43 @@
+@use '../../workbench-blocks' as blocks;
+
+// Identity v2 workbench — Patterns page. Reads foundations-modern tokens
+// (scoped by data-foundation="modern" on the shell).
+
+// The routed host adds no box of its own: the sections stay direct flex items of
+// the shell's main column, so the section-to-section gap is unchanged.
+:host {
+  display: contents;
+}
+
+.workbench {
+  @include blocks.workbench-common-blocks;
+
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap-default);
+  }
+
+  &__model {
+    display: block;
+    inline-size: 12rem;
+  }
+
+  &__figure {
+    font-size: var(--type-h3-size);
+    font-weight: var(--type-h3-weight);
+    line-height: var(--type-h3-line-height);
+    color: var(--content-primary);
+  }
+
+  // Card demo — body copy owns its own type (the card shell never styles the
+  // projected content). Cards fill their grid cell, showing the "fills parent
+  // width" behaviour.
+  &__card-body {
+    margin: 0;
+    font-size: var(--type-body-default-size);
+    line-height: var(--type-body-default-line-height);
+    color: var(--content-secondary);
+  }
+}

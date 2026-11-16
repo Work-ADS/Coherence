@@ -11,7 +11,6 @@
   background: var(--background-canvas);
   color: var(--content-primary);
   font-family: var(--font-family-primary);
-
   // Sticky side index — a table of contents that scrolls to each group. Sticks
   // within the site's scroll container (the glass top-bar sits outside it, so no
   // header offset is needed).
@@ -48,6 +47,7 @@
     font-weight: var(--type-body-small-weight);
     line-height: var(--type-body-small-line-height);
     text-align: start;
+    text-decoration: none;
     cursor: pointer;
     transition:
       background-color var(--motion-duration-fast) var(--motion-easing-standard),
@@ -68,6 +68,26 @@
       color: var(--content-primary);
       font-weight: var(--type-label-weight);
     }
+
+    // The group entry; its components nest underneath while it is the page shown.
+    &--group {
+      color: var(--content-primary);
+      font-weight: var(--type-label-weight);
+    }
+
+    &--current {
+      background: var(--background-selected);
+    }
+  }
+
+  &__nav-sublist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-menu-item);
+    margin: var(--gap-menu-item) 0 var(--gap-menu-item);
+    padding: 0;
+    padding-inline-start: var(--pad-control-sm);
+    list-style: none;
   }
 
   &__main {
@@ -97,330 +117,4 @@
     line-height: var(--type-body-default-line-height);
     color: var(--content-tertiary);
   }
-
-  &__group-title {
-    margin-block-start: var(--layout-gap-comfortable);
-    // Breathing room when a nav link scrolls this heading to the top.
-    scroll-margin-block-start: var(--canvas-padding-block);
-    font-size: var(--type-h3-size);
-    font-weight: var(--type-h3-weight);
-    line-height: var(--type-h3-line-height);
-    letter-spacing: var(--font-letter-spacing-tight);
-    color: var(--content-primary);
-  }
-
-  &__section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--section-gap-header-to-content);
-  }
-
-  &__section-title {
-    padding-block-end: var(--gap-control-md);
-    border-block-end: var(--stroke-hairline) solid var(--borders-default);
-    font-family: var(--font-family-mono);
-    font-size: var(--type-label-size);
-    font-weight: var(--type-label-weight);
-    line-height: var(--type-label-line-height);
-    color: var(--content-secondary);
-  }
-
-  // Charts are measured drawings: capped so the bars keep a sane aspect ratio on
-  // a wide viewport rather than stretching into a flat smear.
-  &__chart {
-    width: 100%;
-    max-width: var(--layout-width-readable, 48rem);
-  }
-
-  &__stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--layout-gap-default);
-  }
-
-  // Scrolling frame so the sticky bar has something to stick against.
-  &__scroll-frame {
-    max-block-size: 14rem;
-    overflow-y: auto;
-    border: var(--stroke-hairline) solid var(--borders-default);
-    border-radius: var(--radius-sm);
-  }
-
-  &__model {
-    display: block;
-    inline-size: 12rem;
-  }
-
-  &__figure {
-    font-size: var(--type-h3-size);
-    font-weight: var(--type-h3-weight);
-    line-height: var(--type-h3-line-height);
-    color: var(--content-primary);
-  }
-
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-menu-min)), 1fr));
-    gap: var(--layout-gap-default);
-  }
-
-  &__cell {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-control-md);
-  }
-
-  &__cell-label {
-    font-family: var(--font-family-mono);
-    font-size: var(--type-caption-size);
-    line-height: var(--type-caption-line-height);
-    color: var(--content-tertiary);
-  }
-
-  &__row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--layout-gap-default);
-
-    &--stretch {
-      display: block;
-      max-inline-size: var(--width-drawer-sm);
-    }
-
-    &--inputs {
-      align-items: flex-start;
-      gap: var(--layout-gap-comfortable);
-    }
-
-    &--toggles {
-      gap: var(--layout-gap-comfortable);
-    }
-
-    // Room below so a tooltip or popover panel has somewhere to open.
-    &--roomy {
-      padding-block-end: var(--layout-gap-comfortable);
-    }
-  }
-
-  &__input {
-    inline-size: var(--width-menu-min);
-  }
-
-  // Menu demo — the real afi-menu-v2 panel beside a row-aligned tag column that
-  // names each item's state. The tag column mirrors the panel's own rhythm
-  // (same gap + item-height + padding tokens, one child per panel child), so
-  // alignment holds with no magic numbers.
-  &__menu-demo {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--layout-gap-comfortable);
-  }
-
-  &__menu {
-    flex-shrink: 0;
-  }
-
-  &__menu-tags {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-menu-item);
-    padding-block: var(--dimension-1);
-    margin: 0;
-    list-style: none;
-  }
-
-  &__menu-tag {
-    display: flex;
-    align-items: center;
-    block-size: var(--height-component-md);
-    font-family: var(--font-family-mono);
-    font-size: var(--type-caption-size);
-    line-height: var(--type-caption-line-height);
-    color: var(--content-tertiary);
-
-    // Spacer matching the afi-menu-divider-v2 row height (dimension-1 pad ×2 +
-    // hairline) so the destructive tag lands opposite the destructive item.
-    &--divider {
-      block-size: calc(2 * var(--dimension-1) + var(--stroke-default));
-    }
-  }
-
-  &__hint {
-    font-size: var(--type-caption-size);
-    line-height: var(--type-caption-line-height);
-    color: var(--content-placeholder);
-  }
-
-  // Dialog demo — projected body copy; reset the default paragraph margin so it
-  // sits flush inside the dialog's own pad/dialog rhythm.
-  &__dialog-body {
-    margin: 0;
-    font-size: var(--type-body-default-size);
-    line-height: var(--type-body-default-line-height);
-    color: var(--content-secondary);
-  }
-
-  // Drawer filter demo — grouped chip filters projected into the drawer body.
-  &__drawer-filters {
-    display: flex;
-    flex-direction: column;
-    gap: var(--layout-gap-comfortable);
-  }
-
-  &__filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-control-md);
-  }
-
-  // Tabs demo — the panel each view reveals. Sits under the bar and swaps copy
-  // as the active tab changes; tabindex=0 so keyboard users reach its content.
-  &__tabs-panel {
-    padding-block: var(--section-gap-header-to-content);
-    font-size: var(--type-body-default-size);
-    line-height: var(--type-body-default-line-height);
-    color: var(--content-secondary);
-
-    &:focus-visible {
-      outline: var(--stroke-focus) solid var(--borders-focus);
-      outline-offset: var(--dimension-0);
-    }
-  }
-
-  &__icon {
-    inline-size: var(--icon-sm);
-    block-size: var(--icon-sm);
-
-    // Fills the parent slot instead of the fixed --icon-sm box — lets
-    // afi-icon-button-v2 drive the icon size per component size (sm vs md/lg).
-    &--fill {
-      inline-size: 100%;
-      block-size: 100%;
-    }
-  }
-
-  // Card demo — body copy owns its own type (the card shell never styles the
-  // projected content). Cards fill their grid cell, showing the "fills parent
-  // width" behaviour.
-  &__card-body {
-    margin: 0;
-    font-size: var(--type-body-default-size);
-    line-height: var(--type-body-default-line-height);
-    color: var(--content-secondary);
-  }
-
-  // Sidebar demo frames — bounded height so the growing spacer + footer show.
-  // A hairline border only; the shell itself stays canvas-blended by design.
-  &__sidebar-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--layout-gap-default);
-    align-items: stretch;
-  }
-
-  &__sidebar-frame {
-    block-size: 30rem;
-    border: var(--stroke-hairline) solid var(--borders-default);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  // Navbar demo — each layout in a width-bounded frame so the responsive
-  // variants read at a glance. The bar owns its own bottom hairline.
-  &__navbar-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--layout-gap-default);
-  }
-
-  // Label sits ABOVE the frame (outside the bordered box); the frame holds
-  // only the bar. The width cap constrains both so they read as one column.
-  &__navbar-demo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-control-sm);
-
-    &--compact {
-      max-inline-size: 48rem;
-    }
-
-    &--mobile {
-      max-inline-size: 24rem;
-    }
-  }
-
-  &__navbar-frame {
-    inline-size: 100%;
-    border: var(--stroke-hairline) solid var(--borders-default);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  // ── Table apron demo ───────────────────────────────────────────────────────
-  &__apron-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--layout-gap-default);
-    margin-block-end: var(--layout-gap-comfortable);
-  }
-
-  &__apron-filters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--gap-control-sm);
-  }
-
-  &__apron-search {
-    inline-size: min(20rem, 100%);
-  }
-
-  // Positioning context for the floating apron — reserves room below the table
-  // so the pill can overlap the bottom edge, centred (the canonical placement).
-  &__apron-frame {
-    position: relative;
-    padding-block-end: var(--dimension-10);
-  }
-
-  &__apron-float {
-    position: absolute;
-    inset-block-end: var(--dimension-4);
-    inset-inline-start: 50%;
-    display: flex;
-    justify-content: center;
-    max-inline-size: calc(100% - 2 * var(--dimension-4));
-    transform: translateX(-50%);
-  }
-}
-
-// The navbar specimens respond to their frame, not the window: each frame
-// declares the `viewport` container the bar's @container rules query. Without
-// this the framed previews would all render the wide layout.
-.workbench__navbar-frame {
-  container-type: inline-size;
-  container-name: viewport;
-  // The base rule clips with overflow:hidden for the rounded corners; the
-  // navbar's menus are absolutely positioned and were being cut off, so this
-  // specimen lets them escape. Radius is kept by clipping the bar itself.
-  overflow: visible;
-
-  > * {
-    border-radius: inherit;
-  }
-}
-
-// Site-bar specimen chrome — mirrors app.component.html's start slot.
-.workbench__sitenav {
-  display: flex;
-  align-items: center;
-  gap: var(--layout-gap-default);
-}
-
-.workbench__sitenav-menu {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-control-xs);
 }

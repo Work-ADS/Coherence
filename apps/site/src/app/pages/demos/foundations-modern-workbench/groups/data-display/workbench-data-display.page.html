@@ -1,0 +1,576 @@
+<h2 #wbGroup class="workbench__group-title">Tag</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().tagTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles">
+    <afi-tag-v2 [label]="t().fixedIncome" />
+    <afi-tag-v2 [label]="t().fixedIncome">
+      <svg
+        slot="iconStart"
+        class="workbench__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+        />
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+      </svg>
+    </afi-tag-v2>
+    <afi-tag-v2 kind="system" label="Beta" />
+    <afi-tag-v2 kind="system" [label]="t().imported">
+      <svg
+        slot="iconStart"
+        class="workbench__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3v12" />
+        <path d="m8 11 4 4 4-4" />
+        <path d="M4 21h16" />
+      </svg>
+    </afi-tag-v2>
+  </div>
+</section>
+<p class="workbench__hint">{{ t().tagHint }}</p>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().tagImpactTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles">
+    <afi-tag-v2 label="Sin impacto" [level]="0" />
+    @for (level of tagLevels; track level) {
+      <afi-tag-v2 [label]="level === 1 ? 'Impacto bajo' : level === 2 ? 'Impacto medio' : 'Impacto alto'" [level]="level" />
+    }
+    <afi-tag-v2 kind="system" label="Impacto alto" [level]="3" />
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Chip</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().chipTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles">
+    <afi-chip-v2 [label]="t().fixedIncome" />
+    <afi-chip-v2 [label]="t().fixedIncome">
+      <svg
+        slot="iconStart"
+        class="workbench__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18" />
+        <path d="M7 12h10" />
+        <path d="M10 18h4" />
+      </svg>
+    </afi-chip-v2>
+    <afi-chip-v2 [label]="t().fixedIncome" [selected]="true" />
+    <afi-chip-v2 [label]="t().fixedIncome" [selected]="true">
+      <svg
+        slot="iconStart"
+        class="workbench__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18" />
+        <path d="M7 12h10" />
+        <path d="M10 18h4" />
+      </svg>
+    </afi-chip-v2>
+    <afi-chip-v2 [label]="t().fixedIncome" [removable]="true" />
+    <afi-chip-v2 [label]="t().fixedIncome" [disabled]="true" />
+    <afi-chip-v2 [label]="t().fixedIncome" [selected]="true" [removable]="true" [disabled]="true" />
+  </div>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().chipLiveTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles">
+    <afi-chip-v2
+      [label]="t().alternatives"
+      [selected]="chipSelected()"
+      [removable]="true"
+      (selectedChange)="chipSelected.set($event)"
+    >
+      <svg
+        slot="iconStart"
+        class="workbench__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18" />
+        <path d="M7 12h10" />
+        <path d="M10 18h4" />
+      </svg>
+    </afi-chip-v2>
+    @if (chipRemovableVisible()) {
+      <afi-chip-v2
+        [label]="t().removeMe"
+        [removable]="true"
+        (removed)="chipRemovableVisible.set(false)"
+      />
+    }
+  </div>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().chipValueTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles">
+    <afi-chip-v2 [label]="t().assetClass" [value]="t().equities" [selected]="true" />
+    <afi-chip-v2 [label]="t().assetClass" [value]="t().equities" [selected]="true" [disabled]="true" />
+    <afi-chip-v2
+      [label]="t().currency"
+      [selected]="chipValueSelected()"
+      [value]="chipValue()"
+      (selectedChange)="chipValueSelected.set($event)"
+      (cleared)="clearChipValue()"
+    />
+  </div>
+</section>
+<p class="workbench__hint">{{ t().chipHint }}</p>
+
+<h2 #wbGroup class="workbench__group-title">Badge</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().badgeTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles">
+    @for (badge of badgeTones(); track badge.tone) {
+      <afi-badge-v2 [tone]="badge.tone" [label]="badge.label" />
+    }
+  </div>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().badgeDotTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles">
+    @for (badge of badgeTones(); track badge.tone) {
+      <afi-badge-v2 [tone]="badge.tone" [label]="badge.label" [dot]="true" />
+    }
+  </div>
+</section>
+<p class="workbench__hint">{{ t().badgeHint }}</p>
+
+@for (size of badgeSizes; track size) {
+  <section class="workbench__section">
+    <h3 class="workbench__section-title">size="{{ size }}" · {{ t().badgeSizeTitle }}</h3>
+    <div class="workbench__row workbench__row--toggles">
+      @for (badge of badgeTones(); track badge.tone) {
+        <afi-badge-v2 [tone]="badge.tone" [label]="badge.label" [size]="size" />
+      }
+      <afi-badge-v2 tone="success" [label]="t().active" [size]="size" [dot]="true" />
+    </div>
+  </section>
+}
+
+<h2 #wbGroup class="workbench__group-title">Card</h2>
+
+<section class="workbench__section">
+  <h2 class="workbench__section-title">{{ t().cardTitle }}</h2>
+  <div class="workbench__grid">
+    <div class="workbench__cell">
+      <span class="workbench__cell-label">{{ t().cardDefaultLabel }}</span>
+      <afi-card-v2
+        [heading]="t().cardPortfolioHeading"
+        [supportingText]="t().cardPortfolioSupport"
+      >
+        <p class="workbench__card-body">{{ t().cardPortfolioBody }}</p>
+      </afi-card-v2>
+    </div>
+
+    <div class="workbench__cell">
+      <span class="workbench__cell-label">{{ t().cardHeaderFooterLabel }}</span>
+      <afi-card-v2
+        [heading]="t().cardTransferHeading"
+        [supportingText]="t().cardTransferSupport"
+        [showFooter]="true"
+      >
+        <p class="workbench__card-body">{{ t().cardTransferBody }}</p>
+        <afi-button-v2 slot="footer" variant="ghost" size="sm">{{ t().cancel }}</afi-button-v2>
+        <afi-button-v2 slot="footer" variant="primary" size="sm">{{ t().confirm }}</afi-button-v2>
+      </afi-card-v2>
+    </div>
+
+    <div class="workbench__cell">
+      <span class="workbench__cell-label">{{ t().cardFooterOnlyLabel }}</span>
+      <afi-card-v2 [showHeader]="false" [showFooter]="true">
+        <p class="workbench__card-body">{{ t().cardFooterOnlyBody }}</p>
+        <afi-button-v2 slot="footer" variant="ghost" size="sm">{{ t().discard }}</afi-button-v2>
+        <afi-button-v2 slot="footer" variant="primary" size="sm">{{ t().save }}</afi-button-v2>
+      </afi-card-v2>
+    </div>
+
+    <div class="workbench__cell">
+      <span class="workbench__cell-label">{{ t().cardBodyOnlyLabel }}</span>
+      <afi-card-v2 [showHeader]="false">
+        <p class="workbench__card-body">{{ t().cardBodyOnlyBody }}</p>
+      </afi-card-v2>
+    </div>
+
+    <div class="workbench__cell">
+      <span class="workbench__cell-label">{{ t().cardHeaderActionLabel }}</span>
+      <afi-card-v2 [heading]="t().notifications" [supportingText]="t().cardNotificationsSupport">
+        <!--
+          TODO(icon-button-v2): the header action wants a compact icon button
+          (kebab / "más acciones"). afi-button-v2 excludes icon-only usage by
+          design rule, so until afi-icon-button-v2 exists this demo projects a
+          labelled ghost button. When afi-icon-button-v2 lands, swap the
+          header-action slot here (and in the "Header + Footer + acción" card
+          below) to it.
+        -->
+        <afi-button-v2 slot="header-action" variant="ghost" size="sm">{{ t().view }}</afi-button-v2>
+        <p class="workbench__card-body">{{ t().cardNotificationsBody }}</p>
+      </afi-card-v2>
+    </div>
+
+    <div class="workbench__cell">
+      <span class="workbench__cell-label">{{ t().cardAllLabel }}</span>
+      <afi-card-v2
+        [heading]="t().cardDocumentHeading"
+        [supportingText]="t().cardDocumentSupport"
+        [showFooter]="true"
+      >
+        <!-- TODO(icon-button-v2): switch this header action to afi-icon-button-v2 when it exists (see the note in the "Header + acción" card above). -->
+        <afi-button-v2 slot="header-action" variant="ghost" size="sm">{{ t().view }}</afi-button-v2>
+        <p class="workbench__card-body">{{ t().cardDocumentBody }}</p>
+        <afi-button-v2 slot="footer" variant="ghost" size="sm">{{ t().later }}</afi-button-v2>
+        <afi-button-v2 slot="footer" variant="primary" size="sm">{{ t().sign }}</afi-button-v2>
+      </afi-card-v2>
+    </div>
+  </div>
+  <p class="workbench__hint">{{ t().cardHint }}</p>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().cardChoiceTitle }}</h3>
+  <div class="workbench__grid">
+    <afi-card-v2 [choice]="true" choiceTitle="Edificio completo" choiceHelp="Comunidad de propietarios" [selected]="false">
+      <afi-checkbox-v2 slot="choice-control" ariaLabel="Edificio completo" />
+    </afi-card-v2>
+    <afi-card-v2 [choice]="true" choiceTitle="Vivienda" choiceHelp="Un solo propietario" [selected]="true">
+      <afi-checkbox-v2 slot="choice-control" ariaLabel="Vivienda" [checked]="true" />
+    </afi-card-v2>
+  </div>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().cardInteractiveTitle }}</h3>
+  <div class="workbench__grid">
+    <afi-card-v2 [interactive]="true" heading="interactive" supportingText="Toda la tarjeta es clicable">
+      <p class="workbench__card-body">{{ t().cardPortfolioBody }}</p>
+    </afi-card-v2>
+    <afi-card-v2 [subtle]="true" heading="subtle" supportingText="Superficie atenuada">
+      <p class="workbench__card-body">{{ t().cardPortfolioBody }}</p>
+    </afi-card-v2>
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Table</h2>
+
+<section class="workbench__section">
+  <h2 class="workbench__section-title">{{ t().tableInteractiveTitle }}</h2>
+  <div class="workbench__apron-frame">
+    <afi-table-v2
+      [ariaLabel]="t().tableAriaLabel"
+      [columns]="tableColumns()"
+      [rows]="tableRows()"
+      [rowActions]="tableActions()"
+      [selectable]="true"
+      [selected]="tableSelected()"
+      [sortBy]="tableSort()"
+      density="default"
+      (selectedChange)="onTableSelected($event)"
+      (sortChange)="onTableSort($event)"
+      (rowActionClicked)="onTableAction($event)"
+    />
+    <div class="workbench__apron-float">
+      <afi-table-apron
+        [shown]="tableRows().length"
+        [total]="tableData().length"
+        [noun]="t().apronPortfolio"
+        [nounPlural]="t().apronPortfolioPlural"
+        [selectedCount]="tableSelected().length"
+        [selectedText]="tableSelected().length + ' ' + t().apronSelectedSuffix"
+        [selectionActions]="bulkActions()"
+        (selectionCleared)="onTableSelected([])"
+        (selectionAction)="onCarterasBulk($event)"
+      />
+    </div>
+  </div>
+  <p class="workbench__hint">{{ t().tableHint }} {{ t().tableSelectedCount }}: {{ tableSelected().length }} · {{ t().tableLastAction }}: {{ tableLastAction() }}.</p>
+</section>
+
+@for (density of tableDensities; track density) {
+  <section class="workbench__section">
+    <h3 class="workbench__section-title">density="{{ density }}"</h3>
+    <div class="workbench__apron-frame">
+      <afi-table-v2
+        [columns]="tableColumns()"
+        [rows]="tableData()"
+        [rowActions]="tableActions()"
+        [selectable]="true"
+        [density]="density"
+        autoSort
+        [selected]="densitySel(density)"
+        (selectedChange)="setDensitySelected(density, $event)"
+      />
+      <div class="workbench__apron-float">
+        <afi-table-apron
+          [shown]="tableData().length"
+          [total]="tableData().length"
+          [noun]="t().apronPortfolio"
+          [nounPlural]="t().apronPortfolioPlural"
+          [selectedCount]="densitySel(density).length"
+          [selectedText]="densitySel(density).length + ' ' + t().apronSelectedSuffix"
+          [selectionActions]="bulkActions()"
+          (selectionCleared)="clearDensitySelection(density)"
+          (selectionAction)="onDensityBulk(density, $event)"
+        />
+      </div>
+    </div>
+  </section>
+}
+<p class="workbench__hint">{{ t().tableDensityHint }}</p>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().tableEmptyTitle }}</h3>
+  <afi-table-v2
+    [columns]="tableColumns()"
+    [rows]="[]"
+    [emptyText]="t().tableEmptyText"
+    [emptyActionLabel]="t().tableEmptyAction"
+  />
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().tableLoadingTitle }}</h3>
+  <afi-table-v2 [columns]="tableColumns()" [rows]="tableData()" [loading]="true" />
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().tableHighlightTitle }}</h3>
+  <afi-table-v2
+    [ariaLabel]="t().tableAriaLabel"
+    [columns]="orderColumns()"
+    [rows]="orderData().slice(0, 4)"
+    [highlightedRowKey]="tableHighlightKey"
+    density="compact"
+  />
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Table apron</h2>
+
+<section class="workbench__section">
+  <h2 class="workbench__section-title">{{ t().apronTitle }}</h2>
+
+  <div class="workbench__apron-controls">
+    <div class="workbench__apron-filters" role="group" [attr.aria-label]="t().apronFilterAria">
+      @for (filter of orderStatusFilters(); track filter.key) {
+        <afi-chip-v2
+          [label]="filter.label"
+          [selected]="orderStatus() === filter.key"
+          (selectedChange)="setOrderStatus(filter.key)"
+        />
+      }
+    </div>
+    <afi-search-v2
+      class="workbench__apron-search"
+      [placeholder]="t().apronSearchPlaceholder"
+      [ariaLabel]="t().apronSearchAria"
+      [value]="orderSearch()"
+      [suggestions]="orderSuggestions()"
+      (valueChange)="setOrderSearch($event)"
+      (cleared)="setOrderSearch('')"
+    />
+  </div>
+
+  <div class="workbench__apron-frame">
+    <afi-table-v2
+      [ariaLabel]="t().ordersAria"
+      [columns]="orderColumns()"
+      [rows]="visibleOrders()"
+      reveal="stagger"
+      [revealKey]="orderRevealKey()"
+      density="default"
+      [emptyText]="t().ordersEmptyText"
+    />
+    <div class="workbench__apron-float">
+      <afi-table-apron
+        [shown]="visibleOrders().length"
+        [total]="orderData().length"
+        [noun]="t().apronOrder"
+        [tokens]="apronTokens()"
+        (tokenDismissed)="onApronDismiss($event)"
+      />
+    </div>
+  </div>
+
+  <p class="workbench__hint">{{ t().apronHint }}</p>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">{{ t().chartGroupTitle }}</h2>
+
+<!--
+  Compact form on purpose. Every bar is direct-labelled, so the measured axis
+  would be duplicate information — the one thing the data-viz skill says to
+  strip. What stays is the zero rule, and only on the series that crosses zero:
+  that reference cannot be inferred from a label.
+-->
+<section class="workbench__section">
+  <h3 class="workbench__section-title">orientation="vertical" · {{ t().chartPatrimonioTitle }}</h3>
+  <div class="workbench__chart">
+    <afi-chart-bar
+      [data]="patrimonioData"
+      hideAxisTicks
+      valueLabelInside
+      unit="€"
+      [referenceValue]="patrimonioAverage"
+      [referenceLabel]="t().chartPatrimonioAverage"
+      [title]="t().chartPatrimonioTitle"
+      [subtitle]="t().chartPatrimonioSubtitle"
+      [longDescription]="t().chartPatrimonioLongDesc"
+      [statisticalNotes]="t().chartPatrimonioStats"
+      [structureNotes]="t().chartPatrimonioStructure"
+      [locale]="lang() === 'es' ? 'es-ES' : 'en-GB'"
+    />
+  </div>
+  <p class="workbench__hint">{{ t().chartPatrimonioHint }}</p>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">afi-chart-line · {{ t().chartLineTitle }}</h3>
+  <div class="workbench__chart">
+    <afi-chart-line
+      [data]="lineData"
+      [baselineZero]="true"
+      [showMarkers]="true"
+      [title]="t().chartLineTitle"
+      [locale]="lang() === 'es' ? 'es-ES' : 'en-GB'"
+    />
+  </div>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">afi-chart-dumbbell · {{ t().chartDumbbellTitle }}</h3>
+  <div class="workbench__chart">
+    <afi-chart-dumbbell
+      [data]="dumbbellData"
+      [title]="t().chartDumbbellTitle"
+      [locale]="lang() === 'es' ? 'es-ES' : 'en-GB'"
+    />
+  </div>
+</section>
+
+<!-- Horizontal bar chart parked 2026-07-30. The Figma ideas for charts
+     (AFI-FOUNDATIONS-MODERN, node 3308:17639) are all vertical stacked
+     bars, so horizontal is out of scope until that lands. Kept here rather
+     than deleted because the primitive supports it and the markup is correct.
+<section class="workbench__section">
+  <h3 class="workbench__section-title">orientation="horizontal" · {{ t().chartBreakdownTitle }}</h3>
+  <div class="workbench__chart">
+    <afi-chart-bar
+      [data]="breakdownData()"
+      orientation="horizontal"
+      sort="desc"
+      hideAxisTicks
+      valueLabelInside
+      unit="€"
+      [title]="t().chartBreakdownTitle"
+      [subtitle]="t().chartBreakdownSubtitle"
+      [longDescription]="t().chartBreakdownLongDesc"
+      [statisticalNotes]="t().chartBreakdownStats"
+      [structureNotes]="t().chartBreakdownStructure"
+      [locale]="lang() === 'es' ? 'es-ES' : 'en-GB'"
+    />
+  </div>
+  <p class="workbench__hint">{{ t().chartBreakdownHint }}</p>
+</section>
+-->
+
+<h2 #wbGroup class="workbench__group-title">Animated number</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">prefix · suffix · decimals · duration</h3>
+  <div class="workbench__row workbench__row--toggles">
+    <span class="workbench__figure"><afi-animated-number-v2 [value]="animatedValue()" suffix=" €" /></span>
+    <span class="workbench__figure"><afi-animated-number-v2 [value]="animatedValue() / 100" [decimals]="1" suffix=" %" /></span>
+    <span class="workbench__figure"><afi-animated-number-v2 [value]="animatedValue()" prefix="+" suffix=" €/año" [duration]="1200" /></span>
+    <afi-button-v2 variant="secondary" size="sm" (clicked)="setAnimatedValue(animatedValue() === 1240 ? 8650 : 1240)">value</afi-button-v2>
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Meter pill</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">tone="before" · tone="after" · value 20 / 55 / 100</h3>
+  <div class="workbench__grid">
+    @for (tone of ['before', 'after']; track tone) {
+      <div class="workbench__cell">
+        <span class="workbench__cell-label">tone="{{ tone }}"</span>
+        @for (value of meterValues; track value) {
+          <afi-meter-pill-v2 [value]="value" [max]="100" [tone]="tone === 'before' ? 'before' : 'after'" [label]="value + ' kWh/m²'" ariaLabel="Consumo energético" />
+        }
+      </div>
+    }
+  </div>
+  <p class="workbench__hint">{{ t().hintMeters }}</p>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Comparison meter</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">before + after · segments=20 / 10 · only after</h3>
+  <div class="workbench__grid">
+    <afi-comparison-meter-v2 [before]="meterBefore" [after]="meterAfter" />
+    <afi-comparison-meter-v2 [before]="meterBefore" [after]="meterAfter" [segments]="10" />
+    <afi-comparison-meter-v2 [after]="meterAfter" />
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Summary list</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">rows · total row</h3>
+  <div class="workbench__grid">
+    <afi-summary-list-v2 [rows]="summaryRows" />
+    <afi-summary-list-v2 [rows]="summaryRows.slice(0, 2)" />
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Offer card</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">band · intro · title · content</h3>
+  <div class="workbench__grid">
+    <afi-offer-card-v2 band="Oferta recomendada" intro="Válida hasta fin de mes, sujeta a visita técnica." title="Rehabilitación integral">
+      <afi-summary-list-v2 [rows]="summaryRows" />
+      <afi-button-v2 variant="primary">Solicitar esta oferta</afi-button-v2>
+    </afi-offer-card-v2>
+    <afi-offer-card-v2 band="Oferta recomendada">
+      <p class="workbench__card-body">Solo banda y contenido.</p>
+    </afi-offer-card-v2>
+  </div>
+</section>

@@ -1,0 +1,286 @@
+<h2 #wbGroup class="workbench__group-title">Dialog</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().sizesTitle }}</h3>
+  <div class="workbench__row">
+    @for (size of dialogSizes; track size) {
+      <afi-button-v2 variant="secondary" size="sm" (clicked)="openDialog(size)">
+        size="{{ size }}"
+      </afi-button-v2>
+    }
+  </div>
+  <p class="workbench__hint">{{ t().dialogHint }} {{ t().lastClose }}: <strong>{{ dialogClosedReason() }}</strong>.</p>
+
+  <afi-dialog-v2
+    [open]="dialogOpen()"
+    [size]="dialogSize()"
+    [title]="t().dialogTitle"
+    [description]="t().dialogDescription"
+    (openChange)="dialogOpen.set($event)"
+    (closed)="onDialogClose($event)"
+  >
+    <p class="workbench__dialog-body">{{ t().dialogBody }}</p>
+    <afi-button-v2 slot="footer" variant="secondary" size="sm" (clicked)="onDialogClose('button')">
+      {{ t().cancel }}
+    </afi-button-v2>
+    <afi-button-v2 slot="footer" variant="primary" size="sm" (clicked)="onDialogClose('button')">
+      {{ t().save }}
+    </afi-button-v2>
+  </afi-dialog-v2>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().deleteTitle }}</h3>
+  <div class="workbench__row">
+    <afi-button-v2 variant="destructive" size="sm" (clicked)="deleteDialogOpen.set(true)">
+      {{ t().deleteClient }}
+    </afi-button-v2>
+  </div>
+  <p class="workbench__hint">{{ t().outcome }}: <strong>{{ deleteOutcome() }}</strong>.</p>
+
+  <afi-dialog-v2
+    [open]="deleteDialogOpen()"
+    size="sm"
+    [title]="t().deleteClient"
+    [description]="t().deleteDescription"
+    (openChange)="deleteDialogOpen.set($event)"
+    (closed)="onCancelDelete()"
+  >
+    <p class="workbench__dialog-body">
+      {{ t().deleteBodyBefore }} <strong>María García</strong>{{ t().deleteBodyAfter }}
+    </p>
+    <afi-button-v2 slot="footer" variant="secondary" size="sm" (clicked)="onCancelDelete()">
+      {{ t().cancel }}
+    </afi-button-v2>
+    <afi-button-v2 slot="footer" variant="destructive" size="sm" (clicked)="onConfirmDelete()">
+      {{ t().remove }}
+    </afi-button-v2>
+  </afi-dialog-v2>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Drawer</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().sizesTitle }}</h3>
+  <div class="workbench__row">
+    @for (size of drawerSizes; track size) {
+      <afi-button-v2 variant="secondary" size="sm" (clicked)="openDrawer(size)">
+        size="{{ size }}"
+      </afi-button-v2>
+    }
+  </div>
+  <p class="workbench__hint">{{ t().drawerHint }} {{ t().lastClose }}: <strong>{{ drawerClosedReason() }}</strong>.</p>
+
+  <afi-drawer-v2
+    [open]="drawerOpen()"
+    [size]="drawerSize()"
+    [title]="t().drawerTitle"
+    [description]="t().drawerDescription"
+    (openChange)="drawerOpen.set($event)"
+    (closed)="onDrawerClose($event)"
+  >
+    <p class="workbench__dialog-body">{{ t().drawerBody }}</p>
+    <afi-button-v2 slot="footer" variant="secondary" size="sm" (clicked)="onDrawerClose('button')">
+      {{ t().cancel }}
+    </afi-button-v2>
+    <afi-button-v2 slot="footer" variant="primary" size="sm" (clicked)="onDrawerClose('button')">
+      {{ t().save }}
+    </afi-button-v2>
+  </afi-drawer-v2>
+</section>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().filterPanelTitle }}</h3>
+  <div class="workbench__row">
+    <afi-button-v2 variant="secondary" size="sm" (clicked)="filterDrawerOpen.set(true)">
+      {{ t().openFilters }}
+    </afi-button-v2>
+  </div>
+  <p class="workbench__hint">{{ t().outcome }}: <strong>{{ filterOutcome() }}</strong>.</p>
+
+  <afi-drawer-v2
+    [open]="filterDrawerOpen()"
+    size="sm"
+    [title]="t().filtersHeading"
+    [description]="t().filtersDescription"
+    (openChange)="filterDrawerOpen.set($event)"
+    (closed)="onCancelFilters()"
+  >
+    <div class="workbench__drawer-filters">
+      <div class="workbench__filter-group">
+        <span class="workbench__cell-label">{{ t().statusLabel }}</span>
+        <div class="workbench__row">
+          @for (f of statusFilters(); track f.id) {
+            <afi-chip-v2
+              [label]="f.label"
+              [selected]="selectedFilters().has(f.id)"
+              (selectedChange)="toggleFilter(f.id)"
+            />
+          }
+        </div>
+      </div>
+      <div class="workbench__filter-group">
+        <span class="workbench__cell-label">{{ t().categoryLabel }}</span>
+        <div class="workbench__row">
+          @for (f of categoryFilters(); track f.id) {
+            <afi-chip-v2
+              [label]="f.label"
+              [selected]="selectedFilters().has(f.id)"
+              (selectedChange)="toggleFilter(f.id)"
+            />
+          }
+        </div>
+      </div>
+      <div class="workbench__filter-group">
+        <span class="workbench__cell-label">{{ t().dateRangeLabel }}</span>
+        <div class="workbench__row">
+          @for (f of dateFilters(); track f.id) {
+            <afi-chip-v2
+              [label]="f.label"
+              [selected]="selectedFilters().has(f.id)"
+              (selectedChange)="toggleFilter(f.id)"
+            />
+          }
+        </div>
+      </div>
+    </div>
+    <afi-button-v2 slot="footer" variant="ghost" size="sm" (clicked)="onCancelFilters()">
+      {{ t().clear }}
+    </afi-button-v2>
+    <afi-button-v2 slot="footer" variant="primary" size="sm" (clicked)="onApplyFilters()">
+      {{ t().apply }}
+    </afi-button-v2>
+  </afi-drawer-v2>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Toast</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().toastTitle }}</h3>
+  <div class="workbench__row">
+    <afi-button-v2 variant="secondary" size="sm" (clicked)="showToastDemo('undo')">
+      {{ t().toastWithUndo }}
+    </afi-button-v2>
+    <afi-button-v2 variant="secondary" size="sm" (clicked)="showToastDemo('shortcut')">
+      {{ t().toastWithShortcut }}
+    </afi-button-v2>
+    <afi-button-v2 variant="secondary" size="sm" (clicked)="showToastDemo('plain')">
+      {{ t().toastMessageOnly }}
+    </afi-button-v2>
+  </div>
+  <h3 class="workbench__section-title">{{ t().toastPlacementTitle }}</h3>
+  <div class="workbench__row">
+    <afi-button-v2 variant="secondary" size="sm" (clicked)="toggleToastEnd()">placement="bottom-end"</afi-button-v2>
+  </div>
+  <p class="workbench__hint">{{ t().toastHint }}</p>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Tooltip</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">{{ t().tooltipTitle }}</h3>
+  <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+    @for (position of tooltipPositions; track position) {
+      <afi-tooltip [position]="position" text="Cuota mensual estimada, sin seguros">
+        <afi-button-v2 variant="secondary" size="sm">{{ position }}</afi-button-v2>
+      </afi-tooltip>
+    }
+    <afi-tooltip align="start" text="Alineado al inicio del disparador">
+      <afi-button-v2 variant="secondary" size="sm">align="start"</afi-button-v2>
+    </afi-tooltip>
+    <afi-tooltip term="Certificado energético" text="Documento oficial que califica la eficiencia de un edificio de la A a la G." [multiline]="true" [pinnable]="true" />
+    <afi-tooltip text="Guardar" [shortcut]="['⌘', 'S']">
+      <afi-button-v2 variant="ghost" size="sm">{{ t().save }}</afi-button-v2>
+    </afi-tooltip>
+    <afi-tooltip text="Desactivado" [disabled]="true">
+      <afi-button-v2 variant="ghost" size="sm">disabled</afi-button-v2>
+    </afi-tooltip>
+  </div>
+  <p class="workbench__hint">{{ t().tooltipHint }}</p>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Popover</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">align="start" · align="end" · title + description + footer</h3>
+  <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+    <afi-popover-v2 title="Cuota mensual" description="Calculada a 15 años con un TIN del 3,9 %.">
+      <afi-button-v2 slot="trigger" variant="secondary" size="sm">align="start"</afi-button-v2>
+      <p class="workbench__card-body">Incluye la cuota de la financiación y no incluye los seguros.</p>
+    </afi-popover-v2>
+    <afi-popover-v2 align="end" title="Subvención estimada" width="20rem" [(open)]="popoverOpen">
+      <afi-button-v2 slot="trigger" variant="secondary" size="sm">align="end" · width</afi-button-v2>
+      <p class="workbench__card-body">Hasta el 40 % del coste en rehabilitación integral.</p>
+      <afi-button-v2 slot="footer" variant="ghost" size="sm" (clicked)="popoverOpen.set(false)">{{ t().cancel }}</afi-button-v2>
+      <afi-button-v2 slot="footer" variant="primary" size="sm" (clicked)="popoverOpen.set(false)">{{ t().confirm }}</afi-button-v2>
+    </afi-popover-v2>
+    <afi-popover-v2>
+      <afi-button-v2 slot="trigger" variant="ghost" size="sm">sin título</afi-button-v2>
+      <p class="workbench__card-body">Panel anclado solo con contenido.</p>
+    </afi-popover-v2>
+  </div>
+  <p class="workbench__hint">{{ t().hintOverlays }}</p>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Callout</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">tone · icon · title</h3>
+  <div class="workbench__grid">
+    <afi-callout-v2 title="Antes de continuar" icon="info">Los importes son una estimación y pueden variar tras la visita técnica.</afi-callout-v2>
+    <afi-callout-v2 tone="error" title="No hemos podido calcularlo" icon="alert">Revise la superficie construida e inténtelo de nuevo.</afi-callout-v2>
+    <afi-callout-v2>Sin título ni icono: solo texto de apoyo.</afi-callout-v2>
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Accordion</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">tone="default" · tone="info" · open · name (grupo exclusivo)</h3>
+  <div class="workbench__grid">
+    <div class="workbench__cell">
+      <afi-accordion-v2 summary="¿Cómo se calcula el ahorro?" [(open)]="accordionOpen">Comparamos la demanda energética antes y después de las mejoras con la tarifa vigente.</afi-accordion-v2>
+      <afi-accordion-v2 summary="¿Qué subvenciones aplican?">Dependen de la comunidad autónoma y del ahorro energético conseguido.</afi-accordion-v2>
+    </div>
+    <div class="workbench__cell">
+      <afi-accordion-v2 tone="info" name="faq" summary="¿Puedo cambiar de instalador?">Sí, puede introducir su propio presupuesto en cualquier momento.</afi-accordion-v2>
+      <afi-accordion-v2 tone="info" name="faq" summary="¿Cuánto tarda la obra?">Entre cuatro y ocho semanas según las medidas elegidas.</afi-accordion-v2>
+    </div>
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Recover popover</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">size="sm" · size="md" · errores (código vacío o inexistente)</h3>
+  <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+    <afi-recover-popover />
+    <afi-recover-popover size="md" triggerLabel="Recuperar mi informe" />
+  </div>
+</section>
+
+<h2 #wbGroup class="workbench__group-title">Budget menu</h2>
+
+<section class="workbench__section">
+  <h3 class="workbench__section-title">size="md" · size="sm"</h3>
+  <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+    <afi-budget-menu [options]="budgetOptions" size="md" (selected)="onMeasureAction($event)" />
+    <afi-budget-menu [options]="budgetOptions" size="sm" label="Presupuesto" title="¿Quién lo prepara?" (selected)="onMeasureAction($event)" />
+  </div>
+</section>
+
+<afi-toast-v2
+  placement="bottom-end"
+  [message]="t().toastReportReady"
+  [visible]="toastEndVisible()"
+  [showUndo]="false"
+  (dismissed)="toastEndVisible.set(false)"
+/>
+<afi-toast-v2
+  [message]="toastMessage()"
+  [visible]="toastVisible()"
+  [showUndo]="toastShowUndo()"
+  [shortcut]="toastShortcut()"
+  (undo)="hideToastDemo()"
+  (dismissed)="hideToastDemo()"
+/>

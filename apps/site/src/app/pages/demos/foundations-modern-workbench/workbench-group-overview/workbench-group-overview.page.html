@@ -1,0 +1,27 @@
+@if (group(); as entry) {
+  <header class="workbench-overview__header">
+    <nav class="workbench-overview__crumbs" [attr.aria-label]="t().frameBreadcrumb">
+      <a class="workbench-overview__crumb" routerLink="/workbench">{{ t().frameWorkbench }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ title() }}</span>
+    </nav>
+    <h1 class="workbench-overview__title">{{ title() }}</h1>
+  </header>
+
+  @if (cards().length > 0) {
+    <ul class="workbench-overview__grid" [attr.aria-label]="t().overviewComponentsLabel">
+      @for (card of cards(); track card.slug) {
+        <li class="workbench-overview__item">
+          <a class="workbench-overview__link" [routerLink]="['/workbench', path(), card.slug]">
+            <afi-card-v2 class="workbench-overview__card" [interactive]="true" [showHeader]="false">
+              <span class="workbench-overview__name">{{ card.name }}</span>
+              <span class="workbench-overview__summary">{{ card.summary }}</span>
+            </afi-card-v2>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="workbench-overview__empty">{{ t().motionPlaceholder }}</p>
+  }
+}

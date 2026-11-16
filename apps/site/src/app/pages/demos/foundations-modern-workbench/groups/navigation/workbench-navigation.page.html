@@ -1,330 +1,328 @@
-<h2 #wbGroup class="workbench__group-title">Menu item</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">{{ t().menuItemTitle }}</h3>
-  <div class="workbench__menu-demo">
-    <afi-menu-v2 class="workbench__menu" [ariaLabel]="t().menuAriaLabel">
-      <afi-menu-item-v2>
-        <svg
-          slot="iconStart"
-          class="workbench__icon"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z" />
-        </svg>
-        {{ t().edit }}
-      </afi-menu-item-v2>
-      <afi-menu-item-v2 shortcut="⌘D">
-        <svg
-          slot="iconStart"
-          class="workbench__icon"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="5" y="5" width="8" height="8" rx="1.5" />
-          <path d="M3 11V4a1 1 0 011-1h7" />
-        </svg>
-        {{ t().duplicate }}
-      </afi-menu-item-v2>
-      <afi-menu-item-v2 [selected]="true">{{ t().menuPinTop }}</afi-menu-item-v2>
-      <afi-menu-item-v2 [disabled]="true">{{ t().menuRename }}</afi-menu-item-v2>
-      <afi-menu-divider-v2 />
-      <afi-menu-item-v2 variant="destructive">
-        <svg
-          slot="iconStart"
-          class="workbench__icon"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.5 8h6l.5-8" />
-        </svg>
-        {{ t().remove }}
-      </afi-menu-item-v2>
-    </afi-menu-v2>
-    <!-- State tags: one child per panel child, same height + gap tokens, so
-         the column stays row-aligned with the menu without magic numbers. -->
-    <ul class="workbench__menu-tags" aria-hidden="true">
-      <li class="workbench__menu-tag">{{ t().menuTagDefault }}</li>
-      <li class="workbench__menu-tag">shortcut="⌘D"</li>
-      <li class="workbench__menu-tag">[selected]="true"</li>
-      <li class="workbench__menu-tag">[disabled]="true"</li>
-      <li class="workbench__menu-tag workbench__menu-tag--divider"></li>
-      <li class="workbench__menu-tag">variant="destructive"</li>
-    </ul>
-  </div>
-  <p class="workbench__hint">{{ t().menuItemHint }}</p>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Tabs</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">{{ t().tabsBarTitle }}</h3>
-  <afi-tabs-v2
-    [ariaLabel]="t().clientViews"
-    [activeIndex]="tabsActive()"
-    (activeIndexChange)="tabsActive.set($event)"
-  >
-    <afi-tab-v2 [label]="t().summary" controls="workbench-tabs-panel" />
-    <afi-tab-v2 [label]="t().portfolio" controls="workbench-tabs-panel" />
-    <afi-tab-v2 [label]="t().cashFlow" controls="workbench-tabs-panel" />
-    <afi-tab-v2 [label]="t().documents" [count]="8" controls="workbench-tabs-panel" />
-    <afi-tab-v2 [label]="t().archived" [disabled]="true" />
-  </afi-tabs-v2>
-  <div
-    class="workbench__tabs-panel"
-    id="workbench-tabs-panel"
-    role="tabpanel"
-    tabindex="0"
-    [afiTabPanelV2]="tabsActive()"
-  >
-    {{ activeTabPanel() }}
-  </div>
-</section>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">{{ t().tabsIconTitle }}</h3>
-  <afi-tabs-v2 [ariaLabel]="t().reportSections">
-    <afi-tab-v2 [label]="t().general">
-      <svg
-        slot="iconStart"
-        class="workbench__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="3" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="3" width="7" height="7" rx="1" />
-        <rect x="3" y="14" width="7" height="7" rx="1" />
-        <rect x="14" y="14" width="7" height="7" rx="1" />
-      </svg>
-      {{ t().general }}
-    </afi-tab-v2>
-    <afi-tab-v2 [label]="t().performance">
-      <svg
-        slot="iconStart"
-        class="workbench__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M3 17l6-6 4 4 8-8" />
-        <path d="M17 7h4v4" />
-      </svg>
-      {{ t().performance }}
-    </afi-tab-v2>
-    <afi-tab-v2 [label]="t().risk" [count]="2">
-      <svg
-        slot="iconStart"
-        class="workbench__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />
-        <path d="M12 9v4" />
-        <path d="M12 16h.01" />
-      </svg>
-      {{ t().risk }}
-    </afi-tab-v2>
-  </afi-tabs-v2>
-</section>
-<p class="workbench__hint">{{ t().tabsHint }}</p>
-
-<h2 #wbGroup class="workbench__group-title">Sidebar</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">{{ t().sidebarTitle }}</h3>
-  <div class="workbench__sidebar-row">
-    <div class="workbench__sidebar-frame">
-      <afi-sidebar-v2
-        [collapsed]="sidebarCollapsedMain()"
-        (collapsedChange)="sidebarCollapsedMain.set($event)"
-        homeHref="/"
-      >
-        <afi-nav-section-v2 [label]="t().navPlanning">
-          <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
-          </afi-nav-item-v2>
-          <afi-nav-item-v2 [label]="t().portfolio" href="#">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
-          </afi-nav-item-v2>
-          <afi-nav-item-v2 [label]="t().cashFlow" href="#">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
-          </afi-nav-item-v2>
-          <afi-nav-item-v2 [label]="t().documents" href="#" [disabled]="true">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
-          </afi-nav-item-v2>
-        </afi-nav-section-v2>
-
-        <afi-nav-section-v2 [label]="t().navRecents">
-          <afi-nav-item-v2 [label]="t().navQ3Strategy" href="#">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-          </afi-nav-item-v2>
-          <afi-nav-item-v2 [label]="t().navMarketingPlan" href="#">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></svg>
-          </afi-nav-item-v2>
-        </afi-nav-section-v2>
-      </afi-sidebar-v2>
-    </div>
-
-    <div class="workbench__sidebar-frame workbench__sidebar-frame--rail">
-      <afi-sidebar-v2
-        [collapsed]="sidebarCollapsedRail()"
-        (collapsedChange)="sidebarCollapsedRail.set($event)"
-      >
-        <afi-nav-section-v2 [label]="t().navPlanning">
-          <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
-          </afi-nav-item-v2>
-          <afi-nav-item-v2 [label]="t().portfolio" href="#">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
-          </afi-nav-item-v2>
-          <afi-nav-item-v2 [label]="t().cashFlow" href="#">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
-          </afi-nav-item-v2>
-        </afi-nav-section-v2>
-      </afi-sidebar-v2>
-    </div>
-  </div>
-</section>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">{{ t().sidebarEmptyTitle }}</h3>
-  <div class="workbench__sidebar-row">
-    <div class="workbench__sidebar-frame">
-      <afi-sidebar-v2>
-        <afi-nav-section-v2 [label]="t().navPlanning">
-          <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
-          </afi-nav-item-v2>
-          <afi-nav-item-v2 [label]="t().portfolio" href="#">
-            <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
-          </afi-nav-item-v2>
-        </afi-nav-section-v2>
-
-        <afi-nav-section-v2
-          [label]="t().navRecents"
-          [empty]="true"
-          [emptyText]="t().navEmptyRecents"
-        />
-      </afi-sidebar-v2>
-    </div>
-  </div>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Navbar</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">{{ t().navbarProductTitle }}</h3>
-  <p class="workbench__hint">{{ t().navbarProductHint }}</p>
-  @for (bp of navbarBreakpoints(); track bp.label) {
-    <div class="workbench__navbar-demo">
-      <span class="workbench__cell-label">{{ bp.label }}</span>
-      <div class="workbench__navbar-frame" [style.max-inline-size]="bp.width">
-        <site-planner-navbar-v2
-          clientName="Carmen y Andrés Ortega"
-          simName="Plan patrimonial 2026"
-          clientRoute="/design-at-afi"
-          listadoRoute="/design-at-afi"
-          currentView="Workbench"
-          advisorName="Richard Griner"
-        />
-      </div>
-    </div>
-  }
-</section>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">{{ t().navbarSiteTitle }}</h3>
-  <p class="workbench__hint">{{ t().navbarSiteHint }}</p>
-  <div class="workbench__navbar-demo">
-    <span class="workbench__cell-label">afi-top-bar + navbar-item-v2</span>
-    <div class="workbench__navbar-frame">
-      <afi-top-bar variant="glass">
-        <coherence-logo slot="start" variant="color" size="sm" href="/" />
-        <nav slot="center" class="workbench__sitenav-menu" [attr.aria-label]="t().siteNavAria">
-          @for (item of siteNavItems(); track item.label) {
-            <afi-navbar-item-v2 [label]="item.label" [selected]="item.selected" />
-          }
-        </nav>
-        <div slot="end" class="workbench__sitenav-end">
-          <afi-segmented-control-v2
-            [options]="langOptions"
-            [value]="'es'"
-            [ariaLabel]="t().languageLabel"
-            size="sm"
-          />
+<site-workbench-component-frame group="navigation" [slug]="slug()">
+  @switch (slug()) {
+    @case ('menu-item') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().menuItemTitle }}</h2>
+        <div class="workbench__menu-demo">
+          <afi-menu-v2 class="workbench__menu" [ariaLabel]="t().menuAriaLabel">
+            <afi-menu-item-v2>
+              <svg
+                slot="iconStart"
+                class="workbench__icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z" />
+              </svg>
+              {{ t().edit }}
+            </afi-menu-item-v2>
+            <afi-menu-item-v2 shortcut="⌘D">
+              <svg
+                slot="iconStart"
+                class="workbench__icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="5" y="5" width="8" height="8" rx="1.5" />
+                <path d="M3 11V4a1 1 0 011-1h7" />
+              </svg>
+              {{ t().duplicate }}
+            </afi-menu-item-v2>
+            <afi-menu-item-v2 [selected]="true">{{ t().menuPinTop }}</afi-menu-item-v2>
+            <afi-menu-item-v2 [disabled]="true">{{ t().menuRename }}</afi-menu-item-v2>
+            <afi-menu-divider-v2 />
+            <afi-menu-item-v2 variant="destructive">
+              <svg
+                slot="iconStart"
+                class="workbench__icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.5 8h6l.5-8" />
+              </svg>
+              {{ t().remove }}
+            </afi-menu-item-v2>
+          </afi-menu-v2>
+          <!-- State tags: one child per panel child, same height + gap tokens, so
+               the column stays row-aligned with the menu without magic numbers. -->
+          <ul class="workbench__menu-tags" aria-hidden="true">
+            <li class="workbench__menu-tag">{{ t().menuTagDefault }}</li>
+            <li class="workbench__menu-tag">shortcut="⌘D"</li>
+            <li class="workbench__menu-tag">[selected]="true"</li>
+            <li class="workbench__menu-tag">[disabled]="true"</li>
+            <li class="workbench__menu-tag workbench__menu-tag--divider"></li>
+            <li class="workbench__menu-tag">variant="destructive"</li>
+          </ul>
         </div>
-      </afi-top-bar>
-    </div>
-  </div>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Sticky bar</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">stuckChange · {{ stuck() ? 'stuck' : 'at rest' }}</h3>
-  <div class="workbench__scroll-frame">
-    <afi-sticky-bar-v2 (stuckChange)="stuck.set($event)">
-      <span class="workbench__card-body">3 medidas seleccionadas · Ahorro estimado 1.240 € al año</span>
-      <afi-button-v2 variant="primary" size="sm">Continuar</afi-button-v2>
-    </afi-sticky-bar-v2>
-    @for (row of summaryRows; track row.label) {
-      <p class="workbench__card-body workbench__scroll-line">{{ row.label }} · {{ row.value }}</p>
+        <p class="workbench__hint">{{ t().menuItemHint }}</p>
+      </section>
     }
-    @for (row of summaryRows; track row.label) {
-      <p class="workbench__card-body workbench__scroll-line">{{ row.label }} · {{ row.value }}</p>
+    @case ('tabs') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().tabsBarTitle }}</h2>
+        <afi-tabs-v2
+          [ariaLabel]="t().clientViews"
+          [activeIndex]="tabsActive()"
+          (activeIndexChange)="tabsActive.set($event)"
+        >
+          <afi-tab-v2 [label]="t().summary" controls="workbench-tabs-panel" />
+          <afi-tab-v2 [label]="t().portfolio" controls="workbench-tabs-panel" />
+          <afi-tab-v2 [label]="t().cashFlow" controls="workbench-tabs-panel" />
+          <afi-tab-v2 [label]="t().documents" [count]="8" controls="workbench-tabs-panel" />
+          <afi-tab-v2 [label]="t().archived" [disabled]="true" />
+        </afi-tabs-v2>
+        <div
+          class="workbench__tabs-panel"
+          id="workbench-tabs-panel"
+          role="tabpanel"
+          tabindex="0"
+          [afiTabPanelV2]="tabsActive()"
+        >
+          {{ activeTabPanel() }}
+        </div>
+      </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().tabsIconTitle }}</h2>
+        <afi-tabs-v2 [ariaLabel]="t().reportSections">
+          <afi-tab-v2 [label]="t().general">
+            <svg
+              slot="iconStart"
+              class="workbench__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            {{ t().general }}
+          </afi-tab-v2>
+          <afi-tab-v2 [label]="t().performance">
+            <svg
+              slot="iconStart"
+              class="workbench__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 17l6-6 4 4 8-8" />
+              <path d="M17 7h4v4" />
+            </svg>
+            {{ t().performance }}
+          </afi-tab-v2>
+          <afi-tab-v2 [label]="t().risk" [count]="2">
+            <svg
+              slot="iconStart"
+              class="workbench__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />
+              <path d="M12 9v4" />
+              <path d="M12 16h.01" />
+            </svg>
+            {{ t().risk }}
+          </afi-tab-v2>
+        </afi-tabs-v2>
+      </section>
+      <p class="workbench__hint">{{ t().tabsHint }}</p>
     }
-  </div>
-</section>
+    @case ('sidebar') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().sidebarTitle }}</h2>
+        <div class="workbench__sidebar-row">
+          <div class="workbench__sidebar-frame">
+            <afi-sidebar-v2
+              [collapsed]="sidebarCollapsedMain()"
+              (collapsedChange)="sidebarCollapsedMain.set($event)"
+              homeHref="/"
+            >
+              <afi-nav-section-v2 [label]="t().navPlanning">
+                <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
+                </afi-nav-item-v2>
+                <afi-nav-item-v2 [label]="t().portfolio" href="#">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                </afi-nav-item-v2>
+                <afi-nav-item-v2 [label]="t().cashFlow" href="#">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
+                </afi-nav-item-v2>
+                <afi-nav-item-v2 [label]="t().documents" href="#" [disabled]="true">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
+                </afi-nav-item-v2>
+              </afi-nav-section-v2>
 
-<h2 #wbGroup class="workbench__group-title">Sheet bar</h2>
+              <afi-nav-section-v2 [label]="t().navRecents">
+                <afi-nav-item-v2 [label]="t().navQ3Strategy" href="#">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                </afi-nav-item-v2>
+                <afi-nav-item-v2 [label]="t().navMarketingPlan" href="#">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></svg>
+                </afi-nav-item-v2>
+              </afi-nav-section-v2>
+            </afi-sidebar-v2>
+          </div>
 
-<section class="workbench__section">
-  <h3 class="workbench__section-title">expanded=false · expanded=true</h3>
-  <div class="workbench__stack">
-    <afi-sheet-bar-v2 text="Ahorro anual estimado: 1.240 €" [expanded]="false" />
-    <afi-sheet-bar-v2 text="Ahorro anual estimado: 1.240 €" [expanded]="true" />
-    <afi-sheet-bar-v2 text="Toque para ver el resumen" [expanded]="sheetExpanded()" (clicked)="sheetExpanded.set(!sheetExpanded())" />
-  </div>
-</section>
+          <div class="workbench__sidebar-frame workbench__sidebar-frame--rail">
+            <afi-sidebar-v2
+              [collapsed]="sidebarCollapsedRail()"
+              (collapsedChange)="sidebarCollapsedRail.set($event)"
+            >
+              <afi-nav-section-v2 [label]="t().navPlanning">
+                <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
+                </afi-nav-item-v2>
+                <afi-nav-item-v2 [label]="t().portfolio" href="#">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                </afi-nav-item-v2>
+                <afi-nav-item-v2 [label]="t().cashFlow" href="#">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
+                </afi-nav-item-v2>
+              </afi-nav-section-v2>
+            </afi-sidebar-v2>
+          </div>
+        </div>
+      </section>
 
-<h2 #wbGroup class="workbench__group-title">Progress segments</h2>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().sidebarEmptyTitle }}</h2>
+        <div class="workbench__sidebar-row">
+          <div class="workbench__sidebar-frame">
+            <afi-sidebar-v2>
+              <afi-nav-section-v2 [label]="t().navPlanning">
+                <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
+                </afi-nav-item-v2>
+                <afi-nav-item-v2 [label]="t().portfolio" href="#">
+                  <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+                </afi-nav-item-v2>
+              </afi-nav-section-v2>
 
-<section class="workbench__section">
-  <h3 class="workbench__section-title">total · done · label</h3>
-  <div class="workbench__grid">
-    <afi-progress-segments-v2 [total]="3" [done]="0" label="Paso 0 de 3" />
-    <afi-progress-segments-v2 [total]="3" [done]="1" label="Paso 1 de 3" />
-    <afi-progress-segments-v2 [total]="3" [done]="3" label="Completado" />
-    <afi-progress-segments-v2 [total]="5" [done]="2" label="Paso 2 de 5" />
-  </div>
-</section>
+              <afi-nav-section-v2
+                [label]="t().navRecents"
+                [empty]="true"
+                [emptyText]="t().navEmptyRecents"
+              />
+            </afi-sidebar-v2>
+          </div>
+        </div>
+      </section>
+    }
+    @case ('navbar') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().navbarProductTitle }}</h2>
+        <p class="workbench__hint">{{ t().navbarProductHint }}</p>
+        @for (bp of navbarBreakpoints(); track bp.label) {
+          <div class="workbench__navbar-demo">
+            <span class="workbench__cell-label">{{ bp.label }}</span>
+            <div class="workbench__navbar-frame" [style.max-inline-size]="bp.width">
+              <site-planner-navbar-v2
+                clientName="Carmen y Andrés Ortega"
+                simName="Plan patrimonial 2026"
+                clientRoute="/design-at-afi"
+                listadoRoute="/design-at-afi"
+                currentView="Workbench"
+                advisorName="Richard Griner"
+              />
+            </div>
+          </div>
+        }
+      </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().navbarSiteTitle }}</h2>
+        <p class="workbench__hint">{{ t().navbarSiteHint }}</p>
+        <div class="workbench__navbar-demo">
+          <span class="workbench__cell-label">afi-top-bar + navbar-item-v2</span>
+          <div class="workbench__navbar-frame">
+            <afi-top-bar variant="glass">
+              <coherence-logo slot="start" variant="color" size="sm" href="/" />
+              <nav slot="center" class="workbench__sitenav-menu" [attr.aria-label]="t().siteNavAria">
+                @for (item of siteNavItems(); track item.label) {
+                  <afi-navbar-item-v2 [label]="item.label" [selected]="item.selected" />
+                }
+              </nav>
+              <div slot="end" class="workbench__sitenav-end">
+                <afi-segmented-control-v2
+                  [options]="langOptions"
+                  [value]="'es'"
+                  [ariaLabel]="t().languageLabel"
+                  size="sm"
+                />
+              </div>
+            </afi-top-bar>
+          </div>
+        </div>
+      </section>
+    }
+    @case ('sticky-bar') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">stuckChange · {{ stuck() ? 'stuck' : 'at rest' }}</h2>
+        <div class="workbench__scroll-frame">
+          <afi-sticky-bar-v2 (stuckChange)="stuck.set($event)">
+            <span class="workbench__card-body">3 medidas seleccionadas · Ahorro estimado 1.240 € al año</span>
+            <afi-button-v2 variant="primary" size="sm">Continuar</afi-button-v2>
+          </afi-sticky-bar-v2>
+          @for (row of summaryRows; track row.label) {
+            <p class="workbench__card-body workbench__scroll-line">{{ row.label }} · {{ row.value }}</p>
+          }
+          @for (row of summaryRows; track row.label) {
+            <p class="workbench__card-body workbench__scroll-line">{{ row.label }} · {{ row.value }}</p>
+          }
+        </div>
+      </section>
+    }
+    @case ('sheet-bar') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">expanded=false · expanded=true</h2>
+        <div class="workbench__stack">
+          <afi-sheet-bar-v2 text="Ahorro anual estimado: 1.240 €" [expanded]="false" />
+          <afi-sheet-bar-v2 text="Ahorro anual estimado: 1.240 €" [expanded]="true" />
+          <afi-sheet-bar-v2 text="Toque para ver el resumen" [expanded]="sheetExpanded()" (clicked)="sheetExpanded.set(!sheetExpanded())" />
+        </div>
+      </section>
+    }
+    @case ('progress-segments') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">total · done · label</h2>
+        <div class="workbench__grid">
+          <afi-progress-segments-v2 [total]="3" [done]="0" label="Paso 0 de 3" />
+          <afi-progress-segments-v2 [total]="3" [done]="1" label="Paso 1 de 3" />
+          <afi-progress-segments-v2 [total]="3" [done]="3" label="Completado" />
+          <afi-progress-segments-v2 [total]="5" [done]="2" label="Paso 2 de 5" />
+        </div>
+      </section>
+    }
+  }
+</site-workbench-component-frame>

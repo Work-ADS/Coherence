@@ -4,6 +4,17 @@
 <div class="workbench" data-foundation="modern">
   <nav class="workbench__nav" [attr.aria-label]="t().navLabel">
     <ul class="workbench__nav-list">
+      <li class="workbench__nav-item">
+        <a
+          class="workbench__nav-group workbench__nav-home"
+          routerLink="/workbench"
+          routerLinkActive="workbench__nav-home--current"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+        >
+          {{ t().frameWorkbench }}
+        </a>
+      </li>
       @for (group of menuGroups; track group.path) {
         <li class="workbench__nav-item">
           <a
@@ -20,20 +31,18 @@
               </svg>
             </span>
           </a>
-          @if (current.isActive && index.sections().length > 0) {
+          @if (current.isActive && group.components.length > 0) {
             <ul class="workbench__nav-sublist" [attr.aria-label]="t().groupSectionsLabel">
-              @for (label of index.sections(); track label; let i = $index) {
+              @for (component of group.components; track component.slug) {
                 <li class="workbench__nav-item">
-                  <button
-                    type="button"
+                  <a
                     class="workbench__nav-link"
-                    [class.workbench__nav-link--active]="i === index.activeSection()"
-                    [attr.aria-current]="i === index.activeSection() ? 'true' : null"
-                    (mousedown)="$event.preventDefault()"
-                    (click)="index.scrollToSection(i)"
+                    [routerLink]="[group.path, component.slug]"
+                    routerLinkActive="workbench__nav-link--active"
+                    ariaCurrentWhenActive="page"
                   >
-                    {{ label }}
-                  </button>
+                    {{ component.name }}
+                  </a>
                 </li>
               }
             </ul>
@@ -44,11 +53,6 @@
   </nav>
 
   <div class="workbench__main">
-    <header class="workbench__header">
-      <h1 class="workbench__title" siteHyperText [siteHyperTextReplayOn]="lang()">{{ t().title }}</h1>
-      <p class="workbench__subtitle">{{ t().subtitle }}</p>
-    </header>
-
     <router-outlet />
   </div>
 </div>

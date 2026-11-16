@@ -1,11 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   computed,
   inject,
   signal,
-  viewChildren,
 } from '@angular/core';
 
 import {
@@ -45,21 +43,24 @@ import type {
 } from '@coherence/ui';
 
 import { LanguageService } from '../../../../../services/language.service';
-import { WorkbenchIndexService } from '../../workbench-index.service';
+import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
+import { injectWorkbenchSlug } from '../../workbench.catalog';
 import { DATA_DISPLAY_COPY } from './workbench-data-display.copy';
 
 /**
  * Workbench — Data display.
  *
  * One group page of the identity v2 workbench, lazy-loaded under the shared
- * shell (`/workbench/data-display`). The shell owns the side menu and the page title;
- * this page owns its sections, their demo state and their bilingual copy.
+ * shell (`/workbench/data-display/<component>`). The route names the component; the
+ * frame (breadcrumb, H1, docs region, prev / next) wraps its sections, and this
+ * page owns those sections, their demo state and their bilingual copy.
  */
 @Component({
   selector: 'site-workbench-data-display-page',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    WorkbenchComponentFrameComponent,
     AnimatedNumberV2Component,
     BadgeV2Component,
     ButtonV2Component,
@@ -89,12 +90,8 @@ export class WorkbenchDataDisplayPage {
 
   readonly lang = this.language.lang;
 
-  /** The component titles, read by the shell's side index. */
-  readonly groupTitles = viewChildren<ElementRef<HTMLElement>>('wbGroup');
-
-  constructor() {
-    inject(WorkbenchIndexService).register(this.groupTitles);
-  }
+  /** The component this route shows; the frame and the template render only that one. */
+  readonly slug = injectWorkbenchSlug();
 
   /**
    * Net worth per year — the mixed-sign specimen. Values in thousands so the

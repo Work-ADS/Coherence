@@ -1,0 +1,18 @@
+<header class="workbench-landing__header">
+  <h1 class="workbench-landing__title" siteHyperText [siteHyperTextReplayOn]="lang()">{{ t().title }}</h1>
+  <p class="workbench-landing__subtitle">{{ t().subtitle }}</p>
+</header>
+
+<ul class="workbench-landing__grid">
+  @for (card of cards(); track card.path) {
+    <li class="workbench-landing__item">
+      <a class="workbench-landing__link" [routerLink]="['/workbench', card.path]">
+        <afi-card-v2 class="workbench-landing__card" [interactive]="true" [showHeader]="false">
+          <span class="workbench-landing__name">{{ card.name }}</span>
+          <span class="workbench-landing__summary">{{ card.summary }}</span>
+          <span class="workbench-landing__meta">{{ card.meta }}</span>
+        </afi-card-v2>
+      </a>
+    </li>
+  }
+</ul>

@@ -165,31 +165,15 @@
     }
   }
 
+  // Home entry of the menu: the landing page. Marked only when it is the page shown.
+  &__nav-home--current {
+    background: var(--background-selected);
+  }
+
   &__main {
     flex: 1 1 auto;
     min-inline-size: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--canvas-gap-section-to-section);
-  }
-
-  &__header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-field-label);
-  }
-
-  &__title {
-    font-size: var(--type-h2-size);
-    font-weight: var(--type-h2-weight);
-    line-height: var(--type-h2-line-height);
-    letter-spacing: var(--font-letter-spacing-tight);
-  }
-
-  &__subtitle {
-    font-size: var(--type-body-default-size);
-    font-weight: var(--type-body-default-weight);
-    line-height: var(--type-body-default-line-height);
-    color: var(--content-tertiary);
   }
 }

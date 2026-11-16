@@ -1,21 +1,22 @@
 // Content blocks every workbench group page shares (headings, sections, grids,
 // rows, hints). Included inside `.workbench { … }` by each group's stylesheet.
 @mixin workbench-common-blocks {
-  &__group-title {
-    margin-block-start: var(--layout-gap-comfortable);
-    // Breathing room when a nav link scrolls this heading to the top.
-    scroll-margin-block-start: var(--canvas-padding-block);
-    font-size: var(--type-h3-size);
-    font-weight: var(--type-h3-weight);
-    line-height: var(--type-h3-line-height);
-    letter-spacing: var(--font-letter-spacing-tight);
-    color: var(--content-primary);
-  }
-
+  // Vertical rhythm of a component page: sections are spaced by their own top
+  // margin (a flex item's margins never collapse), the title sits one step above
+  // its content, and a hint hugs the block it explains.
   &__section {
     display: flex;
     flex-direction: column;
-    gap: var(--section-gap-header-to-content);
+    gap: var(--dimension-4);
+
+    &:not(:first-child) {
+      margin-block-start: var(--dimension-10);
+    }
+
+    // A hint that opens the page (the radius note) sits close above its first section.
+    .workbench__hint:first-child + & {
+      margin-block-start: var(--dimension-5);
+    }
   }
 
   &__section-title {
@@ -83,6 +84,10 @@
     font-size: var(--type-caption-size);
     line-height: var(--type-caption-line-height);
     color: var(--content-placeholder);
+
+    &:not(:first-child) {
+      margin-block-start: var(--dimension-3);
+    }
   }
 
   &__stack {

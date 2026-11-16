@@ -37,6 +37,13 @@ export interface WorkbenchShellCopy {
   groupMotion: string;
   motionPlaceholder: string;
   groupSectionsLabel: string;
+  frameWorkbench: string;
+  frameBreadcrumb: string;
+  framePrevious: string;
+  frameNext: string;
+  framePager: string;
+  frameDocsLabel: string;
+  overviewComponentsLabel: string;
 }
 
 export interface WorkbenchCommonCopy {
@@ -65,8 +72,7 @@ export interface WorkbenchCommonCopy {
 const SHELL_ES: WorkbenchShellCopy = {
   navLabel: 'Índice de componentes',
   title: 'Identidad v2 — workbench',
-  subtitle:
-    'Primitivas foundations-modern · Libre Franklin (Afi, self-hosted) · tokens scoped [data-foundation="modern"]',
+  subtitle: 'Los componentes de la identidad v2, con todos sus estados.',
   groupActions: 'Acciones',
   groupForms: 'Formularios',
   groupNavigation: 'Navegación',
@@ -76,13 +82,19 @@ const SHELL_ES: WorkbenchShellCopy = {
   groupMotion: 'Movimiento',
   motionPlaceholder: 'Movimiento al pasar, pulsar y al abrir o cerrar. Próximamente.',
   groupSectionsLabel: 'Componentes de la página',
+  frameWorkbench: 'Workbench',
+  frameBreadcrumb: 'Ruta de navegación',
+  framePrevious: 'Anterior',
+  frameNext: 'Siguiente',
+  framePager: 'Componentes vecinos',
+  frameDocsLabel: 'Documentación',
+  overviewComponentsLabel: 'Componentes del grupo',
 };
 
 const SHELL_EN: WorkbenchShellCopy = {
   navLabel: 'Component index',
   title: 'Identity v2 — workbench',
-  subtitle:
-    'foundations-modern primitives · Libre Franklin (Afi, self-hosted) · tokens scoped [data-foundation="modern"]',
+  subtitle: 'The identity v2 components, with all their states.',
   groupActions: 'Actions',
   groupForms: 'Forms',
   groupNavigation: 'Navigation',
@@ -92,6 +104,13 @@ const SHELL_EN: WorkbenchShellCopy = {
   groupMotion: 'Motion',
   motionPlaceholder: 'Hover, press and open/close motion. Coming next.',
   groupSectionsLabel: 'Components on this page',
+  frameWorkbench: 'Workbench',
+  frameBreadcrumb: 'Breadcrumb',
+  framePrevious: 'Previous',
+  frameNext: 'Next',
+  framePager: 'Neighbouring components',
+  frameDocsLabel: 'Documentation',
+  overviewComponentsLabel: 'Components in this group',
 };
 
 const COMMON_ES: WorkbenchCommonCopy = {

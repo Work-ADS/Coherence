@@ -1,0 +1,65 @@
+@use '../workbench-cards' as cards;
+
+// Overview of a workbench group. Reads foundations-modern tokens (scoped by
+// data-foundation="modern" on the shell).
+
+// Heading to cards: one small step, same as a component page.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-5);
+}
+
+.workbench-overview {
+  @include cards.workbench-card-grid;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-2);
+  }
+
+  &__crumbs {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-control-md);
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-tertiary);
+  }
+
+  &__crumb {
+    color: var(--content-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+
+    &:hover {
+      color: var(--content-primary);
+      text-decoration: underline;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0);
+    }
+  }
+
+  // The group name is the page's h1, at the page-title size.
+  &__title {
+    font-size: var(--type-h2-size);
+    font-weight: var(--type-h2-weight);
+    line-height: var(--type-h2-line-height);
+    letter-spacing: var(--font-letter-spacing-tight);
+    color: var(--content-primary);
+  }
+
+  &__empty {
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-tertiary);
+  }
+}

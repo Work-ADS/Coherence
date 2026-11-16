@@ -1,145 +1,147 @@
-<h2 #wbGroup class="workbench__group-title">Button</h2>
-<p class="workbench__hint">{{ t().radiiHint }}</p>
+<site-workbench-component-frame group="actions" [slug]="slug()">
+  @switch (slug()) {
+    @case ('button') {
+      <p class="workbench__hint">{{ t().radiiHint }}</p>
 
-@for (variant of variants; track variant) {
-  <section class="workbench__section">
-    <h2 class="workbench__section-title">variant="{{ variant }}"</h2>
-    <div class="workbench__grid">
-      @for (size of sizes; track size) {
-        <div class="workbench__cell">
-          <span class="workbench__cell-label">size="{{ size }}"</span>
-          <div class="workbench__cell">
-            <afi-button-v2 [variant]="variant" [size]="size">
-              {{ labels()[variant] }}
-            </afi-button-v2>
-            <afi-button-v2 [variant]="variant" [size]="size" [disabled]="true">
-              {{ labels()[variant] }}
-            </afi-button-v2>
-            <afi-button-v2 [variant]="variant" [size]="size" [loading]="true">
-              {{ labels()[variant] }}
-            </afi-button-v2>
+      @for (variant of variants; track variant) {
+        <section class="workbench__section">
+          <h2 class="workbench__section-title">variant="{{ variant }}"</h2>
+          <div class="workbench__grid">
+            @for (size of sizes; track size) {
+              <div class="workbench__cell">
+                <span class="workbench__cell-label">size="{{ size }}"</span>
+                <div class="workbench__cell">
+                  <afi-button-v2 [variant]="variant" [size]="size">
+                    {{ labels()[variant] }}
+                  </afi-button-v2>
+                  <afi-button-v2 [variant]="variant" [size]="size" [disabled]="true">
+                    {{ labels()[variant] }}
+                  </afi-button-v2>
+                  <afi-button-v2 [variant]="variant" [size]="size" [loading]="true">
+                    {{ labels()[variant] }}
+                  </afi-button-v2>
+                </div>
+              </div>
+            }
           </div>
-        </div>
+          <p class="workbench__hint">{{ t().buttonStatesHint }}</p>
+        </section>
       }
-    </div>
-    <p class="workbench__hint">{{ t().buttonStatesHint }}</p>
-  </section>
-}
 
-<section class="workbench__section">
-  <h2 class="workbench__section-title">{{ t().buttonSlotsTitle }}</h2>
-  <div class="workbench__row">
-    <afi-button-v2 variant="secondary">
-      <svg
-        slot="iconStart"
-        class="workbench__icon"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <path d="M8 3v10M3 8h10" />
-      </svg>
-      {{ t().btnAddCompany }}
-    </afi-button-v2>
-    <afi-button-v2 variant="ghost">
-      {{ t().btnNext }}
-      <svg
-        slot="iconEnd"
-        class="workbench__icon"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M6 3l5 5-5 5" />
-      </svg>
-    </afi-button-v2>
-    <afi-button-v2 [loading]="simulating()" (clicked)="onSimulate()">
-      {{ t().btnSimulateLoading }}
-    </afi-button-v2>
-  </div>
-  <div class="workbench__row workbench__row--stretch">
-    <afi-button-v2 [fullWidth]="true">{{ t().btnContinue }}</afi-button-v2>
-  </div>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Icon button</h2>
-
-@for (variant of iconButtonVariants; track variant) {
-  <section class="workbench__section">
-    <h2 class="workbench__section-title">variant="{{ variant }}"</h2>
-    <div class="workbench__grid">
-      @for (size of iconButtonSizes; track size) {
-        <div class="workbench__cell">
-          <span class="workbench__cell-label">size="{{ size }}"</span>
-          <div class="workbench__row">
-            <afi-icon-button-v2 [variant]="variant" [size]="size" [ariaLabel]="t().search">
-              <svg
-                class="workbench__icon workbench__icon--fill"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="7" cy="7" r="4.5" />
-                <path d="M10.5 10.5L14 14" />
-              </svg>
-            </afi-icon-button-v2>
-            <afi-icon-button-v2
-              [variant]="variant"
-              [size]="size"
-              [disabled]="true"
-              [ariaLabel]="t().searchDisabled"
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().buttonSlotsTitle }}</h2>
+        <div class="workbench__row">
+          <afi-button-v2 variant="secondary">
+            <svg
+              slot="iconStart"
+              class="workbench__icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
             >
-              <svg
-                class="workbench__icon workbench__icon--fill"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="7" cy="7" r="4.5" />
-                <path d="M10.5 10.5L14 14" />
-              </svg>
-            </afi-icon-button-v2>
-          </div>
+              <path d="M8 3v10M3 8h10" />
+            </svg>
+            {{ t().btnAddCompany }}
+          </afi-button-v2>
+          <afi-button-v2 variant="ghost">
+            {{ t().btnNext }}
+            <svg
+              slot="iconEnd"
+              class="workbench__icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 3l5 5-5 5" />
+            </svg>
+          </afi-button-v2>
+          <afi-button-v2 [loading]="simulating()" (clicked)="onSimulate()">
+            {{ t().btnSimulateLoading }}
+          </afi-button-v2>
         </div>
+        <div class="workbench__row workbench__row--stretch">
+          <afi-button-v2 [fullWidth]="true">{{ t().btnContinue }}</afi-button-v2>
+        </div>
+      </section>
+    }
+    @case ('icon-button') {
+      @for (variant of iconButtonVariants; track variant) {
+        <section class="workbench__section">
+          <h2 class="workbench__section-title">variant="{{ variant }}"</h2>
+          <div class="workbench__grid">
+            @for (size of iconButtonSizes; track size) {
+              <div class="workbench__cell">
+                <span class="workbench__cell-label">size="{{ size }}"</span>
+                <div class="workbench__row">
+                  <afi-icon-button-v2 [variant]="variant" [size]="size" [ariaLabel]="t().search">
+                    <svg
+                      class="workbench__icon workbench__icon--fill"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="7" cy="7" r="4.5" />
+                      <path d="M10.5 10.5L14 14" />
+                    </svg>
+                  </afi-icon-button-v2>
+                  <afi-icon-button-v2
+                    [variant]="variant"
+                    [size]="size"
+                    [disabled]="true"
+                    [ariaLabel]="t().searchDisabled"
+                  >
+                    <svg
+                      class="workbench__icon workbench__icon--fill"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="7" cy="7" r="4.5" />
+                      <path d="M10.5 10.5L14 14" />
+                    </svg>
+                  </afi-icon-button-v2>
+                </div>
+              </div>
+            }
+          </div>
+          <p class="workbench__hint">{{ t().iconButtonHint }}</p>
+        </section>
       }
-    </div>
-    <p class="workbench__hint">{{ t().iconButtonHint }}</p>
-  </section>
-}
-
-<h2 #wbGroup class="workbench__group-title">Link</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">standalone · inline · disabled · target</h3>
-  <div class="workbench__row workbench__row--toggles">
-    <afi-link-v2 href="#workbench">Ver condiciones</afi-link-v2>
-    <p class="workbench__card-body">Consulte las <afi-link-v2 href="#workbench" [inline]="true">bases de la subvención</afi-link-v2> antes de firmar.</p>
-    <afi-link-v2 href="#workbench" [disabled]="true">Deshabilitado</afi-link-v2>
-    <afi-link-v2 href="https://www.afi.es" target="_blank" rel="noopener">Abre en pestaña nueva</afi-link-v2>
-  </div>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Prompt link</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">text + linkLabel · href / click</h3>
-  <div class="workbench__grid">
-    <afi-prompt-link-v2 text="¿Ya tiene un presupuesto?" linkLabel="Introdúzcalo aquí" href="#workbench" />
-    <afi-prompt-link-v2 text="¿Prefiere otra opción?" linkLabel="Cambiar de medida" />
-  </div>
-</section>
+    }
+    @case ('link') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">standalone · inline · disabled · target</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-link-v2 href="#workbench">Ver condiciones</afi-link-v2>
+          <p class="workbench__card-body">Consulte las <afi-link-v2 href="#workbench" [inline]="true">bases de la subvención</afi-link-v2> antes de firmar.</p>
+          <afi-link-v2 href="#workbench" [disabled]="true">Deshabilitado</afi-link-v2>
+          <afi-link-v2 href="https://www.afi.es" target="_blank" rel="noopener">Abre en pestaña nueva</afi-link-v2>
+        </div>
+      </section>
+    }
+    @case ('prompt-link') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">text + linkLabel · href / click</h2>
+        <div class="workbench__grid">
+          <afi-prompt-link-v2 text="¿Ya tiene un presupuesto?" linkLabel="Introdúzcalo aquí" href="#workbench" />
+          <afi-prompt-link-v2 text="¿Prefiere otra opción?" linkLabel="Cambiar de medida" />
+        </div>
+      </section>
+    }
+  }
+</site-workbench-component-frame>

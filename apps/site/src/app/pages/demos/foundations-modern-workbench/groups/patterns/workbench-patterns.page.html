@@ -1,95 +1,93 @@
-<h2 #wbGroup class="workbench__group-title">Property model</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">type · active · label</h3>
-  <div class="workbench__row workbench__row--toggles">
-    <afi-property-model class="workbench__model" type="edificio" label="Edificio" />
-    <afi-property-model class="workbench__model" type="edificio" [active]="true" label="Edificio activo" />
-    <afi-property-model class="workbench__model" type="vivienda" label="Vivienda" />
-    <afi-property-model class="workbench__model" type="vivienda" [active]="true" label="Vivienda activa" />
-  </div>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Measure row</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">selected · blocked · locked · fee · details drawer · {{ lastMeasure() }}</h3>
-  <div class="workbench__stack">
-    <afi-measure-row name="Aislamiento de fachada" note="Reduce la demanda de calefacción" amount="8.400 €" fee="Comisión 2 %" [(selected)]="measureSelected" (actionClicked)="onMeasureAction('Detalles')">
-      <afi-tag-v2 slot="tags" label="Impacto alto" [level]="3" />
-    </afi-measure-row>
-    <afi-measure-row name="Ventanas" note="Doble acristalamiento" amount="5.250 €" [selected]="false">
-      <afi-tag-v2 slot="tags" label="Impacto medio" [level]="2" />
-    </afi-measure-row>
-    <afi-measure-row name="Aerotermia" note="Incompatible con la caldera actual" amount="11.900 €" [blocked]="true">
-      <afi-tag-v2 slot="tags" label="Impacto alto" [level]="3" />
-    </afi-measure-row>
-    <afi-measure-row name="Placas solares" note="Incluida en el paquete" amount="6.800 €" [selected]="true" [locked]="true" />
-    <afi-measure-row name="Cubierta" amount="9.100 €" [hasDetails]="true" [(detailsOpen)]="measureDetails" actionLabel="Ver detalle">
-      <afi-tag-v2 slot="tags" label="Impacto bajo" [level]="1" />
-      <div slot="details"><p class="workbench__card-body">Aislamiento térmico de la cubierta con panel sándwich.</p></div>
-    </afi-measure-row>
-  </div>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Results row</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">afi-resumen-hero + 2 × afi-comparison-card</h3>
-  <afi-results-row>
-    <afi-resumen-hero value="1.240" foot="Con las medidas elegidas, frente a su consumo actual.">
-      <span slot="grade">B</span>
-    </afi-resumen-hero>
-    <afi-comparison-card title="Consumo de energía" value="−60 %" caption="kWh por m² y año" [before]="meterBefore" [after]="meterAfter" />
-    <afi-comparison-card title="Emisiones" value="−58 %" caption="kg de CO₂ por m² y año" [before]="{ label: 'Antes', value: '41', unit: 'kg', amount: 41 }" [after]="{ label: 'Después', value: '17', unit: 'kg', amount: 17 }" />
-  </afi-results-row>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Financing bento</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">tiles · feature · note · busy</h3>
-  <afi-financing-bento [tiles]="financingTiles" [feature]="financingFeature" note="Importes orientativos, sujetos a la aprobación de la entidad." />
-  <afi-financing-bento [tiles]="financingTiles" [feature]="financingFeature" [busy]="true" />
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Provider card</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">description · lines · question · slot action</h3>
-  <div class="workbench__grid">
-    <afi-provider-card description="Instalador certificado con más de 400 obras de rehabilitación." [lines]="providerLines" question="¿Quiere que le llamemos?">
-      <span slot="logo" class="workbench__figure">Solargia</span>
-      <afi-button-v2 slot="action" variant="primary" size="sm">Solicitar contacto</afi-button-v2>
-    </afi-provider-card>
-    <afi-provider-card description="Solo descripción, sin acción." />
-  </div>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Landing hero</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">eyebrow · title · lead · steps · question · cards</h3>
-  <afi-landing-hero eyebrow="Simulador de rehabilitación" title="Descubra cuánto puede ahorrar su edificio" lead="En cinco minutos, con su dirección y tres datos." [steps]="heroSteps" question="¿Qué quiere simular?">
-    <afi-choice-card title="Edificio completo" help="Comunidad de propietarios" value="e" name="hero" />
-    <afi-choice-card title="Vivienda" help="Un solo propietario" value="v" name="hero" />
-    <afi-button-v2 slot="footer" variant="primary">Empezar</afi-button-v2>
-  </afi-landing-hero>
-</section>
-
-<h2 #wbGroup class="workbench__group-title">Preview layout</h2>
-
-<section class="workbench__section">
-  <h3 class="workbench__section-title">afi-preview-layout · afi-preview-panel (live · empty · busy · note)</h3>
-  <afi-preview-layout>
-    <afi-card-v2 heading="Medidas" supportingText="Elija las que quiera incluir">
-      <p class="workbench__card-body">Contenido principal del formulario.</p>
-    </afi-card-v2>
-    <afi-preview-panel slot="panel" title="Resumen en directo" live="Ahorro estimado: 1.240 € al año" note="Se actualiza al cambiar las medidas." />
-    <afi-button-v2 slot="actions" variant="primary">Continuar</afi-button-v2>
-  </afi-preview-layout>
-  <div class="workbench__grid">
-    <afi-preview-panel title="Sin selección" empty="Elija una medida para ver el resumen." />
-    <afi-preview-panel title="Calculando" [busy]="true" busyLabel="Calculando el ahorro…" />
-  </div>
-</section>
+<site-workbench-component-frame group="patterns" [slug]="slug()">
+  @switch (slug()) {
+    @case ('property-model') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">type · active · label</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-property-model class="workbench__model" type="edificio" label="Edificio" />
+          <afi-property-model class="workbench__model" type="edificio" [active]="true" label="Edificio activo" />
+          <afi-property-model class="workbench__model" type="vivienda" label="Vivienda" />
+          <afi-property-model class="workbench__model" type="vivienda" [active]="true" label="Vivienda activa" />
+        </div>
+      </section>
+    }
+    @case ('measure-row') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">selected · blocked · locked · fee · details drawer · {{ lastMeasure() }}</h2>
+        <div class="workbench__stack">
+          <afi-measure-row name="Aislamiento de fachada" note="Reduce la demanda de calefacción" amount="8.400 €" fee="Comisión 2 %" [(selected)]="measureSelected" (actionClicked)="onMeasureAction('Detalles')">
+            <afi-tag-v2 slot="tags" label="Impacto alto" [level]="3" />
+          </afi-measure-row>
+          <afi-measure-row name="Ventanas" note="Doble acristalamiento" amount="5.250 €" [selected]="false">
+            <afi-tag-v2 slot="tags" label="Impacto medio" [level]="2" />
+          </afi-measure-row>
+          <afi-measure-row name="Aerotermia" note="Incompatible con la caldera actual" amount="11.900 €" [blocked]="true">
+            <afi-tag-v2 slot="tags" label="Impacto alto" [level]="3" />
+          </afi-measure-row>
+          <afi-measure-row name="Placas solares" note="Incluida en el paquete" amount="6.800 €" [selected]="true" [locked]="true" />
+          <afi-measure-row name="Cubierta" amount="9.100 €" [hasDetails]="true" [(detailsOpen)]="measureDetails" actionLabel="Ver detalle">
+            <afi-tag-v2 slot="tags" label="Impacto bajo" [level]="1" />
+            <div slot="details"><p class="workbench__card-body">Aislamiento térmico de la cubierta con panel sándwich.</p></div>
+          </afi-measure-row>
+        </div>
+      </section>
+    }
+    @case ('results-row') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">afi-resumen-hero + 2 × afi-comparison-card</h2>
+        <afi-results-row>
+          <afi-resumen-hero value="1.240" foot="Con las medidas elegidas, frente a su consumo actual.">
+            <span slot="grade">B</span>
+          </afi-resumen-hero>
+          <afi-comparison-card title="Consumo de energía" value="−60 %" caption="kWh por m² y año" [before]="meterBefore" [after]="meterAfter" />
+          <afi-comparison-card title="Emisiones" value="−58 %" caption="kg de CO₂ por m² y año" [before]="{ label: 'Antes', value: '41', unit: 'kg', amount: 41 }" [after]="{ label: 'Después', value: '17', unit: 'kg', amount: 17 }" />
+        </afi-results-row>
+      </section>
+    }
+    @case ('financing-bento') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">tiles · feature · note · busy</h2>
+        <afi-financing-bento [tiles]="financingTiles" [feature]="financingFeature" note="Importes orientativos, sujetos a la aprobación de la entidad." />
+        <afi-financing-bento [tiles]="financingTiles" [feature]="financingFeature" [busy]="true" />
+      </section>
+    }
+    @case ('provider-card') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">description · lines · question · slot action</h2>
+        <div class="workbench__grid">
+          <afi-provider-card description="Instalador certificado con más de 400 obras de rehabilitación." [lines]="providerLines" question="¿Quiere que le llamemos?">
+            <span slot="logo" class="workbench__figure">Solargia</span>
+            <afi-button-v2 slot="action" variant="primary" size="sm">Solicitar contacto</afi-button-v2>
+          </afi-provider-card>
+          <afi-provider-card description="Solo descripción, sin acción." />
+        </div>
+      </section>
+    }
+    @case ('landing-hero') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">eyebrow · title · lead · steps · question · cards</h2>
+        <afi-landing-hero eyebrow="Simulador de rehabilitación" title="Descubra cuánto puede ahorrar su edificio" lead="En cinco minutos, con su dirección y tres datos." [steps]="heroSteps" question="¿Qué quiere simular?">
+          <afi-choice-card title="Edificio completo" help="Comunidad de propietarios" value="e" name="hero" />
+          <afi-choice-card title="Vivienda" help="Un solo propietario" value="v" name="hero" />
+          <afi-button-v2 slot="footer" variant="primary">Empezar</afi-button-v2>
+        </afi-landing-hero>
+      </section>
+    }
+    @case ('preview-layout') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">afi-preview-layout · afi-preview-panel (live · empty · busy · note)</h2>
+        <afi-preview-layout>
+          <afi-card-v2 heading="Medidas" supportingText="Elija las que quiera incluir">
+            <p class="workbench__card-body">Contenido principal del formulario.</p>
+          </afi-card-v2>
+          <afi-preview-panel slot="panel" title="Resumen en directo" live="Ahorro estimado: 1.240 € al año" note="Se actualiza al cambiar las medidas." />
+          <afi-button-v2 slot="actions" variant="primary">Continuar</afi-button-v2>
+        </afi-preview-layout>
+        <div class="workbench__grid">
+          <afi-preview-panel title="Sin selección" empty="Elija una medida para ver el resumen." />
+          <afi-preview-panel title="Calculando" [busy]="true" busyLabel="Calculando el ahorro…" />
+        </div>
+      </section>
+    }
+  }
+</site-workbench-component-frame>

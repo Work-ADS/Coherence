@@ -45,6 +45,11 @@ export class ChartAxisComponent {
     return ((value - this.min()) / range) * this.length();
   }
 
+  /** A label on the far edge of the axis is right-aligned so the viewBox never cuts it. */
+  tickAnchor(value: number): 'middle' | 'end' {
+    return this.ticks().length > 1 && this.scaleX(value) >= this.length() ? 'end' : 'middle';
+  }
+
   scaleY(value: number): number {
     const range = this.max() - this.min();
     if (range === 0) return this.length();

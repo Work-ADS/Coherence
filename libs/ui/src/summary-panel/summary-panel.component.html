@@ -1,0 +1,26 @@
+<div class="afi-summary-panel__items">
+  @for (item of items(); track $index) {
+    <div>
+      <div class="afi-summary-panel__label">{{ item.label }}</div>
+      <div [class]="item.kind === 'pill' ? 'afi-summary-panel__pill' : 'afi-summary-panel__figure'">{{ item.value }}</div>
+      @if ((item.tone && item.status) || item.meta) {
+        <div class="afi-summary-panel__line">
+          @if (item.tone && item.status) {
+            <afi-figure-status [tone]="item.tone" [text]="item.status" />
+          }
+          @if (item.meta) {
+            <span>{{ item.meta }}</span>
+          }
+        </div>
+      }
+      @if (item.visual) {
+        <div class="afi-summary-panel__visual">
+          <ng-container *ngTemplateOutlet="item.visual" />
+        </div>
+      }
+    </div>
+  }
+</div>
+<div class="afi-summary-panel__footer" [hidden]="!hasFooter()">
+  <ng-content select="[slot=footer]" />
+</div>

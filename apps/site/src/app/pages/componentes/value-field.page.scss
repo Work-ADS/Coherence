@@ -1,0 +1,26 @@
+// =============================================================================
+// value-field.page.scss
+// =============================================================================
+
+@use './_doc-page-shared' as *;
+
+.preview {
+  display: grid;
+  gap: var(--space-lg);
+  inline-size: 100%;
+  max-inline-size: var(--dimension-120);
+  padding: var(--space-xl);
+
+  &__title {
+    margin: 0;
+    font: var(--type-body-sm-600);
+    color: var(--foreground-tertiary-default);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+    align-items: end;
+  }
+}

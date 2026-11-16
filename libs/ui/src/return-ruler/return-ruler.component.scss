@@ -1,0 +1,305 @@
+// afi-return-ruler — the bands are a sequence of one quantity (chart scale
+// tokens), never a verdict, so no sign colours appear here.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-inline-size: 0;
+  font-family: var(--font-family-sans);
+  color: var(--foreground-primary-default);
+}
+
+:host(.afi-rr--compact) {
+  gap: var(--space-xs);
+}
+
+.afi-rr {
+  &__viz {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  // The aria-hidden wrapper takes no box of its own.
+  &__inner {
+    display: contents;
+  }
+
+  &__row {
+    position: relative;
+  }
+
+  // Marks: vertical lines crossing the band (a little beyond it), with a thin
+  // surface outline. Actual is dashed, Necesaria solid and on top.
+  &__marks {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &__mark {
+    position: absolute;
+    inset-block: calc(-1 * var(--dimension-1));
+    inline-size: var(--dimension-0-5);
+    margin-inline-start: calc(-1 * var(--dimension-0-25));
+    box-shadow: 0 0 0 var(--dimension-0-25) var(--surface-default);
+
+    &--actual {
+      z-index: 1;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--chart-data-primary) 0 var(--dimension-0-75),
+        transparent var(--dimension-0-75) calc(var(--dimension-0-75) + var(--dimension-0-5))
+      );
+    }
+
+    &--required {
+      z-index: 2;
+      background: var(--chart-data-primary);
+    }
+  }
+
+  &__slim &__mark {
+    inset-block: 0;
+  }
+
+  // Band strip: thin surface seams between bands; the band holding the needed
+  // return gets a thick primary-ink outline with a thin surface gap.
+  &__strip {
+    block-size: var(--dimension-3);
+    margin-block-start: var(--dimension-1);
+  }
+
+  &__band {
+    position: absolute;
+    inset-block: 0;
+    box-sizing: border-box;
+    border-inline-start: var(--dimension-0-25) solid var(--surface-default);
+
+    &:first-of-type {
+      border-inline-start: 0;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    }
+
+    &:last-of-type {
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    &--1 { background: var(--chart-scale-1); }
+    &--2 { background: var(--chart-scale-2); }
+    &--3 { background: var(--chart-scale-3); }
+    &--4 { background: var(--chart-scale-4); }
+
+    &--on {
+      outline: var(--dimension-0-5) solid var(--foreground-primary-default);
+      outline-offset: var(--dimension-0-25);
+      z-index: 1;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__ticks {
+    block-size: var(--dimension-5-5);
+  }
+
+  &__tick {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: var(--dimension-0-25);
+    block-size: var(--dimension-1);
+    background: var(--chart-neutral-axis);
+  }
+
+  &__ticklabel {
+    position: absolute;
+    inset-block-start: var(--dimension-1);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font: var(--type-body-sm-400);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-tertiary-default);
+
+    &--start { transform: none; }
+    &--end { transform: translateX(-100%); }
+  }
+
+  &__bandlabels {
+    display: grid;
+    margin-block-start: var(--space-2xs);
+  }
+
+  &__bl {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: 0 var(--space-2xs) 0 var(--dimension-0-5);
+
+    &-name {
+      font: var(--type-body-sm-400);
+      color: var(--foreground-secondary-default);
+      overflow-wrap: anywhere;
+    }
+
+    &--on &-name {
+      font: var(--type-body-sm-600);
+      color: var(--foreground-primary-default);
+    }
+
+    &-range {
+      font: var(--type-body-sm-400);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--foreground-tertiary-default);
+    }
+  }
+
+  // Legend (compact): one line naming the two marks, swatches as tall as the cap height.
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-md);
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+  }
+
+  &__li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--dimension-1-5);
+    white-space: nowrap;
+
+    b {
+      font: var(--type-body-sm-600);
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground-primary-default);
+    }
+  }
+
+  &__sw {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--dimension-0-5);
+    block-size: 1cap;
+
+    &--actual {
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--chart-data-primary) 0 var(--dimension-0-75),
+        transparent var(--dimension-0-75) calc(var(--dimension-0-75) + var(--dimension-0-5))
+      );
+    }
+
+    &--required {
+      background: var(--chart-data-primary);
+    }
+  }
+
+  // Full: each mark named directly above its own line, placed in px by the component.
+  &__marklabels,
+  &__rangelabels {
+    block-size: var(--dimension-4-5);
+  }
+
+  &__ml {
+    position: absolute;
+    inset-block-start: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2xs);
+    white-space: nowrap;
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+
+    b {
+      font: var(--type-body-sm-600);
+      font-variant-numeric: tabular-nums;
+      color: var(--foreground-primary-default);
+    }
+  }
+
+  // showRange: a bracket under the strip, the band colours stay visible.
+  &__rangerow {
+    block-size: var(--dimension-2);
+    margin-block-start: var(--dimension-1);
+  }
+
+  &__bracket {
+    position: absolute;
+    inset-block-start: 0;
+    block-size: var(--dimension-1-5);
+    box-sizing: border-box;
+    border: var(--dimension-0-5) solid var(--foreground-secondary-default);
+    border-block-start: 0;
+  }
+
+  &__note {
+    margin: 0;
+    font: var(--type-body-sm-400);
+    color: var(--foreground-tertiary-default);
+    text-wrap: pretty;
+  }
+
+  // Compact
+  &__label {
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  &__figure {
+    font: var(--type-subtitle);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--foreground-primary-default);
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    block-size: var(--dimension-5);
+    padding: 0 var(--space-xs);
+    border-radius: var(--radius-full);
+    font: var(--type-body-sm-600);
+    white-space: nowrap;
+
+    &--1 {
+      background: var(--chart-scale-1);
+      color: var(--chart-scale-1-ink);
+      box-shadow: inset 0 0 0 var(--dimension-0-25) var(--chart-scale-2);
+    }
+
+    &--2 { background: var(--chart-scale-2); color: var(--chart-scale-2-ink); }
+    &--3 { background: var(--chart-scale-3); color: var(--chart-scale-3-ink); }
+    &--4 { background: var(--chart-scale-4); color: var(--chart-scale-4-ink); }
+  }
+
+  &__slim {
+    block-size: var(--dimension-3);
+    margin-block-start: var(--space-2xs);
+
+    .afi-rr__band {
+      inset-block: var(--dimension-0-75);
+    }
+  }
+
+  &__ends {
+    display: flex;
+    justify-content: space-between;
+    font: var(--type-body-sm-400);
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground-tertiary-default);
+  }
+}
+
+:host(.afi-rr--range) .afi-rr__ticks {
+  margin-block-start: var(--space-2xs);
+}

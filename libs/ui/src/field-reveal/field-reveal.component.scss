@@ -1,0 +1,60 @@
+// afi-field-reveal — the dashed guide that holds the fields a choice opens.
+// --afi-reveal-x is the guide's centre measured from the field's left edge.
+// Default: the control's inner text inset (hairline border + --space-sm, the
+// Input / Select padding), so the line drops from where the value starts.
+
+:host {
+  --afi-reveal-x: calc(var(--border-width-hairline) + var(--space-sm));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-inline-size: 0;
+  margin-block-start: var(--space-xs);
+  padding-inline-start: calc(var(--afi-reveal-x) + var(--space-md));
+  font-family: var(--font-family-sans);
+  animation: afi-field-reveal-in var(--duration-base) var(--easing-enter) both;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+// One dashed hairline: its left edge sits half a hairline before the centre so
+// the stroke's centre is on it.
+:host::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--afi-reveal-x) - var(--border-width-hairline) / 2);
+  border-inline-start: var(--border-width-hairline) dashed var(--border-default);
+  pointer-events: none;
+}
+
+// Nested: stays under the OUTER line. No second line, no second indent.
+:host(.afi-field-reveal--nested) {
+  padding-inline-start: 0;
+}
+
+:host(.afi-field-reveal--nested)::before {
+  display: none;
+}
+
+@keyframes afi-field-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-2xs) * -1));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+  }
+}

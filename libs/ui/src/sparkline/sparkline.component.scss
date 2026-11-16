@@ -1,0 +1,84 @@
+// afi-sparkline — cell-sized figure. The height comes from the svg height
+// attribute, never from the viewBox ratio: with an auto height a stale measured
+// width turned a one-row strip into a block. Only the horizontal geometry responds
+// to the container.
+
+:host {
+  display: block;
+  inline-size: 100%;
+  font-family: var(--font-family-sans);
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+}
+
+// The single series IS the lead series: one quantity drawn small is still that
+// quantity, so it takes the first-series role, same as the chart.
+.afi-sparkline__bar {
+  fill: var(--chart-data-primary);
+}
+
+// highlightLast: the preceding bars step down to a de-emphasised step of the
+// same role (not --chart-data-secondary, which means the second series).
+:host(.afi-sparkline--trail) .afi-sparkline__bar {
+  fill: var(--chart-data-primary-subtle);
+}
+
+:host(.afi-sparkline--trail) .afi-sparkline__bar--last {
+  fill: var(--chart-data-primary);
+}
+
+// Sign roles come after the trail step at the same specificity, so they win on
+// order. Sign beats emphasis: a signed series carries no trailing highlight.
+:host .afi-sparkline__bar--positive,
+:host(.afi-sparkline--trail) .afi-sparkline__bar--positive {
+  fill: var(--chart-value-positive);
+}
+
+:host .afi-sparkline__bar--negative,
+:host(.afi-sparkline--trail) .afi-sparkline__bar--negative {
+  fill: var(--chart-value-negative);
+}
+
+.afi-sparkline__line {
+  fill: none;
+  stroke: var(--chart-data-primary);
+  stroke-width: var(--dimension-0-5);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.afi-sparkline__area {
+  fill: var(--chart-data-primary);
+  opacity: 0.1;
+}
+
+// The objective line is furniture, not a verdict. It crosses both bars and the
+// gaps between them, and no single ink survives both, so the line is cased: a
+// wider light stroke underneath, the dark ink on top at the original width and
+// dash. The casing repeats the dash so the gaps in the line stay gaps.
+.afi-sparkline__goal-casing {
+  fill: none;
+  stroke: var(--chart-annotation-ink-inverse);
+  stroke-width: var(--dimension-0-75);
+  stroke-dasharray: 3 5;
+}
+
+.afi-sparkline__goal {
+  stroke: var(--chart-annotation-ink);
+  stroke-width: var(--dimension-0-25);
+  stroke-dasharray: 3 5;
+}
+
+// The label gets its own opaque ground, sized to the rendered text box.
+.afi-sparkline__goal-plate {
+  fill: var(--surface-default);
+}
+
+.afi-sparkline__goal-label {
+  font: var(--type-body-sm-600);
+  font-variant-numeric: tabular-nums;
+  fill: var(--chart-annotation-ink);
+}

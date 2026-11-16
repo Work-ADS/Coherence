@@ -9,6 +9,11 @@
   display: inline-block;
 }
 
+// With a reveal the switch row and the revealed fields stack in one column.
+:host(.afi-switch-host--reveal) {
+  display: block;
+}
+
 .afi-switch {
   @include touch-area;
   display: inline-flex;

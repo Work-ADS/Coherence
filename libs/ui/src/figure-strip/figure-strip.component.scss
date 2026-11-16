@@ -1,0 +1,93 @@
+// afi-figure-strip — joined cells, no frame of its own. The host is the
+// container the narrow-width query reads.
+
+:host {
+  display: block;
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+
+.afi-figure-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+
+  &__cell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--space-md) var(--space-lg);
+    border: 0;
+    border-inline-start: var(--border-width-hairline) solid var(--border-subtle);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+
+    &:first-child {
+      border-inline-start: 0;
+    }
+  }
+
+  &__cell:is(button) {
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--easing-enter);
+
+    &:hover {
+      background: var(--surface-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--dimension-0-5) solid var(--border-focus);
+      outline-offset: calc(-1 * var(--dimension-0-5));
+    }
+
+    // The pinned cell: a thick underline matching the selected chart column.
+    &[aria-pressed='true'] {
+      box-shadow: inset 0 calc(-1 * var(--dimension-0-5)) 0 var(--chart-data-primary);
+    }
+  }
+
+  &__label {
+    font: var(--type-body-sm-400);
+    color: var(--foreground-secondary-default);
+  }
+
+  &__value {
+    font: var(--type-title);
+    font-weight: 600;
+    letter-spacing: var(--tracking-snug);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    color: var(--foreground-primary-default);
+  }
+
+  &__line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-xs);
+    font: var(--type-body-sm-400);
+    color: var(--foreground-tertiary-default);
+  }
+}
+
+// Narrow containers: cells stack, dividers turn horizontal.
+@container (max-width: 560px) {
+  .afi-figure-strip {
+    grid-auto-flow: row;
+
+    &__cell {
+      border-inline-start: 0;
+      border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+
+      &:first-child {
+        border-block-start: 0;
+      }
+    }
+  }
+}

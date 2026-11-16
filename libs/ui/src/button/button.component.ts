@@ -47,6 +47,10 @@ export class ButtonComponent implements AfterViewInit {
   readonly iconEnd = input<string | null>(null);
   readonly fullWidth = input<boolean>(false);
   readonly ariaLabel = input<string | null>(null);
+  /** Disclosure state: set it when the button opens or closes something (`aria-expanded`). */
+  readonly expanded = input<boolean | null>(null);
+  /** Id of the region this button controls (`aria-controls`). */
+  readonly controls = input<string | null>(null);
 
   readonly clicked = output<{ event: MouseEvent }>();
 

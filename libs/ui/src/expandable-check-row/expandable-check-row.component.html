@@ -1,0 +1,61 @@
+<div class="afi-xcr__row" (click)="onRowClick($event)">
+  <div class="afi-xcr__grid">
+    <span class="afi-xcr__check">
+      <afi-checkbox
+        size="md"
+        [checked]="checked()"
+        [disabled]="disabled()"
+        [ariaLabel]="checkboxLabel() ?? title()"
+        (checkedChange)="setChecked($event)"
+      />
+    </span>
+    <div class="afi-xcr__title">{{ title() }}</div>
+    @if (value() !== null) {
+      <div class="afi-xcr__value">{{ value() }}</div>
+    }
+    @if (subtitle() !== null) {
+      <div class="afi-xcr__sub">{{ subtitle() }}</div>
+    }
+    <div class="afi-xcr__end">
+      <ng-content select="[slot=meta]" />
+      @if (canToggle()) {
+        <afi-button
+          variant="secondary"
+          size="sm"
+          [expanded]="expanded()"
+          [controls]="open() ? bodyId : null"
+          (clicked)="toggle()"
+        >
+          {{ buttonLabel() }}
+        </afi-button>
+      }
+    </div>
+  </div>
+
+  @if (showSummary()) {
+    <div class="afi-xcr__below">
+      @if (summary() !== null) {
+        @if (canToggle()) {
+          <button type="button" class="afi-xcr__summary" aria-expanded="false" (click)="toggle()">
+            {{ summary() }}
+          </button>
+        } @else {
+          <span class="afi-xcr__summary afi-xcr__summary--static">{{ summary() }}</span>
+        }
+      }
+      @if (summaryExtra() !== null) {
+        <div class="afi-xcr__extra">{{ summaryExtra() }}</div>
+      }
+    </div>
+  }
+
+  @if (open()) {
+    <div class="afi-xcr__body" [id]="bodyId">
+      <ng-container [ngTemplateOutlet]="bodyTpl()!" />
+    </div>
+  }
+
+  @if (!checked() && offNote() !== null) {
+    <div class="afi-xcr__below">{{ offNote() }}</div>
+  }
+</div>

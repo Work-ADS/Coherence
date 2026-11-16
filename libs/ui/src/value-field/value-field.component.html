@@ -1,0 +1,7 @@
+@if (label()) {
+  <span class="afi-value-field__label" [id]="labelId">{{ label() }}</span>
+}
+<div class="afi-value-field__value">{{ value() }}</div>
+@if (hint() && !isInline()) {
+  <span class="afi-value-field__hint" [id]="hintId">{{ hint() }}</span>
+}

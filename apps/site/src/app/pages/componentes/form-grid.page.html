@@ -1,0 +1,105 @@
+<site-doc-page-shell
+  title="FormGrid"
+  overline="COMPONENTS"
+  description="El diseño de formulario responsive. Tres columnas mientras cada campo conserve 180 px, dos por debajo y una bajo 400 px, medido sobre su propio contenedor. Nadie escribe puntos de corte de formulario."
+  componentName="form-grid"
+>
+  <span slot="breadcrumb">
+    <a routerLink="/componentes">Components</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>FormGrid</span>
+  </span>
+
+  <ul slot="use-cases" class="use-cases">
+    <li><span class="use-cases__label">Formulario de cajón</span> — <code>columns="2"</code>: mitad para importes, fechas, selects; <code>span="full"</code> solo para nombres y texto libre.</li>
+    <li><span class="use-cases__label">Formulario de página</span> — <code>columns="3"</code> dentro de la columna de contenido.</li>
+    <li><span class="use-cases__label">Formulario en tarjeta</span> — igual que el de página: colapsa solo según el ancho de la tarjeta.</li>
+    <li><span class="use-cases__label">Repetidor</span> — <code>trailing</code> reserva una columna para el IconButton de borrar.</li>
+    <li><span class="use-cases__label">No es</span> — un diseño de página (usa las plantillas de página) ni un lugar para estilos de campo, títulos o la fila de acciones.</li>
+  </ul>
+
+  <div slot="controls" class="controls">
+    <div class="control-group">
+      <span class="control-group__label">Columnas</span>
+      <afi-segmented-control [options]="columnOptions" [(value)]="columnsKey" size="sm" ariaLabel="Columnas de la rejilla" />
+    </div>
+    <div class="control-group">
+      <span class="control-group__label">Ancho del contenedor</span>
+      <afi-segmented-control [options]="widthOptions" [(value)]="widthKey" size="sm" ariaLabel="Ancho del contenedor" />
+    </div>
+  </div>
+
+  <div slot="preview" class="preview">
+    <div [class]="frameClass()">
+      <afi-form-grid [columns]="columns()">
+        <afi-input label="Nombre" />
+        <afi-input label="Primer apellido" />
+        <afi-input label="Segundo apellido" />
+        <afi-input label="Fecha de nacimiento" placeholder="dd/mm/aaaa" />
+        <afi-select label="Estado civil" [options]="estados" value="soltero" />
+        <afi-input label="Edad de seguridad" suffix="años" [numeric]="true" value="67" />
+        <afi-form-grid-item span="full">
+          <afi-input label="Dirección" />
+        </afi-form-grid-item>
+        <afi-value-field label="Ingreso anual mínimo" value="38.400 €" />
+        <afi-form-grid-item span="full">
+          <afi-switch label="Inmueble arrendado" [checked]="alquilado()" (checkedChange)="alquilado.set($event)">
+            <ng-template #reveal>
+              <afi-form-grid>
+                <afi-input label="Importe del alquiler" suffix="€" [numeric]="true" value="9.600" />
+                <afi-input label="Frecuencia" value="Anual" />
+              </afi-form-grid>
+            </ng-template>
+          </afi-switch>
+        </afi-form-grid-item>
+        <span slot="footer" class="footer-note">Total estimado: 38.400 € al año</span>
+      </afi-form-grid>
+    </div>
+
+    <p class="preview__title">Repetidor con columna final</p>
+    <div [class]="frameClass()">
+      <afi-form-grid [columns]="2" [trailing]="true">
+        <afi-select label="Titular" [options]="titulares" value="mg" />
+        <afi-input label="Porcentaje" suffix="%" [numeric]="true" value="50" />
+        <afi-icon-button icon="trash-2" ariaLabel="Quitar titular" variant="quiet" />
+        <afi-select label="Titular" [options]="titulares" value="ar" />
+        <afi-input label="Porcentaje" suffix="%" [numeric]="true" value="50" />
+        <afi-icon-button icon="trash-2" ariaLabel="Quitar titular" variant="quiet" />
+      </afi-form-grid>
+    </div>
+  </div>
+
+  <site-doc-tokens slot="tokens" [categories]="tokenCategories" />
+
+  <section slot="accessibility" class="prose-section">
+    <h2 class="prose-section__title">Accessibility</h2>
+    <ul class="prose-section__list">
+      <li>El orden del DOM es el orden de tabulación: el reflujo en menos columnas no lo cambia.</li>
+      <li>FormGrid solo coloca: no añade roles ni nombres. Cada campo conserva su etiqueta, ayuda y error. Con <code>as="section"</code> puedes dar <code>label</code> para nombrar la pila.</li>
+      <li>Cuando una etiqueta ocupa dos líneas, el relleno de las demás se calcula para que todos los controles de la fila compartan borde superior: ninguna etiqueta se recorta.</li>
+      <li>Dentro de un reveal, la rejilla toma las líneas de columna de la rejilla exterior y pasa a una columna bajo 300 px de ancho.</li>
+    </ul>
+  </section>
+
+  <section slot="dos-donts" class="dos-donts">
+    <h2 class="dos-donts__title">Dos &amp; Don'ts</h2>
+    <div class="dos-donts__grid">
+      <div class="dos-donts__card dos-donts__card--do">
+        <p class="dos-donts__label">Do</p>
+        <ul>
+          <li>Una sola rejilla por superficie; ordena los campos para que las mitades compartan fila.</li>
+          <li>Ancho por contenido: <code>full</code> solo para nombres y texto libre, repetidores y avisos.</li>
+          <li>Pon cada campo dentro de una rejilla, también los de tarjetas y cajones.</li>
+        </ul>
+      </div>
+      <div class="dos-donts__card dos-donts__card--dont">
+        <p class="dos-donts__label">Don't</p>
+        <ul>
+          <li>No apiles una rejilla de 2 sobre una de 3: sus líneas de columna no coinciden. Usa una y <code>span</code>.</li>
+          <li>No fijes anchos en píxeles en los campos.</li>
+          <li>No escribas puntos de corte de formulario: la rejilla mide su contenedor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</site-doc-page-shell>

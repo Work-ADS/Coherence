@@ -51,6 +51,17 @@ export class ComponentesLandingPage {
     { slug: 'loading-overlay', name: 'LoadingOverlay', description: 'Spinner + line-reveal' },
     { slug: 'page-header', name: 'PageHeader', description: 'Chrome adaptativo con slots' },
     { slug: 'focus-field', name: 'FocusField', description: 'Salto a un campo con anillo visible' },
+    { slug: 'meter', name: 'Meter', description: 'Cobertura o avance en una pista de 8 px' },
+    { slug: 'ranked-bars', name: 'RankedBars', description: 'Desglose ordenado con barra por fila' },
+    { slug: 'sparkline', name: 'Sparkline', description: 'Barras o línea del tamaño de una celda' },
+    { slug: 'figure-strip', name: 'FigureStrip', description: '2–4 cifras unidas con veredicto y fijado' },
+    { slug: 'summary-panel', name: 'SummaryPanel', description: 'Resumen de página con referencia y evidencia' },
+    { slug: 'return-ruler', name: 'ReturnRuler', description: 'Rentabilidad necesaria en cuatro tramos' },
+    { slug: 'data-section', name: 'DataSection', description: 'Caja de datos: cabecera, cifras, cuerpo, detalle' },
+    { slug: 'value-field', name: 'ValueField', description: 'Cifra de solo lectura con anatomía de campo' },
+    { slug: 'field-reveal', name: 'FieldReveal', description: 'Guía discontinua con los campos que abre una elección' },
+    { slug: 'expandable-check-row', name: 'ExpandableCheckRow', description: 'Fila con casilla que se expande a sus ajustes' },
+    { slug: 'form-grid', name: 'FormGrid', description: 'Rejilla de formulario que mide su contenedor' },
     { slug: 'shell', name: 'Shell', description: '5 tipos via @switch dispatcher' },
   ];
 }

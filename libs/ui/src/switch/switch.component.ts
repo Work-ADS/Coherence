@@ -1,14 +1,18 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   input,
   isDevMode,
   OnInit,
   output,
+  TemplateRef,
 } from '@angular/core';
 
 import { FieldHelpComponent } from '../field-help';
+import { FieldRevealComponent } from '../field-reveal';
 
 import type { SwitchSize } from './switch.variants';
 
@@ -19,14 +23,22 @@ let nextId = 0;
  *
  * Uses `<button role="switch">` for correct SR announcement.
  * Thumb slides with a transition that respects `prefers-reduced-motion`.
+ *
+ * Opt-in reveal: an `<ng-template #reveal>` holds the fields the switch opens.
+ * While the switch is on they show under one dashed guide (`afi-field-reveal`)
+ * dropping from the centre of the track; the switch gets `aria-expanded` and
+ * `aria-controls`. Without the template the switch is exactly what it was.
  */
 @Component({
   selector: 'afi-switch',
   standalone: true,
-  imports: [FieldHelpComponent],
+  imports: [NgTemplateOutlet, FieldHelpComponent, FieldRevealComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './switch.component.html',
   styleUrls: ['./switch.component.scss'],
+  host: {
+    '[class.afi-switch-host--reveal]': 'hasReveal()',
+  },
 })
 export class SwitchComponent implements OnInit {
   readonly checked = input<boolean>(false);
@@ -41,9 +53,21 @@ export class SwitchComponent implements OnInit {
 
   readonly checkedChange = output<boolean>();
 
+  /** Fields the switch opens, rendered through `afi-field-reveal` while it is on. */
+  readonly revealTpl = contentChild<TemplateRef<unknown>>('reveal');
+
   readonly switchId = `afi-switch-${nextId++}`;
   readonly hintId = `${this.switchId}-hint`;
   readonly labelTextId = `${this.switchId}-label`;
+
+  readonly revealId = `${this.switchId}-reveal`;
+
+  readonly hasReveal = computed(() => this.revealTpl() !== undefined);
+
+  /** Centre of the track from the switch's left edge: half of the track width. */
+  readonly revealInset = computed(() =>
+    this.size() === 'sm' ? 'var(--dimension-4)' : 'var(--dimension-5)',
+  );
 
   readonly describedBy = computed(() => (this.hint() ? this.hintId : null));
 

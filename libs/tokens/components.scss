@@ -403,6 +403,36 @@
   --menu-item-padding-block:  var(--space-xs);
   --menu-item-padding-inline: var(--space-md);
   --menu-item-gap:            var(--space-xs);
+
+
+  // ===========================================================================
+  // METER — inline completion or coverage on the control track. The fill must
+  // hold 3:1 against the track (WCAG 1.4.11). The default --chart-value-* step
+  // does not on the light track (1.6 to 2.8:1) and the -ink step does not on the
+  // dark one, so light reads -ink and dark reads the default step.
+  // ===========================================================================
+
+  --meter-track-height:    var(--dimension-2);           // 8px
+  --meter-fill-neutral:    var(--chart-neutral-label);
+  --meter-fill-positive:   var(--chart-value-positive-ink);
+  --meter-fill-caution:    var(--chart-value-caution-ink);
+  --meter-fill-negative:   var(--chart-value-negative-ink);
+  --meter-fill-data:       var(--chart-data-primary);
+  // The normal grey for the other rows of a comparison, next to one row in
+  // data. 3.9:1 on the light track.
+  --meter-fill-muted:      var(--color-afi-control-500);
+
+
+  // ===========================================================================
+  // SUMMARY PANEL — the page-top summary. Label and pill roles that no
+  // existing token carries; everything else reads shared space and type tokens.
+  // ===========================================================================
+
+  --summary-label-size:        13px;
+  --summary-figure-size:       30px;
+  --summary-item-min:          var(--dimension-50);    // 200px: auto-fit column minimum
+  --summary-label-foreground:  var(--color-afi-control-500);
+  --summary-pill-background:   var(--color-afi-azul-50);
 }
 
 
@@ -436,4 +466,15 @@
   --button-warning-ghost-foreground:        var(--color-warning-200);
   --button-warning-ghost-background-hover:  var(--color-warning-900);
   --button-warning-ghost-background-active: var(--color-warning-700);
+  // Re-aliased so a nested dark theme re-resolves them (a custom property resolves where it is declared).
+  --meter-fill-neutral:    var(--chart-neutral-label);
+  --meter-fill-data:       var(--chart-data-primary);
+  --meter-fill-positive:   var(--chart-value-positive);
+  --meter-fill-caution:    var(--chart-value-caution);
+  --meter-fill-negative:   var(--chart-value-negative);
+  // 5.9:1 on the dark track.
+  --meter-fill-muted:      var(--color-afi-control-400);
+  // The dark secondary text and the soft info tint; pill text on it is 5.66:1.
+  --summary-label-foreground:  var(--foreground-secondary-default);
+  --summary-pill-background:   var(--feedback-info-background);
 }

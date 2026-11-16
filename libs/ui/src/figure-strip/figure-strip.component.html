@@ -1,0 +1,33 @@
+<div class="afi-figure-strip" role="group" [attr.aria-label]="ariaLabel()">
+  @for (item of items(); track $index) {
+    @if (item.at !== undefined) {
+      <button
+        type="button"
+        class="afi-figure-strip__cell"
+        [attr.aria-pressed]="pinned() === item.at"
+        (click)="pin.emit(item.at)"
+      >
+        <ng-container *ngTemplateOutlet="cell; context: { $implicit: item }" />
+      </button>
+    } @else {
+      <div class="afi-figure-strip__cell">
+        <ng-container *ngTemplateOutlet="cell; context: { $implicit: item }" />
+      </div>
+    }
+  }
+</div>
+
+<ng-template #cell let-item>
+  <span class="afi-figure-strip__label">{{ item.label }}</span>
+  <span class="afi-figure-strip__value">{{ item.value }}</span>
+  @if (item.tone || item.meta) {
+    <span class="afi-figure-strip__line">
+      @if (item.tone) {
+        <afi-figure-status [tone]="item.tone" [text]="item.status" />
+      }
+      @if (item.meta) {
+        <span>{{ item.meta }}</span>
+      }
+    </span>
+  }
+</ng-template>

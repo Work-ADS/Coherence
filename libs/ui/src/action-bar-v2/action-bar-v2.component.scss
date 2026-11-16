@@ -23,25 +23,18 @@
     visibility 0s;
 }
 
-@media (max-width: 640px) {
-  .afi-action-bar-v2 {
-    display: flex;
-    // The summary bar waits for the page transition before it springs in.
-    --action-bar-delay: calc(var(--mo-dur-out) + 20ms);
-  }
-
-  .afi-action-bar-v2--pill {
-    display: none;
-  }
-}
-
-.afi-action-bar-v2--all {
+// Shown by the component (it measures its container, not the window).
+.afi-action-bar-v2--show {
   display: flex;
 }
 
-// Desktop pill: floating, centred, width = its content.
+// The summary bar waits for the page transition before it springs in.
+.afi-action-bar-v2--summary {
+  --action-bar-delay: calc(var(--mo-dur-out) + 20ms);
+}
+
+// Pill: floating, centred, width = its content.
 .afi-action-bar-v2--pill {
-  display: flex;
   position: sticky;
   inset-block-end: var(--dimension-6);
   margin: var(--dimension-8) auto 0;
@@ -58,12 +51,6 @@
     inline-size: var(--icon-sm);
     block-size: var(--icon-sm);
     display: block;
-  }
-}
-
-@media (max-width: 768px) {
-  .afi-action-bar-v2--pill {
-    display: none;
   }
 }
 

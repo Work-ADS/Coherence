@@ -19,7 +19,9 @@
 @supports (animation-timeline: scroll()) {
   .afi-shell-bar-v2 {
     animation: afi-shell-glass linear both;
-    animation-timeline: scroll(root);
+    // The nearest scrolling ancestor: the page when it scrolls itself, a framed panel when
+    // the bar lives inside one.
+    animation-timeline: scroll(nearest);
     animation-range: 0 var(--dimension-6);
   }
 }

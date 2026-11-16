@@ -393,12 +393,12 @@
         </div>
       </section>
       <section class="workbench__section">
-        <h2 class="workbench__section-title">variant="pill" · desktop only (above 768)</h2>
+        <h2 class="workbench__section-title">variant="pill" · pillOnPhones keeps it in a narrow frame</h2>
         <div class="workbench__scroll-frame workbench__scroll-frame--tall">
           @for (line of fillerLines; track line) {
             <p class="workbench__card-body workbench__scroll-line">{{ line }}</p>
           }
-          <afi-action-bar-v2 variant="pill" label="Acciones de la simulación">
+          <afi-action-bar-v2 variant="pill" [pillOnPhones]="true" label="Acciones de la simulación">
             <afi-button-v2 variant="ghost" size="sm">Volver</afi-button-v2>
             <span class="afi-action-bar-v2__sep" aria-hidden="true"></span>
             <afi-button-v2 slot="primary" size="sm">Ver informe</afi-button-v2>
@@ -429,6 +429,7 @@
           <afi-app-header-v2 name="Simulador de rehabilitación" [flow]="true" [autoStuck]="true">
             <coherence-logo slot="logo" variant="color" size="sm" />
             <afi-stepper slot="middle" [steps]="stepperShort" [current]="2" size="compact" />
+            <afi-copy-code-v2 slot="end" code="b8TpBXx3" />
           </afi-app-header-v2>
           @for (line of fillerLines; track line) {
             <p class="workbench__card-body workbench__scroll-line">{{ line }}</p>
@@ -444,8 +445,8 @@
     }
     @case ('shell-bar') {
       <section class="workbench__section">
-        <h2 class="workbench__section-title">project an afi-navbar-v2 · glass on page scroll</h2>
-        <div class="workbench__scroll-frame workbench__scroll-frame--tall">
+        <h2 class="workbench__section-title">project an afi-navbar-v2 · glass follows the frame scroll</h2>
+        <div class="workbench__scroll-frame">
           <afi-shell-bar-v2>
             <site-planner-navbar-v2
               clientName="Carmen y Andrés Ortega"

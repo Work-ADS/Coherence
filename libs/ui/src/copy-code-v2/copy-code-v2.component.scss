@@ -2,10 +2,18 @@
 // Source: Afi Apps Design System → CopyCode. Unencapsulated: it styles the
 // inner Button v2 label and icon that the copy swap animates.
 
+.afi-copy-code-v2-host {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .afi-copy-code-v2 {
   position: relative;
   flex: none;
   display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   align-items: center;
   gap: var(--dimension-1) var(--dimension-2);
   white-space: nowrap;
@@ -13,7 +21,20 @@
   font-size: var(--type-body-small-size);
   color: var(--content-secondary);
 
+  // The label gives way first: it truncates with an ellipsis, so the code and
+  // the button are never pushed out of the container.
+  &__label {
+    flex: 0 4 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   &__value {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--font-family-mono);
     font-weight: var(--font-weight-semibold);
     color: var(--content-primary);

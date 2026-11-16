@@ -6,7 +6,8 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/
  * The sticky bar at the top of the product shell column: it sits on the shell canvas
  * (`--canvas-shell`, default `--control-background-hover`) and turns into the glass
  * surface (`--bar-glass-*`, plus a hairline) as the page scrolls, driven by the scroll
- * position itself (`animation-timeline: scroll(root)`, `afi-shell-glass`, over the first
+ * position of its nearest scrolling ancestor (`animation-timeline: scroll(nearest)`: the
+ * page, or the panel the bar sits in) running `afi-shell-glass` over the first
  * `--dimension-6` of scroll): no JS, no listener. Browsers without scroll timelines keep
  * the plain canvas bar. Reduced motion: no animation. Project an `afi-navbar-v2`; its own
  * surface and bottom border go transparent so the glass shows through.

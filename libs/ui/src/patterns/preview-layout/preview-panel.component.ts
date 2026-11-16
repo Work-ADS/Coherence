@@ -23,6 +23,8 @@ import { CardV2Component } from '../../card-v2/card-v2.component';
 })
 export class PreviewPanelComponent {
   readonly title = input<string | null>(null);
+  /** Heading level of the title (default 3, as in the DS). Styling is by class, not tag. */
+  readonly headingLevel = input<2 | 3 | 4>(3);
   readonly live = input<string | null>(null);
   readonly empty = input<string | null>(null);
   readonly note = input<string | null>(null);

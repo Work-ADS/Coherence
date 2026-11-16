@@ -7,7 +7,12 @@
   }
   <div class="afi-offer-card-v2__body">
     @if (title()) {
-      <h4 class="afi-offer-card-v2__title">{{ title() }}</h4>
+      @switch (headingLevel()) {
+        @case (2) { <h2 class="afi-offer-card-v2__title">{{ title() }}</h2> }
+        @case (4) { <h4 class="afi-offer-card-v2__title">{{ title() }}</h4> }
+        @case (5) { <h5 class="afi-offer-card-v2__title">{{ title() }}</h5> }
+        @default { <h3 class="afi-offer-card-v2__title">{{ title() }}</h3> }
+      }
     }
     <ng-content />
   </div>

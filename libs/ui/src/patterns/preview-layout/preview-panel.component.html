@@ -8,7 +8,17 @@
   @if (title() || live()) {
     <div class="afi-preview-panel__head">
       @if (title()) {
-        <h3 class="afi-preview-panel__title">{{ title() }}</h3>
+        @switch (headingLevel()) {
+        @case (2) {
+          <h2 class="afi-preview-panel__title">{{ title() }}</h2>
+        }
+        @case (3) {
+          <h3 class="afi-preview-panel__title">{{ title() }}</h3>
+        }
+        @case (4) {
+          <h4 class="afi-preview-panel__title">{{ title() }}</h4>
+        }
+      }
       }
       @if (live()) {
         <span class="afi-preview-panel__live">{{ live() }}</span>

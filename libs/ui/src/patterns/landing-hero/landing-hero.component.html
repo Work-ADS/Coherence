@@ -2,7 +2,20 @@
   @if (eyebrow()) {
     <div class="afi-landing-hero__eyebrow"><afi-tag-v2 [label]="eyebrow()!" /></div>
   }
-  <h1 class="afi-landing-hero__title">{{ title() }}</h1>
+  @switch (headingLevel()) {
+    @case (1) {
+      <h1 class="afi-landing-hero__title">{{ title() }}</h1>
+    }
+    @case (2) {
+      <h2 class="afi-landing-hero__title">{{ title() }}</h2>
+    }
+    @case (3) {
+      <h3 class="afi-landing-hero__title">{{ title() }}</h3>
+    }
+    @case (4) {
+      <h4 class="afi-landing-hero__title">{{ title() }}</h4>
+    }
+  }
   @if (lead()) {
     <p class="afi-landing-hero__lead">{{ lead() }}</p>
   }

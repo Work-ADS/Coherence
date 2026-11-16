@@ -19,4 +19,6 @@ export class OfferCardV2Component {
   readonly band = input<string | null>(null);
   readonly intro = input<string | null>(null);
   readonly title = input<string | null>(null);
+  /** Heading level of the title (styling is by class, never by tag). */
+  readonly headingLevel = input<2 | 3 | 4 | 5>(3);
 }

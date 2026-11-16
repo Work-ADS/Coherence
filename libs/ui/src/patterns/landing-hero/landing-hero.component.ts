@@ -30,6 +30,8 @@ export interface LandingHeroStep {
 export class LandingHeroComponent {
   readonly eyebrow = input<string | null>(null);
   readonly title = input.required<string>();
+  /** Heading level of the title. `1` for a real landing page; default `2` so the pattern never adds a second page h1. Styling is by class, not tag. */
+  readonly headingLevel = input<1 | 2 | 3 | 4>(2);
   readonly lead = input<string | null>(null);
   readonly steps = input<readonly LandingHeroStep[]>([]);
   readonly question = input<string | null>(null);

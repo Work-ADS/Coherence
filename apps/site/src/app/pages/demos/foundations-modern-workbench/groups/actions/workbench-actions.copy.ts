@@ -18,6 +18,8 @@ export interface ActionsCopy {
   slideButtonHint: string;
   rippleButtonHint: string;
   copyCodeHint: string;
+  buttonEdgeHint: string;
+  buttonToneHint: string;
 }
 
 const ES: ActionsCopy = {
@@ -36,6 +38,8 @@ const ES: ActionsCopy = {
   slideButtonHint: 'Un relleno se desliza bajo la etiqueta al pasar el cursor.',
   rippleButtonHint: 'Una onda parte del punto donde se pulsa.',
   copyCodeHint: 'Copia el código y cambia la etiqueta a «Copiado» durante un momento.',
+  buttonEdgeHint: 'El botón de texto sin relleno saca su texto hasta el borde del título que tiene al lado, para que el texto quede alineado y no el área pulsable.',
+  buttonToneHint: 'El tono solo afecta al botón sin relleno: marca para una acción principal discreta, destructivo para eliminar.',
 };
 
 const EN: ActionsCopy = {
@@ -54,6 +58,8 @@ const EN: ActionsCopy = {
   slideButtonHint: 'A fill slides under the label on hover.',
   rippleButtonHint: 'A ripple spreads from the point where you press.',
   copyCodeHint: 'Copies the code and swaps the label to “Copied” for a moment.',
+  buttonEdgeHint: 'The ghost button pulls its text out to the edge of the title beside it, so the text lines up rather than the clickable area.',
+  buttonToneHint: 'The tone only applies to the ghost button: brand for a quiet main action, destructive for removing.',
 };
 
 export const ACTIONS_COPY: Record<Lang, ActionsCopy & WorkbenchCommonCopy> = {

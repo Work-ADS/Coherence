@@ -34,4 +34,23 @@
     line-height: var(--type-body-default-line-height);
     color: var(--content-secondary);
   }
+
+  // A title and a ghost button side by side inside a box: the `edge` option pulls the
+  // button's text out to the box's padding edge so it lines up with the title.
+  &__edge-demo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-inline-size: var(--width-drawer-md);
+    padding: var(--pad-control-sm) var(--pad-control-md);
+    border: var(--stroke-hairline) solid var(--borders-default);
+    border-radius: var(--radius-surface);
+  }
+
+  &__edge-title {
+    font-size: var(--type-body-small-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-primary);
+  }
 }

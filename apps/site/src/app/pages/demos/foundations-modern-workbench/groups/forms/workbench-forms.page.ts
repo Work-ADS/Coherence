@@ -32,6 +32,13 @@ import type {
 
 import { NumberStepperV2Component } from '@coherence/ui/number-stepper-v2';
 
+import { ButtonV2Component } from '@coherence/ui/button-v2';
+import { CalendarV2Component } from '@coherence/ui/calendar-v2';
+import { DateRangeV2Component } from '@coherence/ui/date-range-v2';
+import type { DateRangeV2Preset, DateRangeV2Value } from '@coherence/ui/date-range-v2';
+import { FileChipV2Component } from '@coherence/ui/file-chip-v2';
+import type { FileChipV2Icon } from '@coherence/ui/file-chip-v2';
+
 import { LanguageService } from '../../../../../services/language.service';
 import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
 import { injectWorkbenchSlug } from '../../workbench.catalog';
@@ -50,6 +57,10 @@ import { FORMS_COPY } from './workbench-forms.copy';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ButtonV2Component,
+    CalendarV2Component,
+    DateRangeV2Component,
+    FileChipV2Component,
     NumberStepperV2Component,
     WorkbenchComponentFrameComponent,
     CheckboxV2Component,
@@ -169,4 +180,62 @@ export class WorkbenchFormsPage {
   readonly stepperSurface = signal<number | null>(120);
   readonly stepperDwellings = signal<number | null>(4);
   readonly stepperEmpty = signal<number | null>(null);
+
+  // File chips.
+  private readonly initialFiles: { name: string; meta: string; icon: FileChipV2Icon }[] = [
+    { name: 'Informe de rehabilitación.pdf', meta: '1,2 MB', icon: 'file-text' },
+    { name: 'Fachada norte.jpg', meta: '3,4 MB', icon: 'image' },
+    { name: 'Presupuesto.xlsx', meta: '86 KB', icon: 'file' },
+  ];
+  readonly files = signal(this.initialFiles);
+
+  removeFile(name: string): void {
+    this.files.update((list) => list.filter((file) => file.name !== name));
+  }
+
+  resetFiles(): void {
+    this.files.set(this.initialFiles);
+  }
+
+  // Calendar and date range — a fixed "today" keeps the samples the same on every visit.
+  readonly calToday = new Date(2026, 10, 16);
+  readonly calMonth = new Date(2026, 10, 1);
+  readonly calMin = new Date(2026, 10, 5);
+  readonly calMax = new Date(2026, 10, 25);
+  readonly calSingle = signal<Date | null>(new Date(2026, 10, 16));
+  readonly calLimited = signal<Date | null>(null);
+  readonly calMonthSeen = signal<Date | null>(this.calMonth);
+  readonly rangeStart = signal<Date | null>(new Date(2026, 10, 4));
+  readonly rangeEnd = signal<Date | null>(new Date(2026, 10, 12));
+
+  /** A pick starts a range, or ends it; a day before the start restarts it. */
+  pickRange(day: Date): void {
+    const start = this.rangeStart();
+    if (!start || this.rangeEnd() || day < start) {
+      this.rangeStart.set(day);
+      this.rangeEnd.set(null);
+    } else {
+      this.rangeEnd.set(day);
+    }
+  }
+
+  formatDay(day: Date | null): string {
+    return day ? day.toLocaleDateString('es-ES') : '—';
+  }
+
+  formatRange(value: DateRangeV2Value): string {
+    return `${this.formatDay(value.start)} → ${this.formatDay(value.end)}`;
+  }
+
+  readonly rangeEchoEmpty = signal('—');
+  readonly rangeEchoFilled = signal('—');
+  readonly filledStart = new Date(2026, 10, 2);
+  readonly filledEnd = new Date(2026, 10, 16);
+  readonly limitMin = new Date(2026, 0, 1);
+  readonly limitMax = new Date(2026, 11, 31);
+
+  readonly customPresets: DateRangeV2Preset[] = [
+    { label: 'Próximos 7 días', range: () => [new Date(2026, 10, 16), new Date(2026, 10, 23)] },
+    { label: 'Puente de diciembre', range: () => [new Date(2026, 11, 5), new Date(2026, 11, 8)] },
+  ];
 }

@@ -52,6 +52,9 @@ export interface NavigationCopy {
   actionBarHint: string;
   appHeaderHint: string;
   shellBarHint: string;
+  paginationHint: string;
+  tabsCountHint: string;
+  sidebarCountHint: string;
 }
 
 const ES: NavigationCopy = {
@@ -105,6 +108,9 @@ const ES: NavigationCopy = {
   actionBarHint: 'Barra de acciones fijada abajo: resumen en móvil y píldora flotante en escritorio.',
   appHeaderHint: 'Cabecera de la aplicación con marca, zona central y código de referencia.',
   shellBarHint: 'Barra superior del contenedor del producto; toma cristal cuando la página se desplaza (en el marco se queda lisa).',
+  paginationHint: 'Paginación con el rango mostrado, la página actual y los botones de anterior y siguiente; deshabilita los extremos.',
+  tabsCountHint: 'El contador acompaña a cualquier pestaña; el nombre accesible pasa a ser «etiqueta, N».',
+  sidebarCountHint: 'Un contador en un elemento se muestra como insignia; con la barra plegada pasa a la esquina del icono. «countLabel» da la forma hablada («3 avisos»).',
 };
 
 const EN: NavigationCopy = {
@@ -158,6 +164,9 @@ const EN: NavigationCopy = {
   actionBarHint: 'Bottom-pinned action bar: a summary on phones, a floating pill on desktop.',
   appHeaderHint: 'App header with brand, centre slot and reference code.',
   shellBarHint: 'Top bar of the product shell; turns to glass as the page scrolls (it stays plain inside the frame).',
+  paginationHint: 'Pagination with the range shown, the current page and previous/next buttons; the ends are disabled.',
+  tabsCountHint: 'The count sits on any tab; the accessible name becomes “label, N”.',
+  sidebarCountHint: 'A count on an item shows as a badge; with the sidebar collapsed it moves to the icon corner. “countLabel” gives the spoken form (“3 notices”).',
 };
 
 export const NAVIGATION_COPY: Record<Lang, NavigationCopy & WorkbenchCommonCopy> = {

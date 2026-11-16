@@ -53,6 +53,9 @@ import { MeterCardV2Component } from '@coherence/ui/meter-card-v2';
 import { PropertyModelComponent } from '@coherence/ui/patterns';
 import { TrendCardV2Component } from '@coherence/ui/trend-card-v2';
 
+import { AvatarComponent } from '@coherence/ui/avatar';
+import type { AvatarSize } from '@coherence/ui/avatar';
+
 import { LanguageService } from '../../../../../services/language.service';
 import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
 import { injectWorkbenchSlug } from '../../workbench.catalog';
@@ -71,6 +74,7 @@ import { DATA_DISPLAY_COPY } from './workbench-data-display.copy';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    AvatarComponent,
     EnergyLabelV2Component,
     EnergyScaleV2Component,
     KpiTrendCardV2Component,
@@ -510,4 +514,6 @@ export class WorkbenchDataDisplayPage {
   readonly trendDown = [19, 18, 18, 16, 15, 13, 12, 11, 9, 8, 7, 6];
   readonly trendFlat = [9, 10, 9, 10, 9, 9, 10, 9, 10, 9, 10, 9];
   readonly kpiPoint: KpiTrendCardV2Point = { index: 8, label: 'Septiembre', date: '2026' };
+
+  readonly avatarSizes: AvatarSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 }

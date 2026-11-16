@@ -51,6 +51,9 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'choice-card', name: 'Choice card' },
       { slug: 'custom-measure-form', name: 'Custom measure form' },
       { slug: 'number-stepper', name: 'Number stepper' },
+      { slug: 'file-chip', name: 'File chip' },
+      { slug: 'calendar', name: 'Calendar' },
+      { slug: 'date-range', name: 'Date range' },
     ],
   },
   {
@@ -70,6 +73,7 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'action-bar', name: 'Action bar' },
       { slug: 'app-header', name: 'App header' },
       { slug: 'shell-bar', name: 'Shell bar' },
+      { slug: 'pagination', name: 'Pagination' },
     ],
   },
   {
@@ -109,6 +113,7 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'meter-card', name: 'Meter card' },
       { slug: 'trend-card', name: 'Trend card' },
       { slug: 'kpi-trend-card', name: 'KPI trend card' },
+      { slug: 'avatar', name: 'Avatar' },
     ],
   },
   {

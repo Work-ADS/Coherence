@@ -44,4 +44,15 @@
     line-height: var(--type-body-default-line-height);
     color: var(--content-secondary);
   }
+
+  // The box a container-bound toast aligns with.
+  &__toast-frame {
+    max-inline-size: var(--width-drawer-md);
+    padding: var(--pad-control-md);
+    border: var(--stroke-hairline) dashed var(--borders-default);
+    border-radius: var(--radius-surface);
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-tertiary);
+  }
 }

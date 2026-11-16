@@ -110,6 +110,9 @@ export interface DataDisplayCopy {
   meterCardHint: string;
   trendCardHint: string;
   kpiTrendCardHint: string;
+  avatarHint: string;
+  tableQuietHint: string;
+  tableRowClickHint: string;
 }
 
 const ES: DataDisplayCopy = {
@@ -236,6 +239,9 @@ const ES: DataDisplayCopy = {
   meterCardHint: 'Tarjeta de indicador con cifra, variación y barra de progreso.',
   trendCardHint: 'Tarjeta de tendencia con cifra y minigráfico.',
   kpiTrendCardHint: 'Tarjeta de KPI con variación y minigráfico.',
+  avatarHint: 'Iniciales sobre fondo neutro; el tono marca es solo para el usuario con sesión, uno por pantalla.',
+  tableQuietHint: 'Con «hover» las casillas y acciones aparecen al pasar el cursor, enfocar o seleccionar; con «always» están siempre visibles.',
+  tableRowClickHint: 'Pulse en cualquier punto de la fila: equivale a su primera acción. El botón sigue siendo la vía para teclado y lector de pantalla.',
 };
 
 const EN: DataDisplayCopy = {
@@ -362,6 +368,9 @@ const EN: DataDisplayCopy = {
   meterCardHint: 'Indicator card with a figure, a change and a progress bar.',
   trendCardHint: 'Trend card with a figure and a sparkline.',
   kpiTrendCardHint: 'KPI card with a change and a sparkline.',
+  avatarHint: 'Initials on a neutral fill; the brand tone is only for the signed-in user, one per screen.',
+  tableQuietHint: 'With “hover” the checkboxes and actions appear on hover, focus or selection; with “always” they are always visible.',
+  tableRowClickHint: 'Click anywhere in the row: it presses its first action. The button stays the path for keyboard and screen readers.',
 };
 
 export const DATA_DISPLAY_COPY: Record<Lang, DataDisplayCopy & WorkbenchCommonCopy> = {

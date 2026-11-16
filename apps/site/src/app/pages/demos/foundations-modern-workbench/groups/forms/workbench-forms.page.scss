@@ -21,4 +21,10 @@
   &__input {
     inline-size: var(--width-menu-min);
   }
+
+  // A calendar is a month grid, not a full-width bar: keep it to a readable width.
+  &__calendar {
+    inline-size: 100%;
+    max-inline-size: var(--width-drawer-md);
+  }
 }

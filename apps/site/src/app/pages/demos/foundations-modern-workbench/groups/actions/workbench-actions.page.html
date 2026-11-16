@@ -70,6 +70,31 @@
           <afi-button-v2 [fullWidth]="true">{{ t().btnContinue }}</afi-button-v2>
         </div>
       </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">edge · start · end (ghost, aligned to the title beside it)</h2>
+        <div class="workbench__edge-demo">
+          <span class="workbench__edge-title">Medidas elegidas</span>
+          <afi-button-v2 variant="ghost" size="sm" edge="end">Editar</afi-button-v2>
+        </div>
+        <div class="workbench__edge-demo">
+          <afi-button-v2 variant="ghost" size="sm" edge="start">Volver</afi-button-v2>
+          <span class="workbench__edge-title">Resumen de la simulación</span>
+        </div>
+        <p class="workbench__hint">{{ t().buttonEdgeHint }}</p>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">tone · brand · destructive (ghost)</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-button-v2 variant="ghost" tone="brand">Ver detalle</afi-button-v2>
+          <afi-button-v2 variant="ghost" tone="destructive">Eliminar</afi-button-v2>
+          <afi-button-v2 variant="ghost" tone="brand" [disabled]="true">Ver detalle</afi-button-v2>
+          <afi-button-v2 variant="ghost" tone="destructive" [disabled]="true">Eliminar</afi-button-v2>
+          <afi-button-v2 variant="ghost" tone="brand" size="xs">xs</afi-button-v2>
+          <afi-button-v2 variant="ghost" tone="destructive" size="lg">lg</afi-button-v2>
+        </div>
+        <p class="workbench__hint">{{ t().buttonToneHint }}</p>
+      </section>
     }
     @case ('icon-button') {
       @for (variant of iconButtonVariants; track variant) {

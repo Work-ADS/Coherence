@@ -157,6 +157,18 @@
         </afi-tabs-v2>
       </section>
       <p class="workbench__hint">{{ t().tabsHint }}</p>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">count · on any tab, zero included</h2>
+        <afi-tabs-v2 [ariaLabel]="t().clientViews">
+          <afi-tab-v2 [label]="t().summary" />
+          <afi-tab-v2 label="Pendientes" [count]="3" />
+          <afi-tab-v2 label="Archivados" [count]="128" />
+          <afi-tab-v2 label="Vacío" [count]="0" />
+          <afi-tab-v2 label="Bloqueado" [count]="2" [disabled]="true" />
+        </afi-tabs-v2>
+        <p class="workbench__hint">{{ t().tabsCountHint }}</p>
+      </section>
     }
     @case ('sidebar') {
       <section class="workbench__section">
@@ -172,10 +184,10 @@
                 <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
                 </afi-nav-item-v2>
-                <afi-nav-item-v2 [label]="t().portfolio" href="#">
+                <afi-nav-item-v2 [label]="t().portfolio" href="#" [count]="3" countLabel="3 avisos">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
                 </afi-nav-item-v2>
-                <afi-nav-item-v2 [label]="t().cashFlow" href="#">
+                <afi-nav-item-v2 [label]="t().cashFlow" href="#" [count]="12">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
                 </afi-nav-item-v2>
                 <afi-nav-item-v2 [label]="t().documents" href="#" [disabled]="true">
@@ -203,10 +215,10 @@
                 <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
                 </afi-nav-item-v2>
-                <afi-nav-item-v2 [label]="t().portfolio" href="#">
+                <afi-nav-item-v2 [label]="t().portfolio" href="#" [count]="3" countLabel="3 avisos">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
                 </afi-nav-item-v2>
-                <afi-nav-item-v2 [label]="t().cashFlow" href="#">
+                <afi-nav-item-v2 [label]="t().cashFlow" href="#" [count]="12">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
                 </afi-nav-item-v2>
               </afi-nav-section-v2>
@@ -224,7 +236,7 @@
                 <afi-nav-item-v2 [label]="t().summary" href="#" [selected]="true">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
                 </afi-nav-item-v2>
-                <afi-nav-item-v2 [label]="t().portfolio" href="#">
+                <afi-nav-item-v2 [label]="t().portfolio" href="#" [count]="3" countLabel="3 avisos">
                   <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
                 </afi-nav-item-v2>
               </afi-nav-section-v2>
@@ -238,6 +250,8 @@
           </div>
         </div>
       </section>
+
+      <p class="workbench__hint">{{ t().sidebarCountHint }}</p>
     }
     @case ('navbar') {
       <section class="workbench__section">
@@ -463,6 +477,26 @@
         </div>
       </section>
       <p class="workbench__hint">{{ t().shellBarHint }}</p>
+    }
+    @case ('pagination') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">total · page · pageSize</h2>
+        <div class="workbench__stack">
+          <afi-pagination-v2 [total]="247" [pageSize]="10" [(page)]="pageFirst" />
+          <afi-pagination-v2 [total]="247" [pageSize]="25" [(page)]="pageMiddle" />
+          <afi-pagination-v2 [total]="247" [pageSize]="10" [page]="25" />
+        </div>
+        <p class="workbench__cell-label">page = {{ pageFirst() }} · {{ pageMiddle() }}</p>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">one page · empty · labels</h2>
+        <div class="workbench__stack">
+          <afi-pagination-v2 [total]="8" [pageSize]="10" />
+          <afi-pagination-v2 [total]="0" />
+          <afi-pagination-v2 [total]="120" [pageSize]="20" [labels]="englishLabels" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().paginationHint }}</p>
     }
   }
 </site-workbench-component-frame>

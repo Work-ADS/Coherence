@@ -78,6 +78,11 @@ export const WORKBENCH_OVERVIEW_COPY: Record<Lang, Record<string, string>> = {
     'overlays': 'Diálogo, panel, desplegable, menú, aviso, tooltip y popover al abrir y cerrar.',
     'content': 'Bloques que crecen, escalas que salen y pasos que avanzan.',
     'reduced-motion': 'Qué cambia cuando el usuario pide reducir el movimiento.',
+    'pagination': 'Paginación con rango, página actual y botones de anterior y siguiente.',
+    'file-chip': 'Archivo adjunto con tamaño y botón para quitarlo.',
+    'calendar': 'Un mes en cuadrícula, con fecha única o rango y vista previa.',
+    'date-range': 'Dos fechas escritas o elegidas en un calendario con atajos.',
+    'avatar': 'Iniciales de una persona o entidad, en cinco tamaños.',
   },
   en: {
     'button': 'Primary, secondary, ghost and destructive actions in four sizes.',
@@ -151,5 +156,10 @@ export const WORKBENCH_OVERVIEW_COPY: Record<Lang, Record<string, string>> = {
     'overlays': 'Dialog, drawer, select, menu, toast, tooltip and popover opening and closing.',
     'content': 'Blocks that grow, scales that leave and steps that advance.',
     'reduced-motion': 'What changes when the user asks for reduced motion.',
+    'pagination': 'Pagination with range, current page and previous/next buttons.',
+    'file-chip': 'Attached file with its size and a remove button.',
+    'calendar': 'One month as a grid, with a single date or a range and a preview.',
+    'date-range': 'Two dates, typed or picked in a calendar with shortcuts.',
+    'avatar': 'Initials of a person or entity, in five sizes.',
   },
 };

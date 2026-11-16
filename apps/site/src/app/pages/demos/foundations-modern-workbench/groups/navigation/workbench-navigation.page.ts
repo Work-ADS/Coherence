@@ -41,6 +41,9 @@ import type { StepperItem } from '@coherence/ui/stepper';
 import { StepperBarV2Component } from '@coherence/ui/stepper-bar-v2';
 import type { ActionBarV2Summary } from '@coherence/ui/action-bar-v2';
 
+import { PaginationV2Component } from '@coherence/ui/pagination-v2';
+import type { PaginationV2Labels } from '@coherence/ui/pagination-v2';
+
 import { LanguageService } from '../../../../../services/language.service';
 import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
 import { injectWorkbenchSlug } from '../../workbench.catalog';
@@ -59,6 +62,7 @@ import { NAVIGATION_COPY } from './workbench-navigation.copy';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    PaginationV2Component,
     ActionBarV2Component,
     AppHeaderV2Component,
     CopyCodeV2Component,
@@ -215,4 +219,17 @@ export class WorkbenchNavigationPage {
     'Monitorización: seguimiento del consumo real mes a mes.',
     'Mantenimiento: revisión anual incluida en la oferta.',
   ];
+
+  // Pagination — each sample keeps its own page so the buttons really page.
+  readonly pageFirst = signal(1);
+  readonly pageMiddle = signal(3);
+
+  /** Custom labels: only the strings that differ are passed. */
+  readonly englishLabels: Partial<PaginationV2Labels> = {
+    nav: 'Pagination',
+    range: (from, to, total) => `Showing ${from}–${to} of ${total}`,
+    page: (page, pages) => `Page ${page} of ${pages}`,
+    prev: 'Previous',
+    next: 'Next',
+  };
 }

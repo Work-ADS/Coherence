@@ -377,6 +377,34 @@
           density="compact"
         />
       </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">quiet actions · actionsReveal="hover" · "always"</h2>
+        <div class="workbench__grid">
+          <div class="workbench__cell">
+            <span class="workbench__cell-label">actionsReveal="hover"</span>
+            <afi-table-v2 [ariaLabel]="t().tableAriaLabel" [columns]="tableColumns()" [rows]="tableData().slice(0, 3)" [rowActions]="tableActions()" density="compact" actionsReveal="hover" />
+          </div>
+          <div class="workbench__cell">
+            <span class="workbench__cell-label">actionsReveal="always"</span>
+            <afi-table-v2 [ariaLabel]="t().tableAriaLabel" [columns]="tableColumns()" [rows]="tableData().slice(0, 3)" [rowActions]="tableActions()" density="compact" actionsReveal="always" />
+          </div>
+        </div>
+        <p class="workbench__hint">{{ t().tableQuietHint }}</p>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">rowClick · the row presses its first action (data-row-action)</h2>
+        <afi-table-v2
+          [ariaLabel]="t().tableAriaLabel"
+          [columns]="tableColumns()"
+          [rows]="tableData().slice(0, 4)"
+          [rowActions]="tableActions()"
+          [rowClick]="true"
+          density="compact"
+          (rowActionClicked)="onTableAction($event)"
+        />
+        <p class="workbench__hint">{{ t().tableRowClickHint }} {{ t().tableLastAction }}: {{ tableLastAction() }}.</p>
+      </section>
     }
     @case ('table-apron') {
       <section class="workbench__section">
@@ -706,6 +734,27 @@
         </div>
       </section>
       <p class="workbench__hint">{{ t().kpiTrendCardHint }}</p>
+    }
+    @case ('avatar') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">size · xs · sm · md · lg · xl</h2>
+        <div class="workbench__row workbench__row--toggles">
+          @for (size of avatarSizes; track size) {
+            <afi-avatar name="María García" [size]="size" />
+          }
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">tone · default · brand · neutral · square</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-avatar name="Carmen Ortega" size="lg" />
+          <afi-avatar name="Richard Griner" size="lg" tone="brand" />
+          <afi-avatar name="Andrés Ortega" size="lg" [neutral]="true" />
+          <afi-avatar name="Grupo Inversor Delta" size="lg" [square]="true" />
+          <afi-avatar name="Sociedad Patrimonial" size="lg" tone="brand" [square]="true" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().avatarHint }}</p>
     }
   }
 </site-workbench-component-frame>

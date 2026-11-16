@@ -76,6 +76,12 @@ export interface FormsCopy {
   hintForms: string;
   hintPatterns: string;
   numberStepperHint: string;
+  fileChipHint: string;
+  calendarHint: string;
+  calendarKeyboardHint: string;
+  dateRangeHint: string;
+  dateRangeErrorsHint: string;
+  inputActiveHint: string;
 }
 
 const ES: FormsCopy = {
@@ -157,6 +163,12 @@ const ES: FormsCopy = {
   hintForms: 'Slider con valor, unidad y etiquetas de extremo; los tamaños siguen los tokens de control.',
   hintPatterns: 'Patrones Sarevi: composiciones de primitivas v2 (selectores afi-*, sin sufijo -v2).',
   numberStepperHint: 'Campo numérico con botones de más y menos; respeta mínimo, máximo y paso.',
+  fileChipHint: 'Un archivo adjunto con su tamaño; con «quitar» emite el evento y quien lo usa decide si lo borra.',
+  calendarHint: 'Un mes en cuadrícula. Muestra una fecha o un rango con banda y, con el cursor sobre otro día, una vista previa del rango. El componente avisa del día elegido y quien lo usa decide qué significa.',
+  calendarKeyboardHint: 'Teclado: flechas para moverse por días y semanas, Inicio y Fin para el principio y el final de la semana, Re Pág y Av Pág para cambiar de mes (con Mayús, de año).',
+  dateRangeHint: 'Dos campos de texto (dd/mm/aaaa, escritos o pegados) y un calendario con atajos. El campo que rellena el calendario se resalta mientras está abierto.',
+  dateRangeErrorsHint: 'Para ver los errores, escriba 31/02/2026 (formato), una fecha de «Hasta» anterior a «Desde» (orden) o una de 2027 (fuera de límites) y salga del campo.',
+  inputActiveHint: 'El estado activo da al campo el aro de foco y un halo suave aunque no tenga el foco: lo usa el rango de fechas mientras su calendario está abierto.',
 };
 
 const EN: FormsCopy = {
@@ -238,6 +250,12 @@ const EN: FormsCopy = {
   hintForms: 'Slider with value, unit and end labels; sizes follow the control tokens.',
   hintPatterns: 'Sarevi patterns: compositions of v2 primitives (afi-* selectors, no -v2 suffix).',
   numberStepperHint: 'Numeric field with plus and minus buttons; honours min, max and step.',
+  fileChipHint: 'An attached file with its size; with “remove” it emits the event and the caller decides whether to delete it.',
+  calendarHint: 'One month as a grid. It shows a date or a range with a band and, with the pointer over another day, a preview of the range. It reports the picked day and the caller decides what it means.',
+  calendarKeyboardHint: 'Keyboard: arrows move by day and week, Home and End go to the start and end of the week, Page Up and Page Down change month (with Shift, year).',
+  dateRangeHint: 'Two text fields (dd/mm/yyyy, typed or pasted) and a calendar with shortcuts. The field the calendar fills is highlighted while it is open.',
+  dateRangeErrorsHint: 'To see the errors, type 31/02/2026 (format), a “Hasta” before “Desde” (order) or a 2027 date (outside the limits) and leave the field.',
+  inputActiveHint: 'The active state gives the field the focus ring and a soft halo even without focus: the date range uses it while its calendar is open.',
 };
 
 export const FORMS_COPY: Record<Lang, FormsCopy & WorkbenchCommonCopy> = {

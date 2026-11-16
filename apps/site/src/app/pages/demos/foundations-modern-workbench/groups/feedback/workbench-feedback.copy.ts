@@ -51,6 +51,9 @@ export interface FeedbackCopy {
   tooltipHint: string;
   toastPlacementTitle: string;
   hintOverlays: string;
+  drawerSizesHint: string;
+  toastContainerHint: string;
+  calloutActionHint: string;
 }
 
 const ES: FeedbackCopy = {
@@ -106,6 +109,9 @@ const ES: FeedbackCopy = {
   tooltipHint: 'Pasa el ratón o enfoca con teclado. El bocadillo se saca a un portal: ningún contenedor con scroll lo recorta.',
   toastPlacementTitle: 'placement · bottom-end',
   hintOverlays: 'Popover, sticky bar y sheet bar: superficies ancladas al contenido. Cada una con todos sus estados.',
+  drawerSizesHint: 'Anchos: sm 360, md 400 (por defecto), wide 480 y lg 640.',
+  toastContainerHint: 'Con «container» el aviso se alinea con este recuadro en lugar de con la pantalla.',
+  calloutActionHint: 'La acción va a la derecha del aviso; el tono informativo es un aviso sin urgencia y el icono se puede quitar.',
 };
 
 const EN: FeedbackCopy = {
@@ -161,6 +167,9 @@ const EN: FeedbackCopy = {
   tooltipHint: 'Hover or focus with the keyboard. The bubble is portalled out, so no scroll container clips it.',
   toastPlacementTitle: 'placement · bottom-end',
   hintOverlays: 'Popover, sticky bar and sheet bar: surfaces anchored to content. Each shown in all its states.',
+  drawerSizesHint: 'Widths: sm 360, md 400 (default), wide 480 and lg 640.',
+  toastContainerHint: 'With “container” the notice lines up with this box instead of the screen.',
+  calloutActionHint: 'The action sits at the end of the callout; the info tone is a notice without urgency and the icon can be dropped.',
 };
 
 export const FEEDBACK_COPY: Record<Lang, FeedbackCopy & WorkbenchCommonCopy> = {

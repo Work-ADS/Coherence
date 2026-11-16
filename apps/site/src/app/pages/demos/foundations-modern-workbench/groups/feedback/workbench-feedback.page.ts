@@ -160,7 +160,7 @@ export class WorkbenchFeedbackPage {
   }
 
   // Drawer — one instance driven by the size buttons; last close reason echoed.
-  readonly drawerSizes: DrawerV2Size[] = ['sm', 'md', 'lg'];
+  readonly drawerSizes: DrawerV2Size[] = ['sm', 'md', 'wide', 'lg'];
 
   readonly drawerSize = signal<DrawerV2Size>('sm');
 
@@ -261,5 +261,20 @@ export class WorkbenchFeedbackPage {
 
   toggleToastEnd(): void {
     this.toastEndVisible.update((v) => !v);
+  }
+
+  // Toast — a custom action label and a toast held inside a container.
+  readonly toastCustomVisible = signal(false);
+  readonly toastContainerVisible = signal(false);
+  private extraToastTimers: ReturnType<typeof setTimeout>[] = [];
+
+  showToastCustom(): void {
+    this.toastCustomVisible.set(true);
+    this.extraToastTimers.push(setTimeout(() => this.toastCustomVisible.set(false), 5000));
+  }
+
+  showToastContainer(): void {
+    this.toastContainerVisible.set(true);
+    this.extraToastTimers.push(setTimeout(() => this.toastContainerVisible.set(false), 5000));
   }
 }

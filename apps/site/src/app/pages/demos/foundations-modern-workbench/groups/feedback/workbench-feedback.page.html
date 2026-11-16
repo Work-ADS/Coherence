@@ -152,6 +152,11 @@
           </afi-button-v2>
         </afi-drawer-v2>
       </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">size · sm 360 · md 400 (default) · wide 480 · lg 640</h2>
+        <p class="workbench__hint">{{ t().drawerSizesHint }}</p>
+      </section>
     }
     @case ('toast') {
       <section class="workbench__section">
@@ -189,6 +194,30 @@
         (undo)="hideToastDemo()"
         (dismissed)="hideToastDemo()"
       />
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">undoLabel · dismissLabel (the × always closes) · container</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="showToastCustom()">undoLabel="Recuperar"</afi-button-v2>
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="showToastContainer()">container</afi-button-v2>
+        </div>
+        <div id="workbench-toast-frame" class="workbench__toast-frame">{{ t().toastContainerHint }}</div>
+        <afi-toast-v2
+          message="Medida eliminada"
+          undoLabel="Recuperar"
+          dismissLabel="Cerrar"
+          [visible]="toastCustomVisible()"
+          (undo)="toastCustomVisible.set(false)"
+          (dismissed)="toastCustomVisible.set(false)"
+        />
+        <afi-toast-v2
+          message="Simulación guardada"
+          [showUndo]="false"
+          container="#workbench-toast-frame"
+          [visible]="toastContainerVisible()"
+          (dismissed)="toastContainerVisible.set(false)"
+        />
+      </section>
     }
     @case ('tooltip') {
       <section class="workbench__section">
@@ -243,6 +272,22 @@
           <afi-callout-v2 tone="error" title="No hemos podido calcularlo" icon="alert">Revise la superficie construida e inténtelo de nuevo.</afi-callout-v2>
           <afi-callout-v2>Sin título ni icono: solo texto de apoyo.</afi-callout-v2>
         </div>
+      </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">action · tone="info" · icon=false</h2>
+        <div class="workbench__grid">
+          <afi-callout-v2 tone="info" title="Hay una oferta nueva" icon="info">
+            Una instaladora de tu zona ha mejorado el presupuesto.
+            <afi-button-v2 slot="action" variant="ghost" tone="brand" size="sm">Ver oferta</afi-button-v2>
+          </afi-callout-v2>
+          <afi-callout-v2 tone="error" title="No se ha podido guardar" icon="alert">
+            Comprueba la conexión e inténtalo de nuevo.
+            <afi-button-v2 slot="action" variant="ghost" tone="destructive" size="sm">Reintentar</afi-button-v2>
+          </afi-callout-v2>
+          <afi-callout-v2 tone="info" [icon]="false">Sin icono: solo texto de apoyo con tono informativo.</afi-callout-v2>
+        </div>
+        <p class="workbench__hint">{{ t().calloutActionHint }}</p>
       </section>
     }
     @case ('accordion') {

@@ -275,6 +275,7 @@ files['index.scss'] = header('index.scss — foundations-modern entrypoint', `//
    "@import './semantic-spacing.scss';",
    "@import './semantic-typography.scss';",
    "@import './afi-theme.scss'; // hand-authored Afi theme: wins over everything above",
+   "@import './motion-exit.scss'; // hand-authored: closing fallback keyframes (afi-exit-pop/fade/slide)",
   ].join('\n') + '\n';
 
 // --- write ----------------------------------------------------------------------

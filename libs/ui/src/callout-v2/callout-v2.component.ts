@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
 
 import type { CalloutV2Icon, CalloutV2Tone } from './callout-v2.variants';
 
@@ -9,23 +9,30 @@ import type { CalloutV2Icon, CalloutV2Tone } from './callout-v2.variants';
  * condition, a caveat). `tone="error"` marks a blocking problem and announces
  * as `role="alert"`. Not for page-level alerts — use Toast or a field error.
  *
- * Icon: `info` (default) or `alert` (default for the error tone); decorative.
- * Content is projected; `title` renders the bold lead line.
+ * `tone="info"` is the blue note (`--info-*`). Icon: `info` (default) or `alert` (default
+ * for the error tone); decorative; `[icon]="false"` removes it. Content is projected;
+ * `title` renders the bold lead line. `[slot=action]` puts a link or ghost button at the
+ * end of the callout (it takes the callout's colour).
  */
 @Component({
   selector: 'afi-callout-v2',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
   templateUrl: './callout-v2.component.html',
   styleUrls: ['./callout-v2.component.scss'],
 })
 export class CalloutV2Component {
   readonly title = input<string | null>(null);
   readonly tone = input<CalloutV2Tone>('default');
-  readonly icon = input<CalloutV2Icon | null>(null);
+  /** `false` drops the icon. */
+  readonly icon = input<CalloutV2Icon | false | null>(null);
 
-  readonly iconName = computed<CalloutV2Icon>(() => this.icon() ?? (this.tone() === 'error' ? 'alert' : 'info'));
-  readonly classes = computed(() =>
-    this.tone() === 'error' ? 'afi-callout-v2 afi-callout-v2--error' : 'afi-callout-v2',
-  );
+  readonly showIcon = computed(() => this.icon() !== false);
+  readonly iconName = computed<CalloutV2Icon>(() => {
+    const icon = this.icon();
+    if (icon === 'info' || icon === 'alert') return icon;
+    return this.tone() === 'error' ? 'alert' : 'info';
+  });
+  readonly classes = computed(() => (this.tone() === 'default' ? 'afi-callout-v2' : `afi-callout-v2 afi-callout-v2--${this.tone()}`));
 }

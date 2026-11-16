@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
 import { AVATAR_GROUP } from './avatar.token';
-import type { AvatarSize } from './avatar.variants';
+import type { AvatarSize, AvatarTone } from './avatar.variants';
 
 /**
  * Avatar: a user photo or an initials fallback.
@@ -28,6 +28,11 @@ export class AvatarComponent {
   readonly square = input<boolean>(false);
   /** Grey fill instead of the action tint. */
   readonly neutral = input<boolean>(false);
+  /**
+   * `brand`: Afi navy fill with white initials, so the signed-in user stands out in the top
+   * bar. One per screen (the user), not for people in a list.
+   */
+  readonly tone = input<AvatarTone>('default');
 
   imgError = false;
 
@@ -49,6 +54,7 @@ export class AvatarComponent {
     const parts = ['avatar', `avatar--${this.resolvedSize()}`];
     if (this.square()) parts.push('avatar--square');
     if (this.neutral()) parts.push('avatar--neutral');
+    if (this.tone() === 'brand') parts.push('avatar--brand');
     if (this.group) {
       parts.push('avatar--grouped');
       if (this.group.indexOf(this) > 0) parts.push('avatar--stacked');

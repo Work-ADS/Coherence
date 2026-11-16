@@ -18,7 +18,7 @@ export interface CustomMeasure {
  * link and a Guardar button. Enter saves, Esc cancels (the hint shows on wide
  * screens with a keyboard). Validates on save: a name and a cost above 0.
  * `saved` carries `{ name, cost }`. Opens on the spring. Every text is an input
- * (usted by default). The first field takes focus when the form appears.
+ * (usted by default). `autoFocus` (off by default) puts the cursor in the name field when the form appears: set it when the user opened the form.
  */
 @Component({
   selector: 'afi-custom-measure-form',
@@ -39,6 +39,8 @@ export class CustomMeasureFormComponent {
   readonly cancelLabel = input<string>('Cancelar');
   readonly nameError = input<string>('Indique un nombre para la medida.');
   readonly costError = input<string>('Indique un coste mayor que 0.');
+  /** Focus the name field after the first render. Only for a form the user just opened. */
+  readonly autoFocus = input<boolean>(false);
   readonly hint = input<string | null>('Intro para guardar · Esc para cancelar');
 
   readonly saved = output<CustomMeasure>();
@@ -54,7 +56,9 @@ export class CustomMeasureFormComponent {
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef);
-    afterNextRender(() => host.nativeElement.querySelector('input')?.focus({ preventScroll: true }));
+    afterNextRender(() => {
+      if (this.autoFocus()) host.nativeElement.querySelector('input')?.focus({ preventScroll: true });
+    });
   }
 
   save(): void {

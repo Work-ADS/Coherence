@@ -57,7 +57,7 @@
     display: none;
   }
 
-  :is(.afi-tag-v2, .afi-badge-v2) {
+  :is(afi-tag-v2, afi-badge-v2) :is(.afi-tag-v2, .afi-badge-v2) {
     block-size: var(--height-component-xs);
   }
 }
@@ -88,7 +88,8 @@
   gap: var(--dimension-2);
   align-items: center;
 
-  .afi-link-v2 {
+  // Element + class: outranks the link's own encapsulated rule at any load order.
+  afi-link-v2 .afi-link-v2 {
     font-size: var(--type-body-small-size);
   }
 }

@@ -53,23 +53,23 @@
 }
 
 // Tables inside get the compact Sarevi spacing.
-.afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__th-label) {
+.afi-preview-panel.afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__th-label) {
   white-space: nowrap;
 }
 
-.afi-preview-panel :is(.afi-table-v2__th--end, .afi-table-v2__td--end) {
+.afi-preview-panel.afi-preview-panel :is(.afi-table-v2__th--end, .afi-table-v2__td--end) {
   width: 1%;
 }
 
-.afi-preview-panel .afi-table-v2__scroll {
+.afi-preview-panel.afi-preview-panel .afi-table-v2__scroll {
   overflow-y: hidden;
 }
 
-.afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__td) {
+.afi-preview-panel.afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__td) {
   padding-inline: var(--dimension-2-5);
 }
 
-.afi-preview-panel .afi-table-v2__td--end .afi-table-v2__cell-text {
+.afi-preview-panel.afi-preview-panel .afi-table-v2__td--end .afi-table-v2__cell-text {
   white-space: nowrap;
 }
 
@@ -78,15 +78,15 @@
     padding: var(--dimension-3);
   }
 
-  .afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__td) {
+  .afi-preview-panel.afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__td) {
     padding-inline: var(--dimension-1-5);
   }
 
-  .afi-preview-panel :is(.afi-table-v2__th-label, .afi-table-v2__cell-text) {
+  .afi-preview-panel.afi-preview-panel :is(.afi-table-v2__th-label, .afi-table-v2__cell-text) {
     font-size: var(--type-body-small-size);
   }
 
-  .afi-preview-panel .afi-table-v2__td--end .afi-table-v2__cell-text {
+  .afi-preview-panel.afi-preview-panel .afi-table-v2__td--end .afi-table-v2__cell-text {
     white-space: normal;
   }
 }

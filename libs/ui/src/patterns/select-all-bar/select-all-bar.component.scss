@@ -13,7 +13,7 @@
   margin: 0 0 var(--dimension-3);
 }
 
-.afi-select-all-bar .afi-checkbox-v2__label {
+.afi-select-all-bar afi-checkbox-v2 .afi-checkbox-v2__label {
   font-weight: 500;
   white-space: nowrap;
 }
@@ -43,7 +43,8 @@
     display: none;
   }
 
-  .afi-segmented-control-v2__segment {
+  // Element + class: outranks the primitive's own encapsulated rule at any load order.
+  afi-segmented-control-v2 .afi-segmented-control-v2__segment {
     block-size: var(--height-component-xs);
   }
 }

@@ -1,6 +1,6 @@
-@if (visible()) {
+@if (presence.mounted()) {
   <div class="afi-toast-v2__anchor afi-toast-v2__anchor--{{ placement() }}">
-    <div class="afi-toast-v2__pill" role="status" aria-live="polite">
+    <div #pill class="afi-toast-v2__pill" role="status" aria-live="polite">
       @if (showUndo()) {
         <button
           type="button"

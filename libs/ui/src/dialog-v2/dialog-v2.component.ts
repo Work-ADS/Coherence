@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, isDevMode, OnDestroy, output, viewChild } from '@angular/core';
 
+import { closeWithMotion, openWithMotion } from '../motion-v2';
 import { IconButtonV2Component } from '../icon-button-v2/icon-button-v2.component';
 import type { DialogV2CloseReason, DialogV2Size } from './dialog-v2.variants';
 
@@ -127,11 +128,14 @@ export class DialogV2Component implements OnDestroy {
       if (!dialog) return;
 
       if (isOpen && !dialog.open) {
+        void openWithMotion(dialog); // flush a finished exit that has not been cleaned up yet
         this.triggerElement = document.activeElement;
         dialog.showModal();
       } else if (!isOpen && dialog.open) {
-        this.suppressNativeClose = true;
-        dialog.close();
+        this.playExit();
+      } else if (isOpen && dialog.open) {
+        // Reopened while the exit was playing: reverse it from where it is.
+        void openWithMotion(dialog);
       }
     });
 
@@ -160,8 +164,10 @@ export class DialogV2Component implements OnDestroy {
    * `close` follow and report the reason there.
    */
   onCancel(event: Event): void {
-    if (!this.closeOnEsc()) {
-      event.preventDefault();
+    // Escape never closes the native dialog directly: the exit plays first.
+    event.preventDefault();
+    if (this.closeOnEsc()) {
+      this.close('esc');
     }
   }
 
@@ -175,6 +181,7 @@ export class DialogV2Component implements OnDestroy {
       return;
     }
     this.finishClose('esc');
+    this.returnFocus();
   }
 
   onBackdropClick(event: MouseEvent): void {
@@ -186,18 +193,36 @@ export class DialogV2Component implements OnDestroy {
     }
   }
 
-  /** Close via an explicit control (close button, backdrop). */
+  /** Close via an explicit control (close button, backdrop, Escape): the exit plays, then the dialog closes. */
   close(reason: DialogV2CloseReason): void {
-    const dialog = this.dialogEl().nativeElement;
-    if (dialog.open) {
-      this.suppressNativeClose = true;
-      dialog.close();
-    }
+    this.playExit(() => this.returnFocus());
     this.finishClose(reason);
   }
 
+  /**
+   * Plays the exit (`closeWithMotion`: `--mo-dur-exit` on `--mo-ease-exit`, the
+   * node ignores clicks while `data-state="closing"`), then closes the native
+   * dialog. Reduced motion: closes at once.
+   */
+  private playExit(after?: () => void): void {
+    const dialog = this.dialogEl().nativeElement;
+    if (!dialog.open) {
+      after?.();
+      return;
+    }
+    void closeWithMotion(dialog, {
+      kind: 'pop',
+      onDone: () => {
+        if (dialog.open) {
+          this.suppressNativeClose = true;
+          dialog.close();
+        }
+        after?.();
+      },
+    });
+  }
+
   private finishClose(reason: DialogV2CloseReason): void {
-    this.returnFocus();
     this.openChange.emit(false);
     this.closed.emit(reason);
   }

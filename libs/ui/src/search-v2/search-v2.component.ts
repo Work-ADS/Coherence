@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, HostL
 
 import { AFI_UI_COPY } from '../copy';
 
+import { presenceV2 } from '../motion-v2';
 import { MenuV2Component } from '../menu-v2/menu-v2.component';
 import { MenuItemV2Component } from '../menu-v2/menu-item-v2.component';
 
@@ -78,6 +79,7 @@ export class SearchV2Component implements OnInit {
   private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('inputEl');
   private readonly fieldRef = viewChild<ElementRef<HTMLElement>>('field');
   private readonly optionEls = viewChildren('optionEl', { read: ElementRef });
+  private readonly panelEl = viewChild('panel', { read: ElementRef });
 
   readonly inputId = `afi-search-v2-${nextId++}`;
   readonly labelId = `${this.inputId}-label`;
@@ -108,6 +110,9 @@ export class SearchV2Component implements OnInit {
     () => this.focused() && this.hasValue() && !this.hasSuggestions() && !this.disabled(),
   );
   readonly isOpen = computed(() => this.showSuggestions() || this.showEmpty());
+
+  /** Keeps the list mounted until its exit has played (`pop`, `--mo-dur-exit`). */
+  readonly presence = presenceV2(this.isOpen, () => this.panelEl(), { kind: 'pop' });
 
   readonly panelTop = computed(() => this.#coords()?.top ?? null);
   readonly panelLeft = computed(() => this.#coords()?.left ?? null);

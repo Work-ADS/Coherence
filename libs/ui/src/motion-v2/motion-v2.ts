@@ -12,7 +12,7 @@
  * runs outside a `[data-foundation="modern"]` scope, where no token exists.
  */
 
-export type CloseMotionKind = 'pop' | 'slide' | 'slide-left' | 'fade' | 'fold';
+export type CloseMotionKind = 'pop' | 'slide' | 'slide-left' | 'fade' | 'fold' | 'drop';
 
 export interface CloseWithMotionOptions {
   /** Exit style. Default: `slide`/`slide-left` for drawers, otherwise `pop`. */
@@ -36,6 +36,8 @@ interface CloseState {
   resolve: () => void;
   timer?: ReturnType<typeof setTimeout>;
   reversing?: boolean;
+  /** Removes the leftover exit state (animations, data attributes). */
+  clean?: () => void;
 }
 
 type MotionEl = HTMLElement & { __afiClose?: CloseState };
@@ -165,7 +167,15 @@ export function closeWithMotion(
           ? { opacity: 0, translate: `${-side}px 0`, scale: 'none', filter: 'none' }
           : kind === 'fade'
             ? { opacity: 0, translate: from.translate, scale: from.scale, filter: from.filter }
-            : popTo;
+            : kind === 'drop'
+              ? // Back to the toast's resting (hidden) pose: down, smaller, blurred.
+                {
+                  opacity: 0,
+                  translate: `0 ${px(tok('--dimension-7', '28px'))}px`,
+                  scale: '.92',
+                  filter: `blur(${blur * 3}px)`,
+                }
+              : popTo;
     kf = [from, to];
   }
   st.anims.push(target.animate(kf, timing));
@@ -210,10 +220,13 @@ export function closeWithMotion(
         delete node.__afiClose;
       }
     };
+    st.clean = clean;
     try {
       opts.onDone?.();
     } finally {
+      // After the node has updated; the timer is the fallback for a page whose frames are paused.
       requestAnimationFrame(() => requestAnimationFrame(clean));
+      setTimeout(clean, 120);
     }
     st.resolve();
   };
@@ -229,7 +242,12 @@ export function closeWithMotion(
 export function openWithMotion(el: HTMLElement | null | undefined): Promise<void> {
   const node = el as MotionEl | null | undefined;
   const st = node?.__afiClose;
-  if (!node || !st || st.done) return Promise.resolve();
+  if (!node || !st) return Promise.resolve();
+  if (st.done) {
+    // The exit already finished but its cleanup has not run yet: flush it so a reopened node is not left invisible.
+    st.clean?.();
+    return Promise.resolve();
+  }
   clearTimeout(st.timer);
   st.reversing = true;
   return new Promise<void>((res) => {

@@ -52,8 +52,9 @@
   }
 </div>
 
-@if (isOpen()) {
+@if (presence.mounted()) {
   <afi-menu-v2
+    #panel
     [id]="listboxId"
     class="afi-search-v2__panel"
     [role]="'listbox'"

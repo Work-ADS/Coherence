@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild } from '@angular/core';
 
 import { KbdComponent } from '../kbd';
+import { presenceV2 } from '../motion-v2';
 import type { ToastV2Placement } from './toast-v2.variants';
 
 /**
@@ -40,6 +41,15 @@ export class ToastV2Component {
   readonly placement = input<ToastV2Placement>('bottom-center');
   /** Overrides the dismiss control's accessible name. */
   readonly dismissLabel = input<string>('Cerrar aviso');
+
+  private readonly pill = viewChild('pill', { read: ElementRef });
+
+  /**
+   * Keeps the pill mounted until it has left: it drops back to its resting pose
+   * (down, smaller, blurred) on `--mo-dur-exit`. Showing it again mid-exit
+   * reverses the exit.
+   */
+  readonly presence = presenceV2(this.visible, () => this.pill(), { kind: 'drop' });
 
   readonly undo = output<void>();
   readonly dismissed = output<void>();

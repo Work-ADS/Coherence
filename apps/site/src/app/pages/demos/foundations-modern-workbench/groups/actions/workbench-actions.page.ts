@@ -19,6 +19,11 @@ import type {
   IconButtonV2Variant,
 } from '@coherence/ui';
 
+import { CopyCodeV2Component } from '@coherence/ui/copy-code-v2';
+import { OrbButtonV2Component } from '@coherence/ui/orb-button-v2';
+import { RippleButtonV2Component } from '@coherence/ui/ripple-button-v2';
+import { SlideButtonV2Component } from '@coherence/ui/slide-button-v2';
+
 import { LanguageService } from '../../../../../services/language.service';
 import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
 import { injectWorkbenchSlug } from '../../workbench.catalog';
@@ -37,6 +42,10 @@ import { ACTIONS_COPY } from './workbench-actions.copy';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CopyCodeV2Component,
+    OrbButtonV2Component,
+    RippleButtonV2Component,
+    SlideButtonV2Component,
     WorkbenchComponentFrameComponent,
     ButtonV2Component,
     IconButtonV2Component,
@@ -81,4 +90,6 @@ export class WorkbenchActionsPage {
     this.simulating.set(true);
     setTimeout(() => this.simulating.set(false), 2000);
   }
+
+
 }

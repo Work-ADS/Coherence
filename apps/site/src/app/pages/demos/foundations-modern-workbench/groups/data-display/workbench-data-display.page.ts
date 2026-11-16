@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  viewChild,
   signal,
 } from '@angular/core';
 
@@ -42,6 +43,16 @@ import type {
   TableV2SortState,
 } from '@coherence/ui';
 
+import { EnergyLabelV2Component } from '@coherence/ui/energy-label-v2';
+import type { EnergyLabelV2Size } from '@coherence/ui/energy-label-v2';
+import { EnergyScaleV2Component } from '@coherence/ui/energy-scale-v2';
+import { KpiTrendCardV2Component } from '@coherence/ui/kpi-trend-card-v2';
+import type { KpiTrendCardV2Point } from '@coherence/ui/kpi-trend-card-v2';
+import { MediaCardV2Component } from '@coherence/ui/media-card-v2';
+import { MeterCardV2Component } from '@coherence/ui/meter-card-v2';
+import { PropertyModelComponent } from '@coherence/ui/patterns';
+import { TrendCardV2Component } from '@coherence/ui/trend-card-v2';
+
 import { LanguageService } from '../../../../../services/language.service';
 import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
 import { injectWorkbenchSlug } from '../../workbench.catalog';
@@ -60,6 +71,13 @@ import { DATA_DISPLAY_COPY } from './workbench-data-display.copy';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    EnergyLabelV2Component,
+    EnergyScaleV2Component,
+    KpiTrendCardV2Component,
+    MediaCardV2Component,
+    MeterCardV2Component,
+    PropertyModelComponent,
+    TrendCardV2Component,
     WorkbenchComponentFrameComponent,
     AnimatedNumberV2Component,
     BadgeV2Component,
@@ -472,4 +490,24 @@ export class WorkbenchDataDisplayPage {
         trailing: String(row['total']),
       }));
   });
+
+  // Energy scale and label.
+  readonly grades = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+  readonly labelSizes: EnergyLabelV2Size[] = ['xs', 'inline', 'cell', 'sm', 'md', 'lg'];
+  readonly pickedGrade = signal('C');
+  readonly scaleShown = signal(true);
+  private readonly leavingScale = viewChild(EnergyScaleV2Component);
+
+  /** Plays the scale's exit, then puts it back so the demo can run again. */
+  async leaveScale(): Promise<void> {
+    await this.leavingScale()?.leave();
+    this.scaleShown.set(false);
+    setTimeout(() => this.scaleShown.set(true), 600);
+  }
+
+  // Trend and KPI cards — twelve months of sample data.
+  readonly trendUp = [3, 4, 4, 6, 7, 7, 9, 12, 14, 15, 17, 19];
+  readonly trendDown = [19, 18, 18, 16, 15, 13, 12, 11, 9, 8, 7, 6];
+  readonly trendFlat = [9, 10, 9, 10, 9, 9, 10, 9, 10, 9, 10, 9];
+  readonly kpiPoint: KpiTrendCardV2Point = { index: 8, label: 'Septiembre', date: '2026' };
 }

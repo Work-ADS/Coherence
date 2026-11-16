@@ -104,6 +104,12 @@ export interface DataDisplayCopy {
   chartLineTitle: string;
   chartDumbbellTitle: string;
   hintMeters: string;
+  energyScaleHint: string;
+  energyLabelHint: string;
+  mediaCardHint: string;
+  meterCardHint: string;
+  trendCardHint: string;
+  kpiTrendCardHint: string;
 }
 
 const ES: DataDisplayCopy = {
@@ -224,6 +230,12 @@ const ES: DataDisplayCopy = {
   chartLineTitle: 'Línea · evolución del ahorro acumulado',
   chartDumbbellTitle: 'Mancuerna · consumo antes y después',
   hintMeters: 'Medidores: todos comparten la escala y los tokens de acción; before/after solo cambia el tono.',
+  energyScaleHint: 'Escala desde la letra actual hasta la de destino tras la reforma.',
+  energyLabelHint: 'Etiqueta energética de la A a la G, en seis tamaños.',
+  mediaCardHint: 'Tarjeta con imagen, título y una acción, vertical u horizontal.',
+  meterCardHint: 'Tarjeta de indicador con cifra, variación y barra de progreso.',
+  trendCardHint: 'Tarjeta de tendencia con cifra y minigráfico.',
+  kpiTrendCardHint: 'Tarjeta de KPI con variación y minigráfico.',
 };
 
 const EN: DataDisplayCopy = {
@@ -344,6 +356,12 @@ const EN: DataDisplayCopy = {
   chartLineTitle: 'Line · cumulative savings',
   chartDumbbellTitle: 'Dumbbell · consumption before and after',
   hintMeters: 'Meters share one scale and the action tokens; before/after only changes the tone.',
+  energyScaleHint: 'Scale from the current grade to the target grade after the renovation.',
+  energyLabelHint: 'Energy label from A to G, in six sizes.',
+  mediaCardHint: 'Card with an image, a title and an action, vertical or horizontal.',
+  meterCardHint: 'Indicator card with a figure, a change and a progress bar.',
+  trendCardHint: 'Trend card with a figure and a sparkline.',
+  kpiTrendCardHint: 'KPI card with a change and a sparkline.',
 };
 
 export const DATA_DISPLAY_COPY: Record<Lang, DataDisplayCopy & WorkbenchCommonCopy> = {

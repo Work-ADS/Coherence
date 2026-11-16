@@ -36,9 +36,7 @@
       <section class="workbench__section">
         <h2 class="workbench__section-title">afi-resumen-hero + 2 × afi-comparison-card</h2>
         <afi-results-row>
-          <afi-resumen-hero value="1.240" foot="Con las medidas elegidas, frente a su consumo actual.">
-            <span slot="grade">B</span>
-          </afi-resumen-hero>
+          <afi-resumen-hero value="1.240" foot="Con las medidas elegidas, frente a su consumo actual." from="E" to="B" />
           <afi-comparison-card title="Consumo de energía" value="−60 %" caption="kWh por m² y año" [before]="meterBefore" [after]="meterAfter" />
           <afi-comparison-card title="Emisiones" value="−58 %" caption="kg de CO₂ por m² y año" [before]="{ label: 'Antes', value: '41', unit: 'kg', amount: 41 }" [after]="{ label: 'Después', value: '17', unit: 'kg', amount: 17 }" />
         </afi-results-row>

@@ -299,5 +299,25 @@
         </div>
       </section>
     }
+    @case ('number-stepper') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">value · unit · min · max · step</h2>
+        <div class="workbench__row workbench__row--inputs">
+          <afi-number-stepper-v2 label="Plazo de la financiación" unit="años" [min]="1" [max]="25" [(value)]="stepperTerm" hint="Entre 1 y 25 años." />
+          <afi-number-stepper-v2 label="Superficie" unit="m²" [min]="0" [step]="5" [(value)]="stepperSurface" />
+          <afi-number-stepper-v2 label="Viviendas" [min]="1" [max]="12" [(value)]="stepperDwellings" [required]="true" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">error · disabled · readonly · empty</h2>
+        <div class="workbench__row workbench__row--inputs">
+          <afi-number-stepper-v2 label="Plantas" [min]="1" [max]="10" [value]="0" error="Indique al menos una planta." />
+          <afi-number-stepper-v2 label="Año de construcción" [value]="1978" [disabled]="true" />
+          <afi-number-stepper-v2 label="Orientación (grados)" [value]="180" [readonly]="true" />
+          <afi-number-stepper-v2 label="Sin valor" [(value)]="stepperEmpty" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().numberStepperHint }}</p>
+    }
   }
 </site-workbench-component-frame>

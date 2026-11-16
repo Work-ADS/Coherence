@@ -46,6 +46,12 @@ export interface NavigationCopy {
   navLab: string;
   navDemos: string;
   /** Asset classes the breakdown needs beyond the ones Tag and Chip already name. */
+  stepperHint: string;
+  stepProgressHint: string;
+  stepperBarHint: string;
+  actionBarHint: string;
+  appHeaderHint: string;
+  shellBarHint: string;
 }
 
 const ES: NavigationCopy = {
@@ -93,6 +99,12 @@ const ES: NavigationCopy = {
   navDesignAtAfi: 'Diseño en Afi',
   navLab: 'Workbench',
   navDemos: 'Demos',
+  stepperHint: 'Indicador de pasos: al avanzar, el conector se rellena y el número se transforma en check.',
+  stepProgressHint: 'Barra de progreso compacta para móvil: aparece cuando el stepper completo sale de la pantalla.',
+  stepperBarHint: 'Barra pegajosa que toma cristal translúcido al desplazar el contenido; desplace el marco para verla.',
+  actionBarHint: 'Barra de acciones fijada abajo: resumen en móvil y píldora flotante en escritorio.',
+  appHeaderHint: 'Cabecera de la aplicación con marca, zona central y código de referencia.',
+  shellBarHint: 'Barra superior del contenedor del producto; toma cristal cuando la página se desplaza (en el marco se queda lisa).',
 };
 
 const EN: NavigationCopy = {
@@ -140,6 +152,12 @@ const EN: NavigationCopy = {
   navDesignAtAfi: 'Design at Afi',
   navLab: 'Lab',
   navDemos: 'Demos',
+  stepperHint: 'Step indicator: on advance the connector fills and the number turns into a check.',
+  stepProgressHint: 'Compact phone progress bar: it appears once the full stepper scrolls away.',
+  stepperBarHint: 'Sticky bar that turns to translucent glass as content scrolls under it; scroll the frame to see it.',
+  actionBarHint: 'Bottom-pinned action bar: a summary on phones, a floating pill on desktop.',
+  appHeaderHint: 'App header with brand, centre slot and reference code.',
+  shellBarHint: 'Top bar of the product shell; turns to glass as the page scrolls (it stays plain inside the frame).',
 };
 
 export const NAVIGATION_COPY: Record<Lang, NavigationCopy & WorkbenchCommonCopy> = {

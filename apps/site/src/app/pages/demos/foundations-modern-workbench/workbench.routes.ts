@@ -16,6 +16,7 @@ const GROUP_PAGES: Record<string, () => Promise<Type<unknown>>> = {
     import('./groups/data-display/workbench-data-display.page').then(
       (m) => m.WorkbenchDataDisplayPage,
     ),
+  motion: () => import('./groups/motion/workbench-motion.page').then((m) => m.WorkbenchMotionPage),
   patterns: () =>
     import('./groups/patterns/workbench-patterns.page').then((m) => m.WorkbenchPatternsPage),
 };

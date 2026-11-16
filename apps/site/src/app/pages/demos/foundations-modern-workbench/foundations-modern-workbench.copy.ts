@@ -67,6 +67,11 @@ export interface WorkbenchCommonCopy {
   archived: string;
   radiiHint: string;
   hintContent: string;
+  demoReplay: string;
+  demoToggle: string;
+  demoAdvance: string;
+  demoReset: string;
+  demoLeave: string;
 }
 
 const SHELL_ES: WorkbenchShellCopy = {
@@ -134,6 +139,11 @@ const COMMON_ES: WorkbenchCommonCopy = {
   archived: 'Archivado',
   radiiHint: 'Radio según la altura: xs 8, sm 10, md y lg 12 (tokens de radio del control). Mismo criterio en Button, Input y Select.',
   hintContent: 'Contenido de apoyo de las simulaciones: avisos, desplegables, enlaces y listas de resumen.',
+  demoReplay: 'Repetir',
+  demoToggle: 'Mostrar u ocultar',
+  demoAdvance: 'Avanzar un paso',
+  demoReset: 'Reiniciar',
+  demoLeave: 'Salir',
 };
 
 const COMMON_EN: WorkbenchCommonCopy = {
@@ -157,6 +167,11 @@ const COMMON_EN: WorkbenchCommonCopy = {
   archived: 'Archived',
   radiiHint: 'Radius follows height: xs 8, sm 10, md and lg 12 (control radius tokens). Same rule across Button, Input and Select.',
   hintContent: 'Supporting content for the simulations: callouts, accordions, links and summary lists.',
+  demoReplay: 'Replay',
+  demoToggle: 'Show or hide',
+  demoAdvance: 'Advance a step',
+  demoReset: 'Reset',
+  demoLeave: 'Leave',
 };
 
 export const WORKBENCH_SHELL_COPY: Record<Lang, WorkbenchShellCopy> = { es: SHELL_ES, en: SHELL_EN };

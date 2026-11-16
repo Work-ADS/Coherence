@@ -31,6 +31,16 @@ import type {
 } from '@coherence/ui';
 
 import { PlannerNavbarV2Component } from '../../../shared/planner-navbar-v2.component';
+import { ActionBarV2Component } from '@coherence/ui/action-bar-v2';
+import { AppHeaderV2Component } from '@coherence/ui/app-header-v2';
+import { CopyCodeV2Component } from '@coherence/ui/copy-code-v2';
+import { ShellBarV2Component } from '@coherence/ui/shell-bar-v2';
+import { StepProgressV2Component } from '@coherence/ui/step-progress-v2';
+import { StepperComponent } from '@coherence/ui/stepper';
+import type { StepperItem } from '@coherence/ui/stepper';
+import { StepperBarV2Component } from '@coherence/ui/stepper-bar-v2';
+import type { ActionBarV2Summary } from '@coherence/ui/action-bar-v2';
+
 import { LanguageService } from '../../../../../services/language.service';
 import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
 import { injectWorkbenchSlug } from '../../workbench.catalog';
@@ -49,6 +59,13 @@ import { NAVIGATION_COPY } from './workbench-navigation.copy';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ActionBarV2Component,
+    AppHeaderV2Component,
+    CopyCodeV2Component,
+    ShellBarV2Component,
+    StepProgressV2Component,
+    StepperComponent,
+    StepperBarV2Component,
     WorkbenchComponentFrameComponent,
     LogoComponent,
     MenuDividerV2Component,
@@ -144,4 +161,58 @@ export class WorkbenchNavigationPage {
 
   /** Safe accessor for the active panel's copy (dodges noUncheckedIndexedAccess). */
   readonly activeTabPanel = computed(() => this.tabPanels()[this.tabsActive()] ?? '');
+
+  // Stepper — the advance button moves `current` up, which plays the connector fill and the number-to-check blur.
+  readonly stepperSteps: StepperItem[] = [
+    { label: 'Inmueble', sub: 'Dirección y tipo' },
+    { label: 'Medidas', sub: 'Qué mejorar' },
+    { label: 'Financiación', sub: 'Plazo y cuota' },
+    { label: 'Informe', sub: 'Resultado' },
+  ];
+  /** The same steps without their second line, for the narrow middle slot of a header. */
+  readonly stepperShort: StepperItem[] = this.stepperSteps.map(({ label }) => ({ label }));
+  readonly stepperCurrent = signal(2);
+
+  advanceStepper(): void {
+    this.stepperCurrent.update((n) => Math.min(n + 1, this.stepperSteps.length));
+  }
+
+  resetStepper(): void {
+    this.stepperCurrent.set(1);
+  }
+
+  // Step progress, stepper bar, action bar and app header — sticky bars shown in a tall scroll frame.
+  readonly progressVisible = signal(true);
+  readonly progressStep = signal(2);
+  readonly barStuck = signal(true);
+  readonly barCompact = signal(false);
+  readonly headerStuck = signal(true);
+  readonly actionEmpty = signal(false);
+
+  advanceProgress(): void {
+    this.progressStep.update((n) => (n >= 4 ? 1 : n + 1));
+  }
+
+  readonly actionSummary: ActionBarV2Summary = {
+    label: 'Ahorro anual',
+    value: '1.240 €',
+    note: '3 medidas seleccionadas',
+    emptyNote: 'Elija al menos una medida',
+  };
+
+  /** Long enough content for the frame to scroll under the bar. */
+  readonly fillerLines: string[] = [
+    'Aislamiento de fachada: reduce la demanda de calefacción un 28 %.',
+    'Ventanas de doble acristalamiento: menos pérdidas y menos ruido.',
+    'Aerotermia: sustituye la caldera de gas por una bomba de calor.',
+    'Placas solares: cubren buena parte del consumo de las zonas comunes.',
+    'Cubierta: aislamiento térmico con panel sándwich.',
+    'Suelo radiante: mejora el confort con temperaturas de impulsión bajas.',
+    'Ventilación mecánica: renueva el aire sin perder calor.',
+    'Sombreamiento: toldos y lamas que reducen la demanda de refrigeración.',
+    'Iluminación LED: menor consumo en portales y garajes.',
+    'Ascensor eficiente: recupera energía al frenar.',
+    'Monitorización: seguimiento del consumo real mes a mes.',
+    'Mantenimiento: revisión anual incluida en la oferta.',
+  ];
 }

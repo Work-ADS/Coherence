@@ -565,5 +565,147 @@
         </div>
       </section>
     }
+    @case ('energy-scale') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">from · to · labels</h2>
+        <div class="workbench__stack">
+          <afi-energy-scale-v2 from="E" to="B" fromLabel="Ahora" toLabel="Tras la reforma" />
+          <afi-energy-scale-v2 from="G" to="C" fromLabel="Hoy" toLabel="Con la mitad de las medidas" />
+          <afi-energy-scale-v2 from="D" to="A" [fromLabel]="null" [toLabel]="null" label="De D a A" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">fill · inverse · still</h2>
+        <div class="workbench__stack">
+          <afi-energy-scale-v2 from="E" to="B" [fill]="true" />
+          <div class="workbench__figure-surface">
+            <afi-energy-scale-v2 from="E" to="B" [inverse]="true" />
+          </div>
+          <afi-energy-scale-v2 from="E" to="B" [still]="true" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">energyScaleLeave · the letters pop and blur away</h2>
+        <div class="workbench__row workbench__row--toggles">
+          @if (scaleShown()) {
+            <afi-energy-scale-v2 from="E" to="B" />
+          }
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="leaveScale()">{{ t().demoLeave }}</afi-button-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().energyScaleHint }}</p>
+    }
+    @case ('energy-label') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">grade · A to G × size</h2>
+        <div class="workbench__stack">
+          @for (size of labelSizes; track size) {
+            <div class="workbench__row workbench__row--toggles">
+              <span class="workbench__cell-label">size="{{ size }}"</span>
+              @for (grade of grades; track grade) {
+                <afi-energy-label-v2 [grade]="grade" [size]="size" />
+              }
+            </div>
+          }
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">muted · dim · checked · picked</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-energy-label-v2 grade="C" size="lg" [muted]="true" />
+          <afi-energy-label-v2 grade="C" size="lg" [dim]="true" />
+          @for (grade of grades; track grade) {
+            <afi-energy-label-v2 [grade]="grade" size="lg" [checked]="pickedGrade() === grade" (picked)="pickedGrade.set($event)" />
+          }
+        </div>
+        <p class="workbench__cell-label">picked = {{ pickedGrade() }}</p>
+      </section>
+      <p class="workbench__hint">{{ t().energyLabelHint }}</p>
+    }
+    @case ('media-card') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">layout · vertical · horizontal</h2>
+        <div class="workbench__grid">
+          <afi-media-card-v2 title="Edificio de viviendas" subtitle="Comunidad de propietarios" caption="Hasta 40 % de subvención" action="Simular">
+            <afi-property-model slot="media" type="edificio" />
+          </afi-media-card-v2>
+          <afi-media-card-v2 layout="horizontal" title="Vivienda unifamiliar" subtitle="Un solo propietario" caption="Desde 4.200 €" action="Simular">
+            <afi-property-model slot="media" type="vivienda" />
+          </afi-media-card-v2>
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">actionStyle · pill · ghost × tag · button · a × spring</h2>
+        <div class="workbench__grid">
+          <afi-media-card-v2 title="Acción en píldora" action="Empezar" actionStyle="pill">
+            <afi-property-model slot="media" type="vivienda" />
+          </afi-media-card-v2>
+          <afi-media-card-v2 title="Acción discreta" action="Empezar" actionStyle="ghost">
+            <afi-property-model slot="media" type="vivienda" />
+          </afi-media-card-v2>
+          <afi-media-card-v2 title="Como enlace" action="Ver ficha" tag="a" href="#workbench">
+            <afi-property-model slot="media" type="edificio" />
+          </afi-media-card-v2>
+          <afi-media-card-v2 title="Con resorte" action="Empezar" [spring]="true">
+            <afi-property-model slot="media" type="edificio" />
+          </afi-media-card-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().mediaCardHint }}</p>
+    }
+    @case ('meter-card') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">value · unit · delta · deltaTone · percent</h2>
+        <div class="workbench__grid">
+          <afi-meter-card-v2 title="Consumo de energía" value="74" unit="kWh/m²" delta="−60 %" deltaLabel="frente a hoy" deltaTone="good" [percent]="40" />
+          <afi-meter-card-v2 title="Coste de la obra" value="25.550" unit="€" delta="+8 %" deltaLabel="sobre lo previsto" deltaTone="bad" [percent]="82" />
+          <afi-meter-card-v2 title="Subvención conseguida" value="9.800" unit="€" [percent]="100" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">ticks · info · menu · summary · summaryInteractive</h2>
+        <div class="workbench__grid">
+          <afi-meter-card-v2 title="Medidas elegidas" value="3" unit="de 7" [percent]="43" [ticks]="7" />
+          <afi-meter-card-v2 title="Emisiones" value="17" unit="kg CO₂/m²" info="Cómo se calcula" [menu]="true" [percent]="30" summary="Antes 41 kg" />
+          <afi-meter-card-v2 title="Ahorro anual" value="1.240" unit="€" [percent]="62" summary="Ver desglose" [summaryInteractive]="true" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().meterCardHint }}</p>
+    }
+    @case ('trend-card') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">trend · up · down · flat</h2>
+        <div class="workbench__grid">
+          <afi-trend-card-v2 title="Ahorro acumulado" period="Últimos 12 meses" label="Total" value="10.000" unit="€" trend="up" [series]="trendUp" chartLabel="Ahorro acumulado por mes" />
+          <afi-trend-card-v2 title="Consumo de gas" period="Últimos 12 meses" label="Media mensual" value="212" unit="kWh" trend="down" [series]="trendDown" chartLabel="Consumo de gas por mes" />
+          <afi-trend-card-v2 title="Factura de luz" period="Últimos 12 meses" label="Media mensual" value="94" unit="€" trend="flat" [series]="trendFlat" chartLabel="Factura de luz por mes" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">highlightIndex · periodInteractive · footer · action</h2>
+        <div class="workbench__grid">
+          <afi-trend-card-v2 title="Ahorro acumulado" period="Año 2026" [periodInteractive]="true" value="10.000" unit="€" trend="up" [series]="trendUp" [highlightIndex]="8" footer="Septiembre fue el mejor mes." [action]="true" actionLabel="Ver detalle" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().trendCardHint }}</p>
+    }
+    @case ('kpi-trend-card') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">tone · good · bad × direction · up · down</h2>
+        <div class="workbench__grid">
+          <afi-kpi-trend-card-v2 title="Ahorro anual" value="1.240" unit="€" delta="+12 %" direction="up" tone="good" period="Este año" [series]="trendUp" chartLabel="Ahorro anual" />
+          <afi-kpi-trend-card-v2 title="Consumo de gas" value="212" unit="kWh" delta="−18 %" direction="down" tone="good" period="Este año" [series]="trendDown" chartLabel="Consumo de gas" />
+          <afi-kpi-trend-card-v2 title="Coste de la obra" value="25.550" unit="€" delta="+8 %" direction="up" tone="bad" period="Este año" [series]="trendUp" chartLabel="Coste de la obra" />
+          <afi-kpi-trend-card-v2 title="Ocupación" value="86" unit="%" delta="−4 %" direction="down" tone="bad" period="Este año" [series]="trendDown" chartLabel="Ocupación" />
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">periodInteractive · sub · point</h2>
+        <div class="workbench__grid">
+          <afi-kpi-trend-card-v2 title="Ahorro anual" value="1.240" unit="€" tone="good" period="Este año" [periodInteractive]="true" sub="Frente a 1.106 € el año pasado" [series]="trendUp" [point]="kpiPoint" chartLabel="Ahorro anual" />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().kpiTrendCardHint }}</p>
+    }
   }
 </site-workbench-component-frame>

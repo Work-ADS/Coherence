@@ -30,6 +30,8 @@ import type {
   SelectV2Size,
 } from '@coherence/ui';
 
+import { NumberStepperV2Component } from '@coherence/ui/number-stepper-v2';
+
 import { LanguageService } from '../../../../../services/language.service';
 import { WorkbenchComponentFrameComponent } from '../../workbench-component-frame/workbench-component-frame.component';
 import { injectWorkbenchSlug } from '../../workbench.catalog';
@@ -48,6 +50,7 @@ import { FORMS_COPY } from './workbench-forms.copy';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    NumberStepperV2Component,
     WorkbenchComponentFrameComponent,
     CheckboxV2Component,
     ChoiceCardComponent,
@@ -160,4 +163,10 @@ export class WorkbenchFormsPage {
   onMeasureAction(name: string): void {
     this.lastMeasure.set(name);
   }
+
+  // Number stepper — each sample holds its own value so the buttons really count.
+  readonly stepperTerm = signal<number | null>(15);
+  readonly stepperSurface = signal<number | null>(120);
+  readonly stepperDwellings = signal<number | null>(4);
+  readonly stepperEmpty = signal<number | null>(null);
 }

@@ -1,0 +1,234 @@
+<site-workbench-component-frame group="motion" [slug]="slug()">
+  @switch (slug()) {
+    @case ('tokens') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">--mo-dur-* · --mo-ease-*</h2>
+        <div class="workbench-motion__table-wrap">
+          <table class="workbench-motion__table">
+            <caption class="workbench-motion__sr">{{ t().tokensCaption }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ t().colToken }}</th>
+                <th scope="col">{{ t().colDuration }}</th>
+                <th scope="col">{{ t().colEasing }}</th>
+                <th scope="col">{{ t().colPreview }}</th>
+                <th scope="col">{{ t().colUse }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of tokenRows(); track row.key) {
+                <tr>
+                  <th scope="row" class="workbench-motion__token"><code>--mo-{{ row.key }}</code></th>
+                  <td class="workbench-motion__value">{{ row.durValue }}</td>
+                  <td class="workbench-motion__value">{{ row.easeValue }}</td>
+                  <td>
+                    <div class="workbench-motion__preview">
+                      @for (run of [run(row.key)]; track run) {
+                        <span class="workbench-motion__track" aria-hidden="true">
+                          <span
+                            class="workbench-motion__dot"
+                            [class.workbench-motion__dot--spin]="row.kind === 'spin'"
+                            [style.--wb-dur]="'var(' + row.dur + ')'"
+                            [style.--wb-ease]="row.easeVar"
+                          ></span>
+                        </span>
+                      }
+                      <afi-button-v2 variant="ghost" size="xs" (clicked)="replayToken(row.key)">{{ t().demoReplay }}</afi-button-v2>
+                    </div>
+                  </td>
+                  <td class="workbench-motion__use">{{ t()[row.use] }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().tokensHint }}</p>
+    }
+    @case ('controls') {
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoButtonTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoButtonText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-button-v2 variant="primary">Continuar</afi-button-v2>
+          <afi-button-v2 variant="secondary">Volver</afi-button-v2>
+          <afi-button-v2 variant="ghost">Más tarde</afi-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoSelectionTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoSelectionText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-checkbox-v2 label="Medida seleccionada" [(checked)]="selectionOn" />
+          <afi-toggle-v2 label="Avisos por correo" [(checked)]="selectionOn" />
+          <afi-radio-group-v2 legend="Perfil" [(value)]="radioValue">
+            <afi-radio-v2 value="a" label="Prudente" />
+            <afi-radio-v2 value="b" label="Equilibrado" />
+          </afi-radio-group-v2>
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="replaySelection()">{{ t().demoReplay }}</afi-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoCopyTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoCopyText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-copy-code-v2 code="b8TpBXx3" />
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoNumberTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoNumberText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <span class="workbench-motion__figure"><afi-animated-number-v2 [value]="numberValue()" suffix=" €" /></span>
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="replayNumber()">{{ t().demoReplay }}</afi-button-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().controlsHint }}</p>
+    }
+    @case ('overlays') {
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoAccordionTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoAccordionText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <div class="workbench-motion__fill">
+            <afi-accordion-v2 summary="¿Cómo se calcula el ahorro?" [(open)]="accordionOpen">Comparamos la demanda energética antes y después de las mejoras con la tarifa vigente.</afi-accordion-v2>
+          </div>
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="accordionOpen.set(!accordionOpen())">{{ t().demoReplay }}</afi-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoDialogTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoDialogText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="dialogOpen.set(true)">{{ t().openLabel }}</afi-button-v2>
+          <afi-dialog-v2 [open]="dialogOpen()" size="sm" [title]="t().dialogTitle" (openChange)="dialogOpen.set($event)" (closed)="dialogOpen.set(false)">
+            <p class="workbench-motion__text">{{ t().dialogBody }}</p>
+            <afi-button-v2 slot="footer" variant="primary" size="sm" (clicked)="dialogOpen.set(false)">{{ t().confirm }}</afi-button-v2>
+          </afi-dialog-v2>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoDrawerTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoDrawerText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="drawerOpen.set(true)">{{ t().openLabel }}</afi-button-v2>
+          <afi-drawer-v2 [open]="drawerOpen()" size="sm" [title]="t().drawerTitle" (openChange)="drawerOpen.set($event)" (closed)="drawerOpen.set(false)">
+            <p class="workbench-motion__text">{{ t().drawerBody }}</p>
+            <afi-button-v2 slot="footer" variant="primary" size="sm" (clicked)="drawerOpen.set(false)">{{ t().confirm }}</afi-button-v2>
+          </afi-drawer-v2>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoSelectTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoSelectText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-select-v2 class="workbench__input" label="Tipo de sociedad" [options]="selectOptions" />
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoMenuTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoMenuText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-budget-menu [options]="budgetOptions" />
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoToastTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoToastText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="showToast()">{{ t().showLabel }}</afi-button-v2>
+          <afi-toast-v2 [message]="t().toastMessage" [visible]="toastVisible()" [showUndo]="false" (dismissed)="hideToast()" />
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoTooltipTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoTooltipText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-tooltip [text]="t().tooltipText">
+            <afi-button-v2 variant="secondary" size="sm">Cuota mensual</afi-button-v2>
+          </afi-tooltip>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoPopoverTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoPopoverText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <afi-popover-v2 [title]="t().popoverTitle" [(open)]="popoverOpen">
+            <afi-button-v2 slot="trigger" variant="secondary" size="sm">{{ t().openLabel }}</afi-button-v2>
+            <p class="workbench-motion__text">{{ t().popoverBody }}</p>
+          </afi-popover-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().overlaysHint }}</p>
+    }
+    @case ('content') {
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoRevealTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoRevealText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <div class="workbench-motion__fill workbench-motion__reveals">
+            @for (label of [t().revealItemA, t().revealItemB, t().revealItemC]; track $index) {
+              <afi-reveal-v2 [open]="revealOpen()[$index] ?? false">
+                <p class="workbench-motion__chip">{{ label }}</p>
+              </afi-reveal-v2>
+            }
+          </div>
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="playCascade()">{{ t().demoReplay }}</afi-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoEnergyTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoEnergyText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          @if (scaleShown()) {
+            <afi-energy-scale-v2 from="E" to="B" />
+          }
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="leaveScale()">{{ t().demoLeave }}</afi-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section workbench-motion__demo">
+        <h2 class="workbench__section-title">{{ t().demoStepperTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().demoStepperText }}</p>
+        <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+          <div class="workbench-motion__fill">
+            <afi-stepper [steps]="steps" [current]="stepperCurrent()" [interactive]="false" />
+          </div>
+          <afi-button-v2 variant="secondary" size="sm" (clicked)="advanceStepper()">{{ t().demoAdvance }}</afi-button-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().contentHint }}</p>
+    }
+    @case ('reduced-motion') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().reducedTitle }}</h2>
+        <p class="workbench-motion__text">{{ t().reducedIntro }}</p>
+        <ul class="workbench-motion__list">
+          <li>{{ t().reduced1 }}</li>
+          <li>{{ t().reduced2 }}</li>
+          <li>{{ t().reduced3 }}</li>
+          <li>{{ t().reduced4 }}</li>
+        </ul>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().reducedDemoTitle }}</h2>
+        <afi-toggle-v2 [label]="t().reducedSwitch" [(checked)]="forceReduced" />
+        <p class="workbench__hint">{{ t().reducedNote }}</p>
+        <div class="workbench-motion__scope" [class.workbench-motion__scope--reduced]="forceReduced()">
+          <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+            <afi-button-v2 variant="primary">Continuar</afi-button-v2>
+            <afi-checkbox-v2 label="Medida seleccionada" [(checked)]="selectionOn" />
+            <afi-toggle-v2 label="Avisos por correo" [(checked)]="selectionOn" />
+            <span class="workbench-motion__figure"><afi-animated-number-v2 [value]="numberValue()" suffix=" €" /></span>
+            <afi-button-v2 variant="secondary" size="sm" (clicked)="replayNumber()">{{ t().demoReplay }}</afi-button-v2>
+          </div>
+          <div class="workbench-motion__fill">
+            <afi-accordion-v2 summary="¿Cómo se calcula el ahorro?" [(open)]="accordionOpen">Comparamos la demanda energética antes y después de las mejoras con la tarifa vigente.</afi-accordion-v2>
+          </div>
+          <div class="workbench__row workbench__row--toggles">
+            <afi-button-v2 variant="secondary" size="sm" (clicked)="accordionOpen.set(!accordionOpen())">{{ t().demoToggle }}</afi-button-v2>
+          </div>
+        </div>
+      </section>
+    }
+  }
+</site-workbench-component-frame>

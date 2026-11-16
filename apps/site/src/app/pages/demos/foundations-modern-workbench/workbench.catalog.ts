@@ -30,6 +30,10 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'icon-button', name: 'Icon button' },
       { slug: 'link', name: 'Link' },
       { slug: 'prompt-link', name: 'Prompt link' },
+      { slug: 'orb-button', name: 'Orb button' },
+      { slug: 'slide-button', name: 'Slide button' },
+      { slug: 'ripple-button', name: 'Ripple button' },
+      { slug: 'copy-code', name: 'Copy code' },
     ],
   },
   {
@@ -46,6 +50,7 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'select-all-bar', name: 'Select all bar' },
       { slug: 'choice-card', name: 'Choice card' },
       { slug: 'custom-measure-form', name: 'Custom measure form' },
+      { slug: 'number-stepper', name: 'Number stepper' },
     ],
   },
   {
@@ -59,6 +64,12 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'sticky-bar', name: 'Sticky bar' },
       { slug: 'sheet-bar', name: 'Sheet bar' },
       { slug: 'progress-segments', name: 'Progress segments' },
+      { slug: 'stepper', name: 'Stepper' },
+      { slug: 'step-progress', name: 'Step progress' },
+      { slug: 'stepper-bar', name: 'Stepper bar' },
+      { slug: 'action-bar', name: 'Action bar' },
+      { slug: 'app-header', name: 'App header' },
+      { slug: 'shell-bar', name: 'Shell bar' },
     ],
   },
   {
@@ -92,6 +103,12 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'comparison-meter', name: 'Comparison meter' },
       { slug: 'summary-list', name: 'Summary list' },
       { slug: 'offer-card', name: 'Offer card' },
+      { slug: 'energy-scale', name: 'Energy scale' },
+      { slug: 'energy-label', name: 'Energy label' },
+      { slug: 'media-card', name: 'Media card' },
+      { slug: 'meter-card', name: 'Meter card' },
+      { slug: 'trend-card', name: 'Trend card' },
+      { slug: 'kpi-trend-card', name: 'KPI trend card' },
     ],
   },
   {
@@ -107,7 +124,17 @@ export const WORKBENCH_GROUPS: readonly WorkbenchGroupEntry[] = [
       { slug: 'preview-layout', name: 'Preview layout' },
     ],
   },
-  { path: 'motion', label: 'groupMotion', components: [] },
+  {
+    path: 'motion',
+    label: 'groupMotion',
+    components: [
+      { slug: 'tokens', name: 'Tokens' },
+      { slug: 'controls', name: 'Controls' },
+      { slug: 'overlays', name: 'Overlays' },
+      { slug: 'content', name: 'Content' },
+      { slug: 'reduced-motion', name: 'Reduced motion' },
+    ],
+  },
 ];
 
 /** The component slug of the route a group page was opened for. Call in an injection context. */

@@ -86,4 +86,11 @@
     max-inline-size: calc(100% - 2 * var(--dimension-4));
     transform: translateX(-50%);
   }
+
+  // Dark surface for the inverse energy scale (white letters need something to sit on).
+  &__figure-surface {
+    padding: var(--pad-control-md);
+    border-radius: var(--radius-surface);
+    background: var(--content-primary);
+  }
 }

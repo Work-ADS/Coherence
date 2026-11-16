@@ -20,6 +20,11 @@
     border-radius: var(--radius-sm);
   }
 
+  // Tall enough for the sticky bars to scroll under: the glass / stuck state shows.
+  &__scroll-frame--tall {
+    max-block-size: 24rem;
+  }
+
   &__scroll-line {
     padding-block: var(--dimension-1);
     padding-inline: var(--pad-control-sm);

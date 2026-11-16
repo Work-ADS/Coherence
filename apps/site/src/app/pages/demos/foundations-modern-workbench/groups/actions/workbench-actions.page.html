@@ -143,5 +143,117 @@
         </div>
       </section>
     }
+    @case ('orb-button') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">motion · spin · nudge · none</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-orb-button-v2 [hasIcon]="true" motion="spin">Continuar</afi-orb-button-v2>
+          <afi-orb-button-v2 [hasIcon]="true" motion="nudge">Siguiente paso</afi-orb-button-v2>
+          <afi-orb-button-v2 [hasIcon]="true" motion="none">Sin movimiento</afi-orb-button-v2>
+          <afi-orb-button-v2>Sin icono</afi-orb-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">size · xs · sm · md · lg</h2>
+        <div class="workbench__row workbench__row--toggles">
+          @for (size of sizes; track size) {
+            <afi-orb-button-v2 [hasIcon]="true" [size]="size">{{ size }}</afi-orb-button-v2>
+          }
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">loading · disabled · fullWidth</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-orb-button-v2 [hasIcon]="true" [loading]="true">Calculando</afi-orb-button-v2>
+          <afi-orb-button-v2 [hasIcon]="true" [disabled]="true">No disponible</afi-orb-button-v2>
+        </div>
+        <div class="workbench__row workbench__row--stretch">
+          <afi-orb-button-v2 [hasIcon]="true" [fullWidth]="true">Ancho completo</afi-orb-button-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().orbButtonHint }}</p>
+    }
+    @case ('slide-button') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">appearance · filled · outline × shape · pill · rounded</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-slide-button-v2 appearance="filled" shape="pill">Solicitar oferta</afi-slide-button-v2>
+          <afi-slide-button-v2 appearance="filled" shape="rounded">Solicitar oferta</afi-slide-button-v2>
+          <afi-slide-button-v2 appearance="outline" shape="pill">Ver condiciones</afi-slide-button-v2>
+          <afi-slide-button-v2 appearance="outline" shape="rounded">Ver condiciones</afi-slide-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">size · xs · sm · md · lg</h2>
+        <div class="workbench__row workbench__row--toggles">
+          @for (size of sizes; track size) {
+            <afi-slide-button-v2 [size]="size">{{ size }}</afi-slide-button-v2>
+          }
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">loading · disabled · fullWidth</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-slide-button-v2 [loading]="true">Calculando</afi-slide-button-v2>
+          <afi-slide-button-v2 [disabled]="true">No disponible</afi-slide-button-v2>
+        </div>
+        <div class="workbench__row workbench__row--stretch">
+          <afi-slide-button-v2 [fullWidth]="true">Ancho completo</afi-slide-button-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().slideButtonHint }}</p>
+    }
+    @case ('ripple-button') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">variant · primary · secondary · ghost · destructive</h2>
+        <div class="workbench__row workbench__row--toggles">
+          @for (variant of variants; track variant) {
+            <afi-ripple-button-v2 [variant]="variant">{{ labels()[variant] }}</afi-ripple-button-v2>
+          }
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">size · xs · sm · md · lg</h2>
+        <div class="workbench__row workbench__row--toggles">
+          @for (size of sizes; track size) {
+            <afi-ripple-button-v2 [size]="size">{{ size }}</afi-ripple-button-v2>
+          }
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">rippleColor · duration</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-ripple-button-v2 variant="secondary" rippleColor="currentColor">rippleColor</afi-ripple-button-v2>
+          <afi-ripple-button-v2 variant="secondary" [duration]="1200">duration="1200"</afi-ripple-button-v2>
+        </div>
+      </section>
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">loading · disabled · fullWidth</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-ripple-button-v2 [loading]="true">Calculando</afi-ripple-button-v2>
+          <afi-ripple-button-v2 [disabled]="true">No disponible</afi-ripple-button-v2>
+        </div>
+        <div class="workbench__row workbench__row--stretch">
+          <afi-ripple-button-v2 [fullWidth]="true">Ancho completo</afi-ripple-button-v2>
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().rippleButtonHint }}</p>
+    }
+    @case ('copy-code') {
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">code · default labels · custom labels</h2>
+        <div class="workbench__row workbench__row--toggles">
+          <afi-copy-code-v2 code="b8TpBXx3" />
+          <afi-copy-code-v2
+            code="SIM-2026-004871"
+            label="Simulación"
+            copyLabel="Copiar"
+            copiedLabel="Listo"
+            copiedMessage="El código se ha copiado al portapapeles"
+          />
+        </div>
+      </section>
+      <p class="workbench__hint">{{ t().copyCodeHint }}</p>
+    }
   }
 </site-workbench-component-frame>

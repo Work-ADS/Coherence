@@ -75,6 +75,7 @@ export interface FormsCopy {
   no: string;
   hintForms: string;
   hintPatterns: string;
+  numberStepperHint: string;
 }
 
 const ES: FormsCopy = {
@@ -155,6 +156,7 @@ const ES: FormsCopy = {
   no: 'No',
   hintForms: 'Slider con valor, unidad y etiquetas de extremo; los tamaños siguen los tokens de control.',
   hintPatterns: 'Patrones Sarevi: composiciones de primitivas v2 (selectores afi-*, sin sufijo -v2).',
+  numberStepperHint: 'Campo numérico con botones de más y menos; respeta mínimo, máximo y paso.',
 };
 
 const EN: FormsCopy = {
@@ -235,6 +237,7 @@ const EN: FormsCopy = {
   no: 'No',
   hintForms: 'Slider with value, unit and end labels; sizes follow the control tokens.',
   hintPatterns: 'Sarevi patterns: compositions of v2 primitives (afi-* selectors, no -v2 suffix).',
+  numberStepperHint: 'Numeric field with plus and minus buttons; honours min, max and step.',
 };
 
 export const FORMS_COPY: Record<Lang, FormsCopy & WorkbenchCommonCopy> = {

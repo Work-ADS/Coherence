@@ -65,7 +65,7 @@ export class StickyBarV2Component {
             this.stuckChange.emit(v);
           }
         },
-        { rootMargin: `-${px + 1}px 0 0 0`, threshold: 0 },
+        { rootMargin: [-(px + 1), 0, 0, 0].map((n) => `${n}px`).join(' '), threshold: 0 },
       );
       this.io.observe(this.sentinel().nativeElement);
     });

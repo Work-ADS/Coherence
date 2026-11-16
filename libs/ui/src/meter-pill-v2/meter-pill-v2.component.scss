@@ -21,6 +21,8 @@
     inset-block: 0;
     inset-inline-start: 0;
     max-inline-size: 100%;
+    // Never narrower than the label: a short bar grows to fit its text.
+    min-inline-size: max-content;
     overflow: hidden;
     display: flex;
     align-items: center;

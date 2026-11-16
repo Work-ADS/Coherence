@@ -72,7 +72,7 @@ export class CardV2Component {
   /** A card inside a bordered container (stat cards in a panel): lighter inner line. */
   readonly subtle = input<boolean>(false);
 
-  /** Whole-card radio option: project an `afi-radio-v2` with `slot="choice-control"`; the card renders `choiceTitle` / `choiceHelp`. */
+  /** Whole-card radio option: project an `afi-radio-v2` with `slot="choice-control"`; the card renders `choiceTitle` / `choiceHelp`. Optional `[slot=choice-media]` goes before the control. */
   readonly choice = input<boolean>(false);
 
   /** Title of a `choice` card (14 medium). */

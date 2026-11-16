@@ -6,6 +6,7 @@
   and footer buttons are projected — the card supplies only the layout.
 -->
 @if (choice()) {
+  <ng-content select="[slot=choice-media]" />
   <ng-content select="[slot=choice-control]" />
   <span class="afi-card-v2__choice-text">
     <span class="afi-card-v2__choice-title">{{ choiceTitle() }}</span>

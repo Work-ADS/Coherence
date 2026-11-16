@@ -7,19 +7,10 @@
   display: block;
 }
 
-// afi-card-v2 wraps its content in `.afi-card-v2__body`; flatten it so the
-// card's own grid places the radio / text.
-.afi-choice-card > .afi-card-v2__body {
-  display: contents;
-}
-
-// The native radio must cover the whole card, not just its own row.
-.afi-choice-card .afi-radio-v2 {
+// The native radio must cover the whole card, not just its own row: the card
+// is the positioned ancestor.
+.afi-choice-card afi-radio-v2 .afi-radio-v2 {
   position: static;
-}
-
-.afi-choice-card .afi-card-v2__choice-text {
-  display: block;
 }
 
 .afi-choice-group {

@@ -175,21 +175,21 @@ export class WorkbenchDataDisplayPage {
     {
       key: 'Ahorro acumulado',
       points: [
-        { x: 2026, y: 0 },
-        { x: 2027, y: 1800 },
-        { x: 2028, y: 3700 },
-        { x: 2029, y: 5700 },
-        { x: 2030, y: 7800 },
-        { x: 2031, y: 10000 },
+        { x: new Date(2026, 0, 1), y: 0 },
+        { x: new Date(2027, 0, 1), y: 1800 },
+        { x: new Date(2028, 0, 1), y: 3700 },
+        { x: new Date(2029, 0, 1), y: 5700 },
+        { x: new Date(2030, 0, 1), y: 7800 },
+        { x: new Date(2031, 0, 1), y: 10000 },
       ],
     },
   ];
 
   readonly dumbbellData: DumbbellDatum[] = [
-    { key: 'Calefacción', valueA: 92, valueB: 31 },
-    { key: 'Refrigeración', valueA: 38, valueB: 19 },
-    { key: 'Agua caliente', valueA: 41, valueB: 16 },
-    { key: 'Iluminación', valueA: 15, valueB: 9 },
+    { key: 'Calefacción', labelA: 'Antes', labelB: 'Después', valueA: 92, valueB: 31 },
+    { key: 'Refrigeración', labelA: 'Antes', labelB: 'Después', valueA: 38, valueB: 19 },
+    { key: 'Agua caliente', labelA: 'Antes', labelB: 'Después', valueA: 41, valueB: 16 },
+    { key: 'Iluminación', labelA: 'Antes', labelB: 'Después', valueA: 15, valueB: 9 },
   ];
 
   // Chip — live selection + removable demo state.

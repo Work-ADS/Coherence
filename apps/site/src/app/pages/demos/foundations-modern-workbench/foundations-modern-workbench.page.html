@@ -7,9 +7,9 @@
       @for (group of menuGroups; track group.path) {
         <li class="workbench__nav-item">
           <a
-            class="workbench__nav-link workbench__nav-link--group"
+            class="workbench__nav-group"
             [routerLink]="group.path"
-            routerLinkActive="workbench__nav-link--current"
+            routerLinkActive="workbench__nav-group--current"
             #current="routerLinkActive"
             ariaCurrentWhenActive="page"
           >
@@ -29,6 +29,7 @@
                     class="workbench__nav-link"
                     [class.workbench__nav-link--active]="i === index.activeSection()"
                     [attr.aria-current]="i === index.activeSection() ? 'true' : null"
+                    (mousedown)="$event.preventDefault()"
                     (click)="index.scrollToSection(i)"
                   >
                     {{ label }}

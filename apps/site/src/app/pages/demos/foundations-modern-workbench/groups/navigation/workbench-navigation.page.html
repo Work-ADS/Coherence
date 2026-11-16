@@ -294,13 +294,14 @@
   <h3 class="workbench__section-title">stuckChange · {{ stuck() ? 'stuck' : 'at rest' }}</h3>
   <div class="workbench__scroll-frame">
     <afi-sticky-bar-v2 (stuckChange)="stuck.set($event)">
-      <afi-select-all-bar label="Seleccionar todas" count="3 de 5" [(checked)]="selectAllChecked" />
+      <span class="workbench__card-body">3 medidas seleccionadas · Ahorro estimado 1.240 € al año</span>
+      <afi-button-v2 variant="primary" size="sm">Continuar</afi-button-v2>
     </afi-sticky-bar-v2>
     @for (row of summaryRows; track row.label) {
-      <p class="workbench__card-body">{{ row.label }} · {{ row.value }}</p>
+      <p class="workbench__card-body workbench__scroll-line">{{ row.label }} · {{ row.value }}</p>
     }
     @for (row of summaryRows; track row.label) {
-      <p class="workbench__card-body">{{ row.label }} · {{ row.value }}</p>
+      <p class="workbench__card-body workbench__scroll-line">{{ row.label }} · {{ row.value }}</p>
     }
   </div>
 </section>

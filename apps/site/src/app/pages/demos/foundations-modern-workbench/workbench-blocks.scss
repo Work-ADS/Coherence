@@ -58,6 +58,12 @@
       max-inline-size: var(--width-drawer-sm);
     }
 
+    // Room for a form that needs more than a button's width.
+    &--wide {
+      display: block;
+      max-inline-size: var(--width-drawer-lg);
+    }
+
     &--inputs {
       align-items: flex-start;
       gap: var(--layout-gap-comfortable);
@@ -77,5 +83,11 @@
     font-size: var(--type-caption-size);
     line-height: var(--type-caption-line-height);
     color: var(--content-placeholder);
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap-default);
   }
 }

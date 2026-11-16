@@ -18,7 +18,6 @@ import {
   NavbarItemV2Component,
   ProgressSegmentsV2Component,
   SegmentedControlV2Component,
-  SelectAllBarComponent,
   SheetBarV2Component,
   SidebarV2Component,
   StickyBarV2Component,
@@ -26,6 +25,7 @@ import {
   TabV2Component,
   TabsV2Component,
   TopBarComponent,
+  ButtonV2Component,
 } from '@coherence/ui';
 import type {
   NavbarV2Action,
@@ -59,7 +59,7 @@ import { NAVIGATION_COPY } from './workbench-navigation.copy';
     PlannerNavbarV2Component,
     ProgressSegmentsV2Component,
     SegmentedControlV2Component,
-    SelectAllBarComponent,
+    ButtonV2Component,
     SheetBarV2Component,
     SidebarV2Component,
     StickyBarV2Component,
@@ -134,7 +134,6 @@ export class WorkbenchNavigationPage {
     { label: 'Total de la inversión', value: '25.550 €', total: true },
   ];
 
-  readonly selectAllChecked = signal(false);
 
   // Tabs — live active index + the panel copy each view reveals.
   readonly tabsActive = signal(0);

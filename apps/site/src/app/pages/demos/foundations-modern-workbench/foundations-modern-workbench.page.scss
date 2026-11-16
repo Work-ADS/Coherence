@@ -11,9 +11,10 @@
   background: var(--background-canvas);
   color: var(--content-primary);
   font-family: var(--font-family-primary);
-  // Sticky side index — a table of contents that scrolls to each group. Sticks
+  // Sticky side index — a table of contents, on a quiet neutral panel. Sticks
   // within the site's scroll container (the glass top-bar sits outside it, so no
-  // header offset is needed).
+  // header offset is needed). Two levels: component groups (the pages), and the
+  // components of the page being shown nested under a thin guide line.
   &__nav {
     position: sticky;
     inset-block-start: var(--canvas-padding-block);
@@ -22,6 +23,9 @@
     max-block-size: calc(100vh - var(--canvas-padding-block) * 2);
     overflow-y: auto;
     scrollbar-width: thin;
+    padding: var(--pad-control-sm);
+    border-radius: var(--radius-surface);
+    background: var(--background-hover);
   }
 
   &__nav-list {
@@ -33,19 +37,19 @@
     list-style: none;
   }
 
+  // Shared by both levels: reset, hit area, motion, keyboard-only focus ring.
+  &__nav-group,
   &__nav-link {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dimension-2);
     inline-size: 100%;
     margin: 0;
-    padding: var(--pad-control-xs) var(--pad-control-sm);
     border: none;
     border-radius: var(--radius-sm);
     background: transparent;
-    color: var(--content-secondary);
     font-family: var(--font-family-primary);
-    font-size: var(--type-body-small-size);
-    font-weight: var(--type-body-small-weight);
-    line-height: var(--type-body-small-line-height);
     text-align: start;
     text-decoration: none;
     cursor: pointer;
@@ -53,34 +57,33 @@
       background-color var(--motion-duration-fast) var(--motion-easing-standard),
       color var(--motion-duration-fast) var(--motion-easing-standard);
 
-    &:hover {
-      background: var(--background-hover);
-      color: var(--content-primary);
+    // The ring is for keyboard focus only: a mouse click or a scroll we trigger
+    // ourselves never shows it.
+    &:focus:not(:focus-visible) {
+      outline: none;
     }
 
     &:focus-visible {
       outline: var(--stroke-focus) solid var(--borders-focus);
       outline-offset: var(--dimension-0);
     }
+  }
 
-    &--active {
+  // Level one: the group (page) entries.
+  &__nav-group {
+    padding: var(--pad-control-xs) var(--pad-control-sm);
+    color: var(--content-primary);
+    font-size: var(--type-body-small-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--type-body-small-line-height);
+
+    &:hover {
       background: var(--background-selected);
-      color: var(--content-primary);
-      font-weight: var(--type-label-weight);
     }
 
-    // The group entry; its components nest underneath while it is the page shown.
-    &--group {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--dimension-2);
-      color: var(--content-primary);
-      font-weight: var(--type-label-weight);
-    }
-
+    // Quiet: the page shown is marked by its open chevron, not a heavy box.
     &--current {
-      background: var(--background-selected);
+      font-weight: var(--font-weight-medium);
     }
   }
 
@@ -100,18 +103,63 @@
     }
   }
 
-  &__nav-link--current &__nav-chev {
+  &__nav-group--current &__nav-chev {
     transform: rotate(180deg);
   }
 
+  // Level two: the components of the page shown, indented under a guide line.
   &__nav-sublist {
     display: flex;
     flex-direction: column;
     gap: var(--gap-menu-item);
-    margin: var(--gap-menu-item) 0 var(--gap-menu-item);
-    padding: 0;
-    padding-inline-start: var(--pad-control-sm);
+    margin: var(--gap-menu-item) 0 var(--pad-control-xs) var(--pad-control-sm);
+    padding: 0 0 0 var(--pad-control-xs);
+    border-inline-start: var(--stroke-hairline) solid var(--borders-subtle);
     list-style: none;
+  }
+
+  &__nav-link {
+    padding: var(--dimension-1) var(--pad-control-xs);
+    color: var(--content-secondary);
+    font-size: var(--type-caption-size);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--type-caption-line-height);
+
+    &:hover {
+      background: var(--background-selected);
+      color: var(--content-primary);
+    }
+
+    &--active {
+      background: var(--background-selected);
+      color: var(--content-primary);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  // Narrow screens: the menu sits above the page instead of beside it, so the
+  // content keeps the full width. The components of the page shown wrap in a row.
+  @media (max-width: 48rem) {
+    flex-direction: column;
+    align-items: stretch;
+
+    &__nav {
+      position: static;
+      inline-size: auto;
+      max-block-size: none;
+    }
+
+    &__nav-sublist {
+      flex-direction: row;
+      flex-wrap: wrap;
+      margin-inline-start: 0;
+      padding-inline-start: 0;
+      border-inline-start: none;
+    }
+
+    &__nav-link {
+      inline-size: auto;
+    }
   }
 
   &__main {

@@ -269,7 +269,7 @@
 
 <section class="workbench__section">
   <h3 class="workbench__section-title">unchecked · checked · indeterminate · count · slot=stuck</h3>
-  <div class="workbench__grid">
+  <div class="workbench__stack">
     <afi-select-all-bar />
     <afi-select-all-bar [checked]="true" count="5 de 5" />
     <afi-select-all-bar [indeterminate]="true" count="2 de 5" />
@@ -300,7 +300,7 @@
 
 <section class="workbench__section">
   <h3 class="workbench__section-title">saved · cancelled · validation (guarde vacío)</h3>
-  <div class="workbench__row--stretch workbench__row">
+  <div class="workbench__row workbench__row--wide">
     <afi-custom-measure-form (saved)="onMeasureAction($event.name)" (cancelled)="onMeasureAction('Cancelado')" />
   </div>
 </section>

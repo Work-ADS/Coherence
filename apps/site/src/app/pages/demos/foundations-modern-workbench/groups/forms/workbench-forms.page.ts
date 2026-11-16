@@ -142,7 +142,7 @@ export class WorkbenchFormsPage {
 
   readonly segFrecuencia = signal('diario');
 
-  readonly sliderValue = signal<number | null>(60);
+  readonly sliderValue = signal<number | null>(20);
 
   readonly sliderEmpty = signal<number | null>(null);
 

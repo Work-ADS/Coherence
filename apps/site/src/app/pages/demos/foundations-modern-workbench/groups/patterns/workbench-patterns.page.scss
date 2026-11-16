@@ -12,13 +12,6 @@
 .workbench {
   @include blocks.workbench-common-blocks;
 
-
-  &__stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--layout-gap-default);
-  }
-
   &__model {
     display: block;
     inline-size: 12rem;

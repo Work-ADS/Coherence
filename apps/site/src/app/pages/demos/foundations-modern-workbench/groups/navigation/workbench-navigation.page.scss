@@ -12,19 +12,17 @@
 .workbench {
   @include blocks.workbench-common-blocks;
 
-
-  &__stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--layout-gap-default);
-  }
-
   // Scrolling frame so the sticky bar has something to stick against.
   &__scroll-frame {
     max-block-size: 14rem;
     overflow-y: auto;
     border: var(--stroke-hairline) solid var(--borders-default);
     border-radius: var(--radius-sm);
+  }
+
+  &__scroll-line {
+    padding-block: var(--dimension-1);
+    padding-inline: var(--pad-control-sm);
   }
 
   // Menu demo — the real afi-menu-v2 panel beside a row-aligned tag column that

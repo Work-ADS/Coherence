@@ -8,10 +8,16 @@
 //
 // Overflow (per the Behavior canvas): one row that scrolls horizontally — never
 // wraps. The affordance is a partially clipped next item, so the native
-// scrollbar is hidden and there are no arrow buttons or fade gradients.
+// scrollbar is hidden and there are no arrow buttons. Soft edge fades appear only
+// on a side that has more tabs behind it, so the overflow is visible (driven by
+// the scroll position; see `--fade-start` / `--fade-end`).
 
 :host {
   display: block;
+  // The strip is its own scroll container: it never makes its parent (or the
+  // page) scroll sideways, even inside a flex or grid cell.
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .afi-tabs-v2 {
@@ -21,8 +27,29 @@
   overflow-x: auto;
   border-block-end: var(--stroke-hairline) solid var(--borders-default);
 
-  // Hide the scrollbar — the overflow cue is the clipped trailing item, not chrome.
+  // Hide the scrollbar — the overflow cue is the edge fade and the clipped item.
   scrollbar-width: none;
+  overscroll-behavior-x: contain;
+
+  // Edge fades: a mask, so they work on any background (canvas or surface). Each
+  // side fades over --dimension-8 only while content continues past that edge.
+  --_fade-start: var(--dimension-0);
+  --_fade-end: var(--dimension-0);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--_fade-start),
+    black calc(100% - var(--_fade-end)),
+    transparent
+  );
+
+  &--fade-start {
+    --_fade-start: var(--dimension-8);
+  }
+
+  &--fade-end {
+    --_fade-end: var(--dimension-8);
+  }
 
   &::-webkit-scrollbar {
     display: none;

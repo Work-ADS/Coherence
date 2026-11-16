@@ -1,5 +1,7 @@
 import {
   afterNextRender,
+  DestroyRef,
+  inject,
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
@@ -106,6 +108,11 @@ export class TabsV2Component implements AfterViewInit {
   // ─── Sliding underline geometry ───
   readonly indicatorWidth = signal(0);
   readonly indicatorOffset = signal(0);
+  // ─── Overflow: edge fades follow the scroll position ───
+  readonly fadeStart = signal(false);
+  readonly fadeEnd = signal(false);
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly indicatorTransform = computed(
     () => `translateX(${this.indicatorOffset()}px)`,
   );
@@ -138,11 +145,29 @@ export class TabsV2Component implements AfterViewInit {
       this.updateIndicator();
 
       if (settled && moved) this.slideIndicator(from, this.indicatorOffset());
+
+      // Keep the active tab in view when the value changes from outside, and keep
+      // the fades honest when tabs are added or removed.
+      this.reveal(active, settled);
+      this.updateFades();
     });
 
     // Measure again after the first render settles — fonts and layout are ready,
     // so the initial indicator lands under the correct tab.
-    afterNextRender(() => this.updateIndicator());
+    afterNextRender(() => {
+      this.updateIndicator();
+      // On load the active tab is shown at once (no smooth scroll).
+      this.reveal(this.resolvedIndex(), false);
+      this.updateFades();
+
+      // Resizing (a narrower frame, rotation, a web font arriving) changes what overflows.
+      const list = this.listRef()?.nativeElement;
+      if (list && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => this.updateFades());
+        ro.observe(list);
+        this.destroyRef.onDestroy(() => ro.disconnect());
+      }
+    });
   }
 
   ngAfterViewInit(): void {
@@ -153,7 +178,7 @@ export class TabsV2Component implements AfterViewInit {
     const tab = this.tabs()[index];
     if (!tab || tab.disabled()) return;
     this.activeIndex.set(index);
-    this.scrollIntoView(index);
+    this.reveal(index, true);
   }
 
   onKeydown(event: KeyboardEvent): void {
@@ -283,12 +308,44 @@ export class TabsV2Component implements AfterViewInit {
     this.indicatorWidth.set(triggerRect.width);
   }
 
-  private scrollIntoView(index: number): void {
-    this.tabs()
-      [index]?.buttonRef()
-      ?.nativeElement.scrollIntoView({
-        inline: 'nearest',
-        block: 'nearest',
-      });
+  /** Shows only the side that has more tabs behind it. Called on scroll, resize and tab changes. */
+  updateFades(): void {
+    const list = this.listRef()?.nativeElement;
+    if (!list) return;
+    const max = list.scrollWidth - list.clientWidth;
+    this.fadeStart.set(list.scrollLeft > 1);
+    this.fadeEnd.set(list.scrollLeft < max - 1);
+  }
+
+  /** Keyboard focus (Tab, arrows) on a tab that sits under a fade or off screen scrolls it into view. */
+  onFocusIn(event: FocusEvent): void {
+    const target = event.target as Element | null;
+    const index = this.tabs().findIndex((t) => t.buttonRef()?.nativeElement === target);
+    if (index >= 0) this.reveal(index, true);
+  }
+
+  /**
+   * Scrolls the strip, never the page, just enough to bring a tab fully into view
+   * and clear of the edge fades. Smooth, or instant under reduced motion (and on load).
+   */
+  private reveal(index: number, smooth: boolean): void {
+    const list = this.listRef()?.nativeElement;
+    const trigger = this.tabs()[index]?.buttonRef()?.nativeElement;
+    if (!list || !trigger || list.scrollWidth <= list.clientWidth) return;
+
+    const fade = parseFloat(getComputedStyle(list).getPropertyValue('--dimension-8')) || 0;
+    const left = trigger.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+    const right = left + trigger.offsetWidth;
+    const lo = list.scrollLeft + fade;
+    const hi = list.scrollLeft + list.clientWidth - fade;
+
+    let target = list.scrollLeft;
+    if (left < lo) target = left - fade;
+    else if (right > hi) target = right - list.clientWidth + fade;
+    target = Math.min(Math.max(target, 0), list.scrollWidth - list.clientWidth);
+    if (Math.abs(target - list.scrollLeft) < 1) return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollTo({ left: target, behavior: smooth && !reduced ? 'smooth' : 'auto' });
   }
 }

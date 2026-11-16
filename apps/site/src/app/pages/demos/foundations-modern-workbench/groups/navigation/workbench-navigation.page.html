@@ -169,6 +169,26 @@
         </afi-tabs-v2>
         <p class="workbench__hint">{{ t().tabsCountHint }}</p>
       </section>
+
+      <section class="workbench__section">
+        <h2 class="workbench__section-title">{{ t().tabsOverflowTitle }}</h2>
+        <div class="workbench__tabs-narrow">
+          <afi-tabs-v2
+            [ariaLabel]="t().clientViews"
+            [activeIndex]="overflowActive()"
+            (activeIndexChange)="overflowActive.set($event)"
+          >
+            @for (label of overflowTabs; track label; let i = $index) {
+              <afi-tab-v2
+                [label]="label"
+                [count]="i === 3 ? 12 : null"
+                [disabled]="i === 6"
+              />
+            }
+          </afi-tabs-v2>
+        </div>
+        <p class="workbench__hint">{{ t().tabsOverflowHint }}</p>
+      </section>
     }
     @case ('sidebar') {
       <section class="workbench__section">
@@ -493,6 +513,7 @@
         <div class="workbench__stack">
           <afi-pagination-v2 [total]="8" [pageSize]="10" />
           <afi-pagination-v2 [total]="0" />
+          <afi-pagination-v2 [total]="0" [labels]="englishLabels" />
           <afi-pagination-v2 [total]="120" [pageSize]="20" [labels]="englishLabels" />
         </div>
       </section>

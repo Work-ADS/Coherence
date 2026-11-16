@@ -156,6 +156,20 @@ export class WorkbenchNavigationPage {
   // Tabs — live active index + the panel copy each view reveals.
   readonly tabsActive = signal(0);
 
+  // Tabs in a narrow frame: more tabs than fit, so the strip scrolls and fades.
+  readonly overflowActive = signal(0);
+  readonly overflowTabs = [
+    'Resumen',
+    'Cartera',
+    'Flujo de caja',
+    'Documentos',
+    'Informes',
+    'Fiscalidad',
+    'Comparativas',
+    'Escenarios',
+    'Ajustes',
+  ];
+
   readonly tabPanels = computed(() => [
     this.t().tabPanelSummary,
     this.t().tabPanelPortfolio,
@@ -227,6 +241,7 @@ export class WorkbenchNavigationPage {
   /** Custom labels: only the strings that differ are passed. */
   readonly englishLabels: Partial<PaginationV2Labels> = {
     nav: 'Pagination',
+    empty: 'No results',
     range: (from, to, total) => `Showing ${from}–${to} of ${total}`,
     page: (page, pages) => `Page ${page} of ${pages}`,
     prev: 'Previous',

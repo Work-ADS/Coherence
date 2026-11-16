@@ -71,6 +71,12 @@
 
   // Tabs demo — the panel each view reveals. Sits under the bar and swaps copy
   // as the active tab changes; tabindex=0 so keyboard users reach its content.
+  // A frame about 320 wide: the tab strip inside it has to scroll.
+  &__tabs-narrow {
+    inline-size: var(--dimension-80);
+    max-inline-size: 100%;
+  }
+
   &__tabs-panel {
     padding-block: var(--section-gap-header-to-content);
     font-size: var(--type-body-default-size);

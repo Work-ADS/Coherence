@@ -4,6 +4,8 @@ import { ButtonV2Component } from '../button-v2/button-v2.component';
 
 export interface PaginationV2Labels {
   nav: string;
+  /** Shown instead of the bar when `total` is 0. */
+  empty: string;
   range: (from: number, to: number, total: number) => string;
   page: (page: number, pages: number) => string;
   prev: string;
@@ -12,6 +14,7 @@ export interface PaginationV2Labels {
 
 const DEFAULT_LABELS: PaginationV2Labels = {
   nav: 'Paginación',
+  empty: 'Sin resultados',
   range: (a, b, n) => `Mostrando ${a}–${b} de ${n}`,
   page: (x, n) => `Página ${x} de ${n}`,
   prev: 'Anterior',
@@ -27,7 +30,10 @@ const DEFAULT_LABELS: PaginationV2Labels = {
  * `pageChange` out (`[(page)]` works). The buttons disable at the first and last
  * page; the current-page text has `aria-current="page"` and the bar is a `nav`.
  * Show it only when the list has more than one page, and reset to page 1 when a
- * search or filter changes. `labels` translates the texts (partial).
+ * search or filter changes. With `total` 0 it renders one quiet line (`labels.empty`,
+ * "Sin resultados") with no buttons, page indicator or `nav` landmark: there is
+ * nothing to navigate, so an empty landmark would only add noise for screen readers.
+ * A single page (total <= pageSize) keeps the full bar with both buttons disabled. `labels` translates the texts (partial).
  */
 @Component({
   selector: 'afi-pagination-v2',

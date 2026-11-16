@@ -71,6 +71,10 @@
 
     // The group entry; its components nest underneath while it is the page shown.
     &--group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--dimension-2);
       color: var(--content-primary);
       font-weight: var(--type-label-weight);
     }
@@ -78,6 +82,26 @@
     &--current {
       background: var(--background-selected);
     }
+  }
+
+  // Chevron on a group entry: there are components underneath. Points down
+  // while the group is closed and turns up while its page is shown.
+  &__nav-chev {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    color: var(--content-tertiary);
+    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  &__nav-link--current &__nav-chev {
+    transform: rotate(180deg);
   }
 
   &__nav-sublist {

@@ -14,6 +14,11 @@
             ariaCurrentWhenActive="page"
           >
             {{ t()[group.label] }}
+            <span class="workbench__nav-chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
           </a>
           @if (current.isActive && index.sections().length > 0) {
             <ul class="workbench__nav-sublist" [attr.aria-label]="t().groupSectionsLabel">

@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 
-import { ButtonComponent } from '@coherence/ui';
+import { ButtonComponent } from '@coherence/ui/button';
 
 const POPOVER_WIDTH = 240;
 const GAP = 8;

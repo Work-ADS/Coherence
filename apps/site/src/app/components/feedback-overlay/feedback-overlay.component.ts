@@ -1,12 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
-import {
-  ButtonComponent,
-  DrawerComponent,
-  IconButtonComponent,
-  InputComponent,
-} from '@coherence/ui';
+import { ButtonComponent } from '@coherence/ui/button';
+import { DrawerComponent } from '@coherence/ui/drawer';
+import { IconButtonComponent } from '@coherence/ui/icon-button';
+import { InputComponent } from '@coherence/ui/input';
 
 import { ConfirmActionComponent } from '../confirm-action';
 import { CommentService, DemoComment } from '../../services/comment.service';

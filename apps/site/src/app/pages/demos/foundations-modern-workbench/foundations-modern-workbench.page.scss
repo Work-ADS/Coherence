@@ -8,6 +8,8 @@
   align-items: flex-start;
   gap: var(--layout-gap-comfortable);
   padding: var(--canvas-padding-block) var(--canvas-padding-inline);
+  // The side panel starts exactly under the logo: same inset the top bar uses.
+  padding-inline-start: var(--space-md);
   background: var(--background-canvas);
   color: var(--content-primary);
   font-family: var(--font-family-primary);
@@ -26,6 +28,7 @@
     padding: var(--pad-control-sm);
     border-radius: var(--radius-surface);
     background: var(--background-hover);
+    box-shadow: var(--elevation-2);
   }
 
   &__nav-list {

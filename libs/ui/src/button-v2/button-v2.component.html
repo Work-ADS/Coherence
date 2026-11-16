@@ -1,6 +1,7 @@
 <button
   [type]="type()"
   [class]="classes()"
+  [attr.data-tone]="dataTone()"
   [disabled]="disabled() || loading()"
   [attr.aria-busy]="loading() ? 'true' : null"
   [attr.aria-label]="ariaLabel()"

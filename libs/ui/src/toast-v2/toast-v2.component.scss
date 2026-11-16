@@ -19,9 +19,12 @@
   // so the rest of the page stays clickable underneath.
   pointer-events: none;
 
+  // Centred between --toast-l and --toast-r (both default to the viewport edges).
+  // Set them on the host, or pass `container` to centre on a card.
   &--bottom-center {
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
+    inset-inline: var(--toast-l, var(--dimension-0)) var(--toast-r, var(--dimension-0));
+    margin-inline: auto;
+    inline-size: fit-content;
   }
 
   &--bottom-end {

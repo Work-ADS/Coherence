@@ -94,6 +94,7 @@
             [class.afi-table-v2__row--reveal]="reveal() === 'stagger'"
             [style.--reveal-index]="rowIndex"
             [attr.data-row-key]="row[trackByKey()]"
+            [attr.data-reveal]="isMenuOpen(row) ? '' : null"
             (click)="onRowClick(row, $event)"
           >
             @if (selectable()) {
@@ -122,9 +123,10 @@
             @if (hasRowActions()) {
               <td class="afi-table-v2__td afi-table-v2__td-actions" (click)="$event.stopPropagation()">
                 <div class="afi-table-v2__actions">
-                  @for (action of inlineActionsFor(row); track action.key) {
+                  @for (action of inlineActionsFor(row); track action.key; let first = $first) {
                     @if (action.icon) {
                       <afi-icon-button-v2
+                        [attr.data-row-action]="first ? '' : null"
                         size="sm"
                         [variant]="iconVariantFor(action)"
                         [ariaLabel]="action.ariaLabel ?? action.label"

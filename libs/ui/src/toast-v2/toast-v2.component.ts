@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, ElementRef, HostListener, input, output, signal, viewChild } from '@angular/core';
 
 import { KbdComponent } from '../kbd';
 import { presenceV2 } from '../motion-v2';
@@ -50,6 +50,34 @@ export class ToastV2Component {
    * reverses the exit.
    */
   readonly presence = presenceV2(this.visible, () => this.pill(), { kind: 'drop' });
+
+  /**
+   * CSS selector of an element to centre the toast on (a card), instead of the
+   * viewport. Sets the toast's `--toast-l` / `--toast-r` from that element's
+   * bounds while visible; the same variables can be set on the host by hand.
+   */
+  readonly container = input<string | null>(null);
+
+  readonly bounds = signal<{ l: number; r: number } | null>(null);
+
+  constructor() {
+    effect(() => {
+      if (this.visible() && this.container()) this.measure();
+      else this.bounds.set(null);
+    });
+  }
+
+  @HostListener('window:resize')
+  measure(): void {
+    const selector = this.container();
+    const el = selector ? document.querySelector(selector) : null;
+    if (!el) {
+      this.bounds.set(null);
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    this.bounds.set({ l: rect.left, r: document.documentElement.clientWidth - rect.right });
+  }
 
   readonly undo = output<void>();
   readonly dismissed = output<void>();

@@ -298,8 +298,20 @@
 .afi-table-v2__row:focus-within .afi-table-v2__td-select afi-checkbox-v2,
 .afi-table-v2__row--selected .afi-table-v2__td-select afi-checkbox-v2,
 .afi-table-v2__row:hover .afi-table-v2__actions,
-.afi-table-v2__row:focus-within .afi-table-v2__actions {
+.afi-table-v2__row:focus-within .afi-table-v2__actions,
+.afi-table-v2__row[data-reveal] .afi-table-v2__actions {
   opacity: 1;
+}
+
+// Touch has no hover: the row actions are always visible there.
+@media (hover: none) {
+  .afi-table-v2__actions {
+    opacity: 1;
+  }
+}
+
+.afi-table-v2__row--clickable {
+  cursor: pointer;
 }
 
 .afi-table-v2__table--reveal-always {

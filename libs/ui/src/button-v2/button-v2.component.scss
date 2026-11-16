@@ -97,6 +97,25 @@
     inline-size: 100%;
   }
 
+  // Edge: the text aligns with the title; the hover tint still reaches past it.
+  &--edge-start.btn-v2--sm {
+    margin-inline-start: calc(-1 * var(--pad-control-sm));
+  }
+
+  &--edge-start.btn-v2--md,
+  &--edge-start.btn-v2--lg {
+    margin-inline-start: calc(-1 * var(--pad-control-lg));
+  }
+
+  &--edge-end.btn-v2--sm {
+    margin-inline-end: calc(-1 * var(--pad-control-sm));
+  }
+
+  &--edge-end.btn-v2--md,
+  &--edge-end.btn-v2--lg {
+    margin-inline-end: calc(-1 * var(--pad-control-lg));
+  }
+
   // ── Primary ────────────────────────────────────────────────────────────────
   &--primary {
     background-color: var(--brand-background-default);
@@ -145,7 +164,16 @@
   // ── Ghost ──────────────────────────────────────────────────────────────────
   &--ghost {
     background-color: transparent;
-    color: var(--content-primary);
+    // Each product sets --btn-ghost-foreground once; the default is the primary text.
+    color: var(--btn-ghost-foreground, var(--content-primary));
+
+    &[data-tone='brand'] {
+      color: var(--brand-afi-blue-strong);
+    }
+
+    &[data-tone='destructive'] {
+      color: var(--error-foreground);
+    }
 
     &:hover:not(:disabled) {
       background-color: var(--button-ghost-hover); // navy 8 % tint

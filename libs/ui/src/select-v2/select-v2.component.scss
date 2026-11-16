@@ -165,9 +165,10 @@
 // ── Help / error message ─────────────────────────────────────────────────────
 .afi-select-v2__help {
   margin: 0;
-  font-size: var(--type-help-size);
+  // Caption size (12): set here, --type-help-size stays as it is for charts, avatars and menus.
+  font-size: var(--type-caption-size);
   font-weight: var(--type-help-weight);
-  line-height: var(--type-help-line-height);
+  line-height: var(--type-caption-line-height);
   color: var(--content-secondary);
 
   &--error {

@@ -79,6 +79,21 @@
     box-shadow: inset 0 0 0 var(--stroke-focus) var(--borders-focus);
   }
 
+  // ── Active — a field something else is filling (the calendar of a date range):
+  //    the focus look (border + inset ring) plus a soft halo. ──────────────────
+  &--active:not(&--error) {
+    border-color: var(--borders-focus);
+    box-shadow:
+      inset 0 0 0 var(--stroke-focus) var(--borders-focus),
+      0 0 0 var(--dimension-0-75) color-mix(in srgb, var(--borders-focus) 28%, transparent);
+  }
+
+  &--active#{&}--error {
+    box-shadow:
+      inset 0 0 0 var(--stroke-focus) var(--error-border),
+      0 0 0 var(--dimension-0-75) color-mix(in srgb, var(--error-border) 24%, transparent);
+  }
+
   // ── Error — light fill + error border; keeps a same-colour focus ring so the
   //    focus affordance stays visible without clashing with the blue ring.
   &--error {
@@ -188,9 +203,10 @@
 // ── Help / error message ─────────────────────────────────────────────────────
 .afi-input-v2__help {
   margin: 0;
-  font-size: var(--type-help-size);
+  // Caption size (12): set here, --type-help-size stays as it is for charts, avatars and menus.
+  font-size: var(--type-caption-size);
   font-weight: var(--type-help-weight);
-  line-height: var(--type-help-line-height);
+  line-height: var(--type-caption-line-height);
   color: var(--content-secondary);
 
   &--error {

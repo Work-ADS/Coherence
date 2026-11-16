@@ -22,7 +22,8 @@
  * - `md` (480px) — mid forms, detail panels, or moderate-complexity views.
  * - `lg` (640px) — rich-step workflows, comparison tables, or dense content.
  */
-export type DrawerV2Size = 'sm' | 'md' | 'lg';
+/** `sm` 360, `md` 400 (the default width every drawer had), `wide` 480, `lg` 640. */
+export type DrawerV2Size = 'sm' | 'md' | 'wide' | 'lg';
 
 /**
  * Edge the panel is anchored to.

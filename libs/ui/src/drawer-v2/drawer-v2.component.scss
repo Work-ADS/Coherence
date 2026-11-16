@@ -44,6 +44,11 @@
   }
 
   &--md {
+    max-inline-size: var(--dimension-100);
+  }
+
+  // The 480 token width: the old `md`, now its own size.
+  &--wide {
     max-inline-size: var(--width-drawer-md);
   }
 

@@ -1,0 +1,58 @@
+<afi-loading-overlay class="afi-financing-wrap" [visible]="busy()" [message]="busyLabel()">
+  <div class="afi-financing">
+    <div class="afi-financing__tiles">
+      @for (t of tiles(); track $index) {
+        <afi-card-v2
+          class="afi-metric-card afi-metric-card--tile"
+          [class.afi-metric-card--highlight]="t.highlight"
+          [style.grid-column]="'span ' + (t.span ?? 2)"
+          [showHeader]="false"
+        >
+          <span class="afi-metric-card__label">{{ t.label }}</span>
+          <b class="afi-metric-card__value">
+            {{ t.value }}
+            @if (t.unit) {
+              <small> {{ t.unit }}</small>
+            }
+          </b>
+          @if (t.footer) {
+            <span class="afi-metric-card__footer">{{ t.footer }}</span>
+          }
+        </afi-card-v2>
+      }
+    </div>
+    @if (feature(); as f) {
+      <div class="afi-metric-card afi-metric-card--feature afi-financing__feature">
+        @if (f.overline) {
+          <span class="afi-metric-card__overline">{{ f.overline }}</span>
+        }
+        <div class="afi-metric-card__ring" role="img" [attr.aria-label]="f.label || percent() + ' %'">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="afi-metric-card__ring-track" cx="50" cy="50" [attr.r]="ringRadius" />
+            <circle
+              class="afi-metric-card__ring-arc afi-financing__arc"
+              cx="50"
+              cy="50"
+              [attr.r]="ringRadius"
+              [attr.stroke-dasharray]="ringLength"
+              [attr.stroke-dashoffset]="dashOffset()"
+              [style.opacity]="percent() > 0 ? 1 : 0"
+              [style.--ring-c]="ringLength"
+              transform="rotate(-90 50 50)"
+            />
+          </svg>
+          <b class="afi-metric-card__ring-value"><span>{{ percent() }} %</span></b>
+        </div>
+        @if (f.text) {
+          <p class="afi-metric-card__text" [innerHTML]="f.text"></p>
+        }
+        @if (f.chip) {
+          <span class="afi-metric-card__chip">{{ f.chip }}</span>
+        }
+      </div>
+    }
+  </div>
+  @if (note()) {
+    <p class="afi-financing__note" [innerHTML]="note()"></p>
+  }
+</afi-loading-overlay>

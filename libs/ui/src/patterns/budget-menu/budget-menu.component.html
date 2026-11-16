@@ -1,0 +1,37 @@
+<afi-button-v2
+  variant="secondary"
+  [size]="size()"
+  ariaHasPopup="menu"
+  [ariaExpanded]="open()"
+  [ariaControls]="open() ? panelId : null"
+  (clicked)="toggle()"
+>
+  {{ label() }}
+  <svg class="afi-budget-menu__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m18 15-6-6-6 6" />
+  </svg>
+</afi-button-v2>
+@if (presence.mounted()) {
+  <afi-menu-v2
+    #panel
+    [id]="panelId"
+    [class]="panelClass()"
+    [attr.data-state]="presence.closing() ? 'closing' : null"
+    [ariaLabel]="label()"
+    (keydown)="onKey($event)"
+  >
+    @if (title()) {
+      <p class="afi-budget-menu__title">{{ title() }}</p>
+    }
+    @for (o of options(); track o.value) {
+      <afi-menu-item-v2 class="afi-budget-menu__item" (clicked)="pick(o.value)">
+        <span class="afi-budget-menu__item-text">
+          <b>{{ o.title }}</b>
+          @if (o.description) {
+            <span>{{ o.description }}</span>
+          }
+        </span>
+      </afi-menu-item-v2>
+    }
+  </afi-menu-v2>
+}

@@ -1,0 +1,8 @@
+<dl class="afi-summary-list-v2">
+  @for (row of rows(); track $index) {
+    <div class="afi-summary-list-v2__row" [class.afi-summary-list-v2__row--total]="row.total">
+      <dt class="afi-summary-list-v2__label">{{ row.label }}</dt>
+      <dd class="afi-summary-list-v2__value">{{ row.value }}</dd>
+    </div>
+  }
+</dl>

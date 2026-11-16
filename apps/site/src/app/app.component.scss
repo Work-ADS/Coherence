@@ -66,7 +66,7 @@ afi-top-bar {
 
 // ─── Nav bar ─────────────────────────────────────────────────────────────────
 // Figma AFI-FOUNDATIONS-MODERN 2974:5945. The bar carries
-// data-foundation="modern", so the --gap-navbar-* / IBM Plex tokens resolve to
+// data-foundation="modern", so the --gap-navbar-* / Libre Franklin tokens resolve to
 // their v2 values. Zones: logo (left) · menu (centered, flex-1) · language
 // select (right, in the top bar's end slot).
 .site-nav {
@@ -92,7 +92,7 @@ afi-top-bar {
 
   // ES/EN toggle, v2 skin. The segmented control is a v1 primitive that reads
   // v1 tokens — inside this modern-scoped zone we remap those tokens to their
-  // foundations-modern equivalents (IBM Plex, 13/16, neutral scale) instead of
+  // foundations-modern equivalents (Libre Franklin, 13/16, neutral scale) instead of
   // growing the primitive's API. Visual-parity-only override.
   // The track is TRANSPARENT (Garaje-style): the unselected option sits
   // directly on the bar's frost; only the selected thumb paints white.

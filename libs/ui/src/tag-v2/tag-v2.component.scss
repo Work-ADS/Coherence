@@ -11,7 +11,7 @@
 //                         kinds share identical outer geometry.
 //   [slot=iconStart]    = consumer-projected, decorative; sized by the consumer
 //                         to --icon-sm, colour inherited via currentColor.
-//   .afi-tag-v2__label  = IBM Plex label text style; colour inherits the kind.
+//   .afi-tag-v2__label  = Libre Franklin label text style; colour inherits the kind.
 
 :host {
   display: inline-block;
@@ -49,4 +49,37 @@
   line-height: var(--type-label-line-height);
   white-space: nowrap;
   color: inherit;
+}
+
+// Level glyph: three bars 3 px wide, 5 / 8 / 11 px tall, neutral; --on bars take
+// the action colour.
+.afi-tag-v2__level {
+  display: inline-flex;
+  align-items: flex-end;
+  flex: none;
+  gap: var(--dimension-0-5);
+  block-size: calc(var(--dimension-3) - var(--dimension-0-25));
+}
+
+.afi-tag-v2__bar {
+  display: block;
+  inline-size: calc(var(--dimension-0-5) + var(--dimension-0-25));
+  border-radius: var(--dimension-0-25);
+  background: var(--borders-default);
+
+  &:nth-child(1) {
+    block-size: calc(var(--dimension-1) + var(--dimension-0-25));
+  }
+
+  &:nth-child(2) {
+    block-size: var(--dimension-2);
+  }
+
+  &:nth-child(3) {
+    block-size: calc(var(--dimension-3) - var(--dimension-0-25));
+  }
+
+  &--on {
+    background: var(--brand-background-default);
+  }
 }

@@ -115,10 +115,15 @@
   font-size: var(--type-h4-size);
   font-weight: var(--type-h4-weight);
   line-height: var(--type-h4-line-height);
+  letter-spacing: var(--font-letter-spacing-heading);
   color: var(--content-primary);
 }
 
 .afi-drawer-v2__description {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dimension-1-5);
   margin: 0;
   font-family: var(--font-family-primary);
   font-size: var(--type-body-default-size);
@@ -140,6 +145,10 @@
   min-height: 0;
   overflow-y: auto;
   padding: var(--pad-drawer);
+  // Projected sections stack with a 20 px rhythm.
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-5);
 }
 
 // ─── Footer ──────────────────────────────────────────────────────────────────

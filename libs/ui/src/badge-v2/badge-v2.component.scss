@@ -11,7 +11,7 @@
 //                           and all tones share identical outer geometry.
 //   .afi-badge-v2__dot    = optional circle, aria-hidden, colour inherited
 //                           from the tone via currentColor.
-//   .afi-badge-v2__label  = IBM Plex "Label Small" text; colour inherits the tone.
+//   .afi-badge-v2__label  = Libre Franklin "Label Small" text; colour inherits the tone.
 //
 // Only Neutral carries a boundary (surface fill + hairline border); the four
 // semantic tones are borderless tinted fills straight from the AFI Modern
@@ -27,13 +27,19 @@
   justify-content: center;
   box-sizing: border-box;
   gap: var(--gap-control-md);
-  block-size: var(--height-badge);
+  block-size: var(--height-badge-sm); // 20 on its own
   padding-inline: var(--pad-control-sm);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-chip-sm);
   font-family: var(--font-family-primary);
 
   // Each tone sets: pill fill + label colour, the dot halo (subtle -300 ring)
   // and the dot indicator (solid core). Only Neutral carries a boundary.
+  // md = 24, for a badge in a row of Tags.
+  &--md {
+    block-size: var(--height-badge-md);
+    border-radius: var(--radius-chip);
+  }
+
   &--neutral {
     background: var(--background-surface);
     border: var(--stroke-default) solid var(--borders-default);

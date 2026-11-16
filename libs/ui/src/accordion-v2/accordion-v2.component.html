@@ -1,0 +1,17 @@
+<details
+  class="afi-accordion-v2"
+  [class.afi-accordion-v2--info]="tone() === 'info'"
+  [attr.name]="name()"
+  [open]="open()"
+  (toggle)="onToggle($event)"
+>
+  <summary class="afi-accordion-v2__summary">
+    {{ summary() }}
+    <span class="afi-accordion-v2__chev" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </span>
+  </summary>
+  <ng-content />
+</details>

@@ -140,6 +140,9 @@ export class TableV2Component {
     () => this.loadingLabel() ?? this.uiCopy?.()?.loading ?? 'Cargando\u2026',
   );
   readonly density = input<TableV2Density>('default');
+
+  /** Shell outline: `subtle` (inside a bordered card) lightens the border; `raised` adds the card shadow. */
+  readonly outline = input<'default' | 'subtle' | 'raised'>('default');
   readonly rowHoverable = input<boolean>(true);
   readonly rowActions = input<TableV2RowAction[]>([]);
   readonly actionsReveal = input<TableV2ActionsReveal>('hover');

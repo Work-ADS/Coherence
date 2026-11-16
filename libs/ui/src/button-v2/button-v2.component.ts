@@ -46,6 +46,9 @@ export class ButtonV2Component {
     () => this.loadingLabel() ?? this.uiCopy?.()?.loading ?? 'Cargando\u2026',
   );
   readonly fullWidth = input<boolean>(false);
+
+  /** One light sweep across a primary button (the single next step on a screen). */
+  readonly shine = input<boolean>(false);
   readonly ariaLabel = input<string | null>(null);
 
   /** Menu-trigger support: reflected as `aria-expanded` when non-null. */
@@ -63,6 +66,7 @@ export class ButtonV2Component {
     const parts = ['btn-v2', `btn-v2--${this.variant()}`, `btn-v2--${this.size()}`];
     if (this.fullWidth()) parts.push('btn-v2--full');
     if (this.loading()) parts.push('btn-v2--loading');
+    if (this.shine() && this.variant() === 'primary') parts.push('btn-v2--shine');
     return parts.join(' ');
   });
 

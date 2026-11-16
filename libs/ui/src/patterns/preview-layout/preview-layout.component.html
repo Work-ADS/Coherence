@@ -1,0 +1,14 @@
+<div class="afi-preview-layout__main"><ng-content /></div>
+<aside class="afi-preview-layout__panel" [class.is-open]="open()">
+  @if (mobile() === 'sheet') {
+    <afi-sheet-bar-v2
+      class="afi-preview-layout__bar"
+      [text]="sheetSummary()"
+      [expanded]="open()"
+      [controls]="panelId"
+      (clicked)="open.set(!open())"
+    />
+  }
+  <div class="afi-preview-layout__panel-in" [id]="panelId"><ng-content select="[slot=panel]" /></div>
+</aside>
+<div class="afi-preview-layout__actions"><ng-content select="[slot=actions]" /></div>

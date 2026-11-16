@@ -1,0 +1,25 @@
+// afi-animated-number-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → AnimatedNumber (+ .afi-visually-hidden).
+
+:host {
+  display: inline-block;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.afi-animated-number-v2 {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+
+  // Screen-reader copy: the final value, visually hidden.
+  &__sr {
+    position: absolute;
+    inline-size: var(--dimension-0-25);
+    block-size: var(--dimension-0-25);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

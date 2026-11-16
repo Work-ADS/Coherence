@@ -1,0 +1,17 @@
+<afi-card-v2 [class]="cardClass()" [choice]="true" [selected]="checked()" [showHeader]="false">
+  <span class="afi-choice-card__media" aria-hidden="true"><ng-content select="[slot=media]" /></span>
+  <afi-radio-v2
+    [value]="value()"
+    [name]="name()"
+    [ariaLabel]="title()"
+    [selected]="checked()"
+    [disabled]="disabled()"
+    (selectedChange)="onSelected($event)"
+  />
+  <span class="afi-card-v2__choice-text">
+    <b class="afi-card-v2__choice-title">{{ title() }}</b>
+    @if (help()) {
+      <small class="afi-card-v2__choice-help">{{ help() }}</small>
+    }
+  </span>
+</afi-card-v2>

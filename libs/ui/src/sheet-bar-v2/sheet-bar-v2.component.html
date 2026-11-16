@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="afi-sheet-bar-v2"
+  [attr.aria-expanded]="expanded() ? 'true' : 'false'"
+  [attr.aria-controls]="controls()"
+  (click)="clicked.emit($event)"
+>
+  <span class="afi-sheet-bar-v2__text">{{ text() }}</span>
+  <span class="afi-sheet-bar-v2__chevron" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </span>
+</button>

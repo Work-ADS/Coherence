@@ -59,7 +59,7 @@
   box-sizing: border-box;
   inline-size: var(--size-radio);
   block-size: var(--size-radio);
-  border: var(--stroke-default) solid var(--borders-default);
+  border: var(--stroke-default) solid var(--borders-control);
   border-radius: var(--radius-full);
   background: var(--control-background-default);
   transition:
@@ -89,7 +89,7 @@
 
   // Hover (pointer over the whole row) — only on an enabled control.
   .afi-radio-v2:hover:not(.afi-radio-v2--disabled) & {
-    border-color: var(--borders-hover);
+    border-color: var(--borders-control-hover);
     background: var(--control-background-hover);
   }
 
@@ -101,7 +101,7 @@
   // Pressed — the empty ring deepens a step; the selected ring goes to the brand
   // pressed tone. Sits alongside the squish transform above.
   .afi-radio-v2:active:not(.afi-radio-v2--disabled) & {
-    border-color: var(--borders-hover);
+    border-color: var(--borders-control-hover);
     background: var(--control-background-active);
   }
 
@@ -144,9 +144,9 @@
 }
 
 .afi-radio-v2__label {
-  font-size: var(--type-body-small-size);
+  font-size: var(--dimension-3-25);
   font-weight: var(--type-body-small-weight);
-  line-height: var(--type-body-small-line-height);
+  line-height: var(--dimension-4-5);
   color: var(--content-primary);
 
   .afi-radio-v2--disabled & {
@@ -169,4 +169,20 @@
   .afi-radio-v2:active .afi-radio-v2__ring {
     transform: none;
   }
+}
+
+// Inside a whole-card choice (afi-card-v2 choice): the input covers the card so
+// the whole card clicks; the ring aligns with the first text line.
+:host-context(.afi-card-v2--choice) .afi-radio-v2__input {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+:host-context(.afi-card-v2--choice) .afi-radio-v2__ring {
+  margin-block-start: var(--dimension-0-25);
+}
+
+:host-context(.afi-card-v2--choice:not(.afi-card-v2--selected):hover) .afi-radio-v2__ring {
+  border-color: var(--borders-control-hover);
 }

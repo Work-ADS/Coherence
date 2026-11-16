@@ -1,0 +1,198 @@
+// =============================================================================
+// afi-theme.scss — the Afi Apps theme on top of the generated foundations
+// =============================================================================
+// HAND-AUTHORED (not generated). Ported from the "Afi Apps Design System"
+// artifact (v81, v83, v84, v90; 2026-11-16). Imported LAST by index.scss, so it
+// wins over the Figma-generated files and survives `generate-foundations.mjs`.
+//
+//   Figma  →  generated primitive-*/semantic-* files   (do not edit)
+//   Afi    →  this file                                 (edit here)
+//
+// What it carries: Afi navy as the brand colour, Libre Franklin (self-hosted
+// build with tabular figures), the soft radii, the heading/figure letter
+// spacing, the 12/16 help text, accessible control borders, chart roles,
+// energy scale, accent + highlight surfaces, glass bars, and the motion layer
+// (the --mo-* primitives that every --motion-* role points at).
+//
+// Keep in step with the DS artifact: when a token changes there, change it here.
+// =============================================================================
+
+// Self-hosted Libre Franklin v3.000 (latin, variable 100–900) with tabular
+// figures as the DEFAULT digits (Google's build has none). Renamed
+// 'Libre Franklin Afi' as the SIL OFL 1.1 asks for modified versions.
+// File: apps/site/src/assets/fonts/ (served at /assets/fonts/).
+@font-face {
+  font-family: 'Libre Franklin Afi';
+  src: url('/assets/fonts/LibreFranklinAfi-VF.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+[data-foundation="modern"] {
+  // ── Type ───────────────────────────────────────────────────────────────────
+  --font-family-primary: 'Libre Franklin Afi', 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-mono: var(--font-family-primary);
+  --font-letter-spacing-heading: -0.02em;   // h1–h4, display
+  --font-letter-spacing-figure: -0.03em;    // display, metric, big figures
+
+  --type-display-weight: var(--font-weight-semibold);
+  --type-field-label-size: var(--dimension-3-25);          // 13/18/500: Input, Select, RadioGroup legend
+  --type-field-label-weight: var(--font-weight-medium);
+  --type-field-label-line-height: var(--dimension-4-5);
+  --type-help-size: var(--dimension-3);                    // 12/16 (was 10/12)
+  --type-help-line-height: var(--dimension-4);
+
+  // ── Colour primitives ──────────────────────────────────────────────────────
+  // Afi navy (Azul profundo): 700 rest, 600 hover, 800 pressed.
+  --color-afi-navy-600: #174557;
+  --color-afi-navy-700: #062d3f;
+  --color-afi-navy-800: #052636;
+  // Brand marks, read off assets/logos/afi-color.svg.
+  --brand-afi-blue: #007cbc;
+  --brand-afi-blue-strong: #0069a0;     // text links on a tinted hover, 5.4:1 on white
+  --brand-afi-blue-light: #8fb0ff;
+  --brand-afi-ink: #141414;
+  // Accent highlight ramps (lime default, pink via data-accent="pink").
+  --color-accent-lime-100: #fff3a6;
+  --color-accent-lime-300: #eef25f;
+  --color-accent-lime-500: #b5db4f;
+  --color-accent-pink-100: #ffc4c0;
+  --color-accent-pink-300: #f877aa;
+  --color-accent-pink-500: #d65bb8;
+
+  // ── Semantic colour roles ──────────────────────────────────────────────────
+  --brand-background-default: var(--color-afi-navy-700);
+  --brand-background-hover: var(--color-afi-navy-600);
+  --brand-background-pressed: var(--color-afi-navy-800);
+  --borders-strong: var(--color-afi-navy-700);
+  --borders-control: var(--color-neutral-500);          // 3.08:1 on white (WCAG 1.4.11)
+  --borders-control-hover: var(--color-neutral-600);
+  --borders-subtle: var(--color-neutral-200);           // lines inside a bordered container
+  --background-inverse: var(--color-neutral-900);       // toast pill; not authored in Figma yet
+  --background-subtle: rgba(0, 0, 0, 0.08);             // faint fill over a tinted or accent surface
+  --overlay-blanket: #1f232899;
+  --z-overlay: 1000;
+  --z-floating: 50;
+
+  // Chart roles read the data-viz neutrals (same values as Sarevi).
+  --chart-axis-primary: var(--color-data-viz-neutral-axis);
+  --chart-axis-secondary: var(--color-data-viz-neutral-axis);
+  --chart-axis-tertiary: var(--color-data-viz-neutral-axis);
+  --chart-grid-primary: var(--color-data-viz-neutral-grid);
+  --chart-grid-secondary: var(--color-data-viz-neutral-grid);
+  --chart-grid-tertiary: var(--color-data-viz-neutral-grid);
+  --chart-labels-primary: var(--color-data-viz-neutral-label);
+  --chart-labels-secondary: var(--color-data-viz-neutral-label);
+  --chart-labels-tertiary: var(--color-data-viz-neutral-label);
+  --chart-tooltip-background: var(--background-surface);
+  --chart-tooltip-border: var(--borders-default);
+  --chart-tooltip-text: var(--content-primary);
+
+  // Afi-blue gradient of a highlighted figure (MetricCard --highlight), 135deg.
+  --highlight-gradient-from: color-mix(in srgb, var(--brand-afi-blue) 78%, var(--color-afi-navy-700));
+  --highlight-gradient-via: var(--brand-afi-blue);
+  --highlight-gradient-to: color-mix(in srgb, var(--brand-afi-blue) 78%, var(--brand-afi-blue-light));
+
+  // Accent highlight ("look here", never "click here"): one hero surface that
+  // carries the result. Never for a clickable thing.
+  --accent-highlight-from: var(--color-accent-lime-100);
+  --accent-highlight-base: var(--color-accent-lime-300);
+  --accent-highlight-to: var(--color-accent-lime-500);
+  --accent-highlight-stop-to: 100%;
+  --accent-highlight-wash: rgba(255, 255, 255, 0.45);
+  --accent-highlight-wash-soft: rgba(255, 255, 255, 0.25);
+
+  // Glass bars: the translucent blurred surface a sticky bar takes once the
+  // page has scrolled under it (app header, stepper bar, sheet bar).
+  --bar-glass-background: color-mix(in srgb, var(--background-surface) 72%, transparent);
+  --bar-glass-filter: blur(var(--dimension-3-5)) saturate(1.3);
+
+  // Media tile gradients (landing cards): light Afi blue at rest, strong on hover.
+  --card-media-gradient: linear-gradient(180deg, #8ccbef, #4baee3);
+  --card-media-gradient-hover: linear-gradient(180deg, #2e9ad6, #006aa3);
+
+  // Energy certificate scale (regulatory, not brand: identical in every skin).
+  --energy-a: #1e9e4a; --energy-a-on: #ffffff;
+  --energy-b: #5db53b; --energy-b-on: #ffffff;
+  --energy-c: #b9cb1a; --energy-c-on: #1c2200;
+  --energy-d: #f2c200; --energy-d-on: #2b2200;
+  --energy-e: #f59b00; --energy-e-on: #2b1800;
+  --energy-f: #ec6a1a; --energy-f-on: #ffffff;
+  --energy-g: #d5261e; --energy-g-on: #ffffff;
+
+  // ── Shape and size ─────────────────────────────────────────────────────────
+  // Soft radii: a middle ground between the square Modern radii and full pills.
+  //   control = buttons, inputs, selects  chip = tags, badges  surface = cards, dialogs, menus
+  --radius-control: var(--dimension-3);     // 12
+  --radius-chip: var(--dimension-2);        // 8
+  --radius-surface: var(--dimension-4);     // 16
+  // Radius follows the control's height so the small sizes do not turn into pills:
+  // ~0.33-0.38 x height (lg 40 and md 32 keep --radius-control, sm 28 = 10, xs 24 = 8;
+  // badges 24 = --radius-chip, 20 = --radius-chip-sm).
+  --radius-control-sm: var(--dimension-2-5);   // 10, height-component-sm (28)
+  --radius-control-xs: var(--dimension-2);     // 8,  height-component-xs (24)
+  --radius-chip-sm: var(--dimension-1-5);      // 6,  height-badge-sm (20)
+  --radius-md: var(--radius-chip);
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-surface);
+  --height-badge-sm: var(--dimension-5);    // 20
+  --height-badge-md: var(--dimension-6);    // 24 (the default badge)
+  --height-badge: var(--height-badge-md);
+  --size-radio-dot: var(--dimension-1-5);
+  --dimension-0-75: 3px;                    // the 3 px gap between small chips
+
+  // A bar stuck over scrolling content.
+  --elevation-sticky: var(--dimension-0) var(--dimension-2) var(--dimension-5) var(--dimension-0) rgba(20, 24, 36, 0.1), var(--dimension-0) var(--dimension-0-25) var(--dimension-0-75) var(--dimension-0) rgba(20, 24, 36, 0.06);
+  --elevation-sticky-soft: var(--dimension-0) var(--dimension-2) var(--dimension-5) var(--dimension-0) rgba(20, 24, 36, 0.1);
+
+  // ── Motion ─────────────────────────────────────────────────────────────────
+  // One layer: the --mo-* primitives below are the single source and every
+  // --motion-* role points at them. Dive Club easing: the move reads as done in
+  // ~200 ms and the rest is a cushion.
+  --mo-ease-out: cubic-bezier(0.16, 1, 0.3, 1);          --mo-dur-out: 400ms;
+  --mo-ease-out-spring: cubic-bezier(0.34, 1.35, 0.5, 1); --mo-dur-out-spring: 1000ms;
+  --mo-ease-in-out: cubic-bezier(0.7, 0, 0.15, 1);       --mo-dur-in-out: 800ms;
+  --mo-ease-in-out-spring: cubic-bezier(0.7, 0, 0.2, 1.3); --mo-dur-in-out-spring: 1500ms;
+  --mo-ease-exit: cubic-bezier(0.7, 0, 0.15, 1);         --mo-dur-exit: 300ms;   // everything that closes or leaves
+  --mo-dur-fold: 450ms;                                  // a Reveal folding its height
+  --mo-ease-grow: cubic-bezier(0.34, 1.7, 0.5, 1);       --mo-dur-grow: 720ms;   // PropertyModel trees grow
+  --mo-ease-shrink: cubic-bezier(0.4, 0, 1, 1);          --mo-dur-shrink: 200ms; // ...and drop back
+  --mo-dur-press: 80ms;                                  // press feedback: deliberately instant
+  --mo-dur-spin: 800ms;                                  // one turn of a loading spinner
+
+  --motion-duration-fast: var(--mo-dur-out);
+  --motion-duration-base: var(--mo-dur-out);
+  --motion-duration-slow: var(--mo-dur-out);
+  --motion-duration-slower: var(--mo-dur-in-out);
+  --motion-easing-standard: var(--mo-ease-out);
+  --motion-easing-enter: var(--mo-ease-out);
+  --motion-easing-exit: var(--mo-ease-exit);
+  --motion-easing-spring: var(--mo-ease-out-spring);
+  --motion-reveal-duration-light: var(--mo-dur-out);
+  // semantic names for the layer
+  --motion-duration-spring: var(--mo-dur-out-spring);
+  --motion-duration-move: var(--mo-dur-in-out);
+  --motion-easing-move: var(--mo-ease-in-out);
+  --motion-duration-move-spring: var(--mo-dur-in-out-spring);
+  --motion-easing-move-spring: var(--mo-ease-in-out-spring);
+  --motion-duration-close: var(--mo-dur-exit);
+  --motion-easing-close: var(--mo-ease-exit);
+  --motion-duration-fold: var(--mo-dur-fold);
+}
+
+// The spring as a real damped spring (linear() sampling); the cubic-bezier above is the fallback.
+@supports (transition-timing-function: linear(0, 1)) {
+  [data-foundation="modern"] {
+    --mo-ease-out-spring: linear(0, 0.048, 0.1653, 0.318, 0.4804, 0.6345, 0.7694, 0.8794, 0.9631, 1.0218, 1.0587, 1.0778, 1.0835, 1.0798, 1.0701, 1.0575, 1.0439, 1.031, 1.0196, 1.0104, 1.0033, 0.9983, 0.9952, 0.9935, 0.993, 0.9933, 0.9941, 0.9952, 0.9963, 0.9974, 0.9983, 0.9991, 0.9997, 1.0001, 1.0004, 1.0005, 1.0006, 1.0006, 1.0005, 1);
+  }
+}
+
+// Accent highlight, pink ramp: set data-accent="pink" on any ancestor.
+[data-foundation="modern"] [data-accent='pink'],
+[data-foundation="modern"][data-accent='pink'] {
+  --accent-highlight-from: var(--color-accent-pink-100);
+  --accent-highlight-base: var(--color-accent-pink-300);
+  --accent-highlight-to: var(--color-accent-pink-500);
+}

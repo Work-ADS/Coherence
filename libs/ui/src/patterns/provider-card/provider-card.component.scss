@@ -1,0 +1,75 @@
+// afi-provider-card — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → ProviderCard (bundle.css, v90).
+
+.afi-provider-card-host {
+  display: block;
+}
+
+.afi-provider-card > .afi-card-v2__body {
+  display: contents;
+}
+
+.afi-provider-card.afi-card-v2 {
+  display: grid;
+  grid-template-columns: var(--dimension-55) minmax(0, 1fr);
+  gap: var(--dimension-10);
+  align-items: start;
+  padding: var(--dimension-8);
+}
+
+.afi-provider-card__logo {
+  block-size: var(--dimension-30);
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--radius-lg);
+  background: var(--control-background-default);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--dimension-3);
+  font-size: var(--type-body-small-size);
+  color: var(--content-secondary);
+  overflow: hidden;
+
+  img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+// A projected logo replaces the placeholder text.
+.afi-provider-card__logo:has(> :not(.afi-provider-card__logo-label)) .afi-provider-card__logo-label {
+  display: none;
+}
+
+.afi-provider-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-1);
+  align-items: flex-start;
+
+  > p {
+    margin: 0;
+  }
+
+  > [slot='action'] {
+    margin-top: var(--dimension-5);
+  }
+}
+
+.afi-provider-card__body > .afi-provider-card__description {
+  margin-bottom: var(--dimension-3);
+}
+
+.afi-provider-card__body > .afi-provider-card__question {
+  margin-top: var(--dimension-3);
+  font-weight: 600;
+  color: var(--content-primary);
+}
+
+@media (max-width: 960px) {
+  .afi-provider-card.afi-card-v2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dimension-5);
+  }
+}

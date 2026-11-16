@@ -1,0 +1,39 @@
+<afi-card-v2
+  class="afi-measure-row"
+  [class.is-selected]="selected()"
+  [class.is-blocked]="blocked()"
+  [showHeader]="false"
+  [interactive]="canToggle()"
+  (click)="onCard($event)"
+>
+  <afi-checkbox-v2
+    [checked]="selected()"
+    (checkedChange)="selected.set($event)"
+    [disabled]="!canToggle()"
+    [ariaLabel]="ariaLabel()"
+  />
+  <div class="afi-measure-row__main">
+    <div class="afi-measure-row__name">{{ name() }}</div>
+    <div class="afi-measure-row__tags"><ng-content select="[slot=tags]" /></div>
+    @if (note()) {
+      <div class="afi-measure-row__note">{{ note() }}</div>
+    }
+  </div>
+  <div class="afi-measure-row__amount">
+    <b>{{ amount() }}</b>
+    @if (fee()) {
+      <small>{{ fee() }}</small>
+    }
+  </div>
+  @if (hasDetails()) {
+    <div class="afi-measure-row__actions">
+      <afi-link-v2 (clicked)="onAction()">{{ actionLabel() }}</afi-link-v2>
+    </div>
+  }
+</afi-card-v2>
+@if (hasDetails()) {
+  <afi-drawer-v2 [open]="detailsOpen()" (openChange)="detailsOpen.set($event)" [size]="drawerSize()" [title]="name()">
+    <ng-content select="[slot=details]" />
+    <ng-content select="[slot=footer]" ngProjectAs="[slot=footer]" />
+  </afi-drawer-v2>
+}

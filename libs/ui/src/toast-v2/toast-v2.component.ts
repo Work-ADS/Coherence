@@ -7,7 +7,7 @@ import type { ToastV2Placement } from './toast-v2.variants';
  * Toast v2 — identity v2 (foundations-modern).
  *
  * The v2 successor of `afi-toast`: same anatomy and same contract, restyled onto
- * the modern semantic layer (inverse surface, IBM Plex Sans, control gaps,
+ * the modern semantic layer (inverse surface, Libre Franklin, control gaps,
  * motion tokens). Renders correctly only inside a `[data-foundation="modern"]`
  * scope.
  *

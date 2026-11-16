@@ -70,6 +70,7 @@ interface PanelCoords {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MenuV2Component, MenuItemV2Component],
+  host: { '[class.afi-select-v2--open]': 'open()' },
   templateUrl: './select-v2.component.html',
   styleUrls: ['./select-v2.component.scss'],
 })

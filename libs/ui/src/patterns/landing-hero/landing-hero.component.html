@@ -1,0 +1,31 @@
+<div class="afi-landing-hero__text">
+  @if (eyebrow()) {
+    <div class="afi-landing-hero__eyebrow"><afi-tag-v2 [label]="eyebrow()!" /></div>
+  }
+  <h1 class="afi-landing-hero__title">{{ title() }}</h1>
+  @if (lead()) {
+    <p class="afi-landing-hero__lead">{{ lead() }}</p>
+  }
+  @if (steps().length) {
+    <ol class="afi-landing-hero__steps">
+      @for (s of steps(); track $index) {
+        <li [class.is-current]="$index === 0">
+          <span class="afi-landing-hero__num" aria-hidden="true">{{ $index + 1 }}</span>
+          <span class="afi-landing-hero__step">
+            <span class="afi-landing-hero__step-title">{{ s.title }}</span>
+            @if (s.description) {
+              <span class="afi-landing-hero__step-text">{{ s.description }}</span>
+            }
+          </span>
+        </li>
+      }
+    </ol>
+  }
+</div>
+<div class="afi-landing-hero__choices">
+  @if (question()) {
+    <p class="afi-landing-hero__question">{{ question() }}</p>
+  }
+  <div class="afi-landing-hero__cards"><ng-content /></div>
+  <ng-content select="[slot=footer]" />
+</div>

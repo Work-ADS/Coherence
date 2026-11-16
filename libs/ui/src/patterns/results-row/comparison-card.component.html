@@ -1,0 +1,8 @@
+<afi-card-v2 class="afi-comparison-card" [showHeader]="false" role="region" [attr.aria-label]="title()">
+  <span class="afi-comparison-card__title">{{ title() }}</span>
+  <b class="afi-comparison-card__value">{{ value() }}</b>
+  @if (caption()) {
+    <small class="afi-comparison-card__caption">{{ caption() }}</small>
+  }
+  <afi-comparison-meter-v2 class="afi-comparison-card__meter" [before]="before()" [after]="after()" />
+</afi-card-v2>

@@ -1,0 +1,151 @@
+// afi-preview-panel — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → PreviewPanel (bundle.css, v90).
+// The host is `display: contents` so the card (`.afi-preview-panel`) is a direct
+// flex/sticky child of the layout; afi-card-v2's body is flattened the same way.
+
+.afi-preview-panel-host {
+  display: contents;
+}
+
+.afi-preview-panel > .afi-card-v2__body {
+  display: contents;
+}
+
+.afi-preview-panel.afi-card-v2 {
+  position: relative;
+  gap: var(--dimension-5);
+}
+
+.afi-preview-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--dimension-1) var(--dimension-3);
+  flex-wrap: wrap;
+}
+
+.afi-preview-panel__title {
+  font-size: var(--dimension-4-5);
+  font-weight: 600;
+  margin: 0;
+}
+
+.afi-preview-panel__live {
+  font-size: var(--type-body-small-size);
+  color: var(--content-secondary);
+}
+
+.afi-preview-panel__empty {
+  margin: 0;
+  color: var(--content-secondary);
+  font-size: var(--type-body-default-size);
+}
+
+.afi-preview-panel__note {
+  margin: 0;
+  font-size: var(--type-body-small-size);
+  color: var(--content-secondary);
+}
+
+// Each projected block (table, metric cards…) is one row of the panel.
+.afi-preview-panel > .afi-card-v2__body > :not(.afi-preview-panel__head):not(.afi-preview-panel__busy) {
+  min-width: 0;
+}
+
+// Tables inside get the compact Sarevi spacing.
+.afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__th-label) {
+  white-space: nowrap;
+}
+
+.afi-preview-panel :is(.afi-table-v2__th--end, .afi-table-v2__td--end) {
+  width: 1%;
+}
+
+.afi-preview-panel .afi-table-v2__scroll {
+  overflow-y: hidden;
+}
+
+.afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__td) {
+  padding-inline: var(--dimension-2-5);
+}
+
+.afi-preview-panel .afi-table-v2__td--end .afi-table-v2__cell-text {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .afi-preview-panel.afi-card-v2 {
+    padding: var(--dimension-3);
+  }
+
+  .afi-preview-panel :is(.afi-table-v2__th, .afi-table-v2__td) {
+    padding-inline: var(--dimension-1-5);
+  }
+
+  .afi-preview-panel :is(.afi-table-v2__th-label, .afi-table-v2__cell-text) {
+    font-size: var(--type-body-small-size);
+  }
+
+  .afi-preview-panel .afi-table-v2__td--end .afi-table-v2__cell-text {
+    white-space: normal;
+  }
+}
+
+// Busy: everything under the title blurs, the spinner sits on top.
+.afi-preview-panel > .afi-card-v2__body > :not(.afi-preview-panel__head):not(.afi-preview-panel__busy) {
+  transition:
+    filter var(--motion-duration-base) var(--motion-easing-move),
+    opacity var(--motion-duration-base) var(--motion-easing-move);
+}
+
+.afi-preview-panel.is-busy > .afi-card-v2__body > :not(.afi-preview-panel__head):not(.afi-preview-panel__busy) {
+  filter: blur(calc(var(--dimension-1-5) + var(--dimension-0-25)));
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.afi-preview-panel__busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dimension-3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-duration-base) var(--motion-easing-move);
+}
+
+.afi-preview-panel.is-busy .afi-preview-panel__busy {
+  opacity: 1;
+  transition-delay: 200ms;
+}
+
+.afi-preview-panel__spinner {
+  inline-size: var(--dimension-10);
+  block-size: var(--dimension-10);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: var(--dimension-1) solid color-mix(in srgb, var(--brand-background-default) 18%, var(--background-surface));
+  border-top-color: var(--brand-background-default);
+}
+
+.afi-preview-panel__busy-label {
+  font-weight: 600;
+  font-size: var(--type-body-default-size);
+  color: var(--content-primary);
+}
+
+@keyframes afi-preview-panel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .afi-preview-panel.is-busy .afi-preview-panel__spinner {
+    animation: afi-preview-panel-spin var(--mo-dur-spin, 800ms) linear infinite;
+  }
+}

@@ -1,0 +1,118 @@
+// afi-property-model — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → display/PropertyModel (bundle.css, v90).
+// Motion tokens: --mo-dur-grow / --mo-ease-grow (trees up), --mo-dur-shrink /
+// --mo-ease-shrink (trees down), --mo-dur-in-out / --mo-ease-out (colour in),
+// --mo-dur-exit (colour out); all from foundations-modern/afi-theme.scss.
+
+.afi-property-model {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  user-select: none;
+
+  img {
+    position: absolute;
+    display: block;
+    max-width: none;
+    -webkit-user-drag: none;
+  }
+}
+
+.afi-property-model__base,
+.afi-property-model__color {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+// At rest: the white maquette.
+.afi-property-model__base {
+  filter: grayscale(1) contrast(0.85) brightness(1.12);
+}
+
+.afi-property-model__color {
+  opacity: 0;
+  transition: opacity var(--mo-dur-exit) var(--mo-ease-out);
+}
+
+.afi-property-model__tree {
+  transform: scale(0);
+  transform-origin: 50% 97%;
+  transition: transform var(--mo-dur-shrink) var(--mo-ease-shrink);
+}
+
+.afi-property-model__tree--l {
+  left: 9.25%;
+  top: 55.3%;
+  inline-size: 14.16%;
+  block-size: 21.7%;
+}
+
+.afi-property-model__tree--r {
+  left: 78.9%;
+  top: 56.6%;
+  inline-size: 12.7%;
+  block-size: 20.1%;
+}
+
+.afi-property-model__tree--v {
+  left: 6.03%;
+  top: 53.1%;
+  inline-size: 14.66%;
+  block-size: 24%;
+}
+
+// Active: its own hover, `is-active`, or the card / link / button / label that
+// holds it being hovered or focused.
+:is(
+    .afi-property-model.is-active,
+    .afi-property-model:hover,
+    :is(afi-media-card, .afi-media-card, .afi-card-v2, afi-card-v2, a, button, label, [data-property-model-trigger]):is(:hover, :focus-visible, :focus-within)
+      .afi-property-model
+  )
+  .afi-property-model__color {
+  opacity: 1;
+  transition: opacity var(--mo-dur-in-out) var(--mo-ease-out) 150ms;
+}
+
+:is(
+    .afi-property-model.is-active,
+    .afi-property-model:hover,
+    :is(afi-media-card, .afi-media-card, .afi-card-v2, afi-card-v2, a, button, label, [data-property-model-trigger]):is(:hover, :focus-visible, :focus-within)
+      .afi-property-model
+  )
+  .afi-property-model__tree {
+  transform: scale(1);
+  transition: transform var(--mo-dur-grow) var(--mo-ease-grow);
+}
+
+// The trees grow one after another.
+:is(
+    .afi-property-model.is-active,
+    .afi-property-model:hover,
+    :is(afi-media-card, .afi-media-card, .afi-card-v2, afi-card-v2, a, button, label, [data-property-model-trigger]):is(:hover, :focus-visible, :focus-within)
+      .afi-property-model
+  )
+  :is(.afi-property-model__tree--l, .afi-property-model__tree--v) {
+  transition-delay: 60ms;
+}
+
+:is(
+    .afi-property-model.is-active,
+    .afi-property-model:hover,
+    :is(afi-media-card, .afi-media-card, .afi-card-v2, afi-card-v2, a, button, label, [data-property-model-trigger]):is(:hover, :focus-visible, :focus-within)
+      .afi-property-model
+  )
+  .afi-property-model__tree--r {
+  transition-delay: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-property-model__color,
+  .afi-property-model__tree {
+    transition: none !important;
+  }
+}

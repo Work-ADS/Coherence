@@ -344,13 +344,29 @@ export interface WorkbenchCopy {
   chartBreakdownStats: string;
   chartBreakdownStructure: string;
   chartBreakdownHint: string;
+  radiiHint: string;
+  badgeSizeTitle: string;
+  tagImpactTitle: string;
+  cardChoiceTitle: string;
+  cardInteractiveTitle: string;
+  tooltipTitle: string;
+  tooltipHint: string;
+  tableHighlightTitle: string;
+  toastPlacementTitle: string;
+  chartLineTitle: string;
+  chartDumbbellTitle: string;
+  hintOverlays: string;
+  hintMeters: string;
+  hintContent: string;
+  hintForms: string;
+  hintPatterns: string;
 }
 
 const ES: WorkbenchCopy = {
   navLabel: 'Índice de componentes',
   title: 'Identidad v2 — workbench',
   subtitle:
-    'Primitivas foundations-modern · IBM Plex Sans · tokens scoped [data-foundation="modern"]',
+    'Primitivas foundations-modern · Libre Franklin (Afi, self-hosted) · tokens scoped [data-foundation="modern"]',
 
   save: 'Guardar',
   cancel: 'Cancelar',
@@ -680,13 +696,29 @@ const ES: WorkbenchCopy = {
     'Ordenado de mayor a menor peso. Orientación horizontal para que los nombres de cada clase se lean completos.',
   chartBreakdownHint:
     'Horizontal porque las categorías no son una serie temporal y los nombres son largos. Ordenado por valor: el ranking es la pregunta que responde.',
+  radiiHint: 'Radio según la altura: xs 8, sm 10, md y lg 12 (tokens de radio del control). Mismo criterio en Button, Input y Select.',
+  badgeSizeTitle: 'size · sm 20 · md 24',
+  tagImpactTitle: 'level · Impacto bajo, medio, alto (1–3)',
+  cardChoiceTitle: 'choice · tarjeta de elección (sin seleccionar, seleccionada)',
+  cardInteractiveTitle: 'interactive y subtle',
+  tooltipTitle: 'position · top, bottom, left, right, auto · align start',
+  tooltipHint: 'Pasa el ratón o enfoca con teclado. El bocadillo se saca a un portal: ningún contenedor con scroll lo recorta.',
+  tableHighlightTitle: 'highlightedRowKey · fila resaltada (pedido #52006)',
+  toastPlacementTitle: 'placement · bottom-end',
+  chartLineTitle: 'Línea · evolución del ahorro acumulado',
+  chartDumbbellTitle: 'Mancuerna · consumo antes y después',
+  hintOverlays: 'Popover, sticky bar y sheet bar: superficies ancladas al contenido. Cada una con todos sus estados.',
+  hintMeters: 'Medidores: todos comparten la escala y los tokens de acción; before/after solo cambia el tono.',
+  hintContent: 'Contenido de apoyo de las simulaciones: avisos, desplegables, enlaces y listas de resumen.',
+  hintForms: 'Slider con valor, unidad y etiquetas de extremo; los tamaños siguen los tokens de control.',
+  hintPatterns: 'Patrones Sarevi: composiciones de primitivas v2 (selectores afi-*, sin sufijo -v2).',
 };
 
 const EN: WorkbenchCopy = {
   navLabel: 'Component index',
   title: 'Identity v2 — workbench',
   subtitle:
-    'foundations-modern primitives · IBM Plex Sans · tokens scoped [data-foundation="modern"]',
+    'foundations-modern primitives · Libre Franklin (Afi, self-hosted) · tokens scoped [data-foundation="modern"]',
 
   save: 'Save',
   cancel: 'Cancel',
@@ -1016,6 +1048,22 @@ const EN: WorkbenchCopy = {
     'Sorted from largest to smallest weight. Horizontal so each class name reads in full.',
   chartBreakdownHint:
     'Horizontal because the categories are not a time series and the names are long. Sorted by value: ranking is the question it answers.',
+  radiiHint: 'Radius follows height: xs 8, sm 10, md and lg 12 (control radius tokens). Same rule across Button, Input and Select.',
+  badgeSizeTitle: 'size · sm 20 · md 24',
+  tagImpactTitle: 'level · low, medium, high impact (1–3)',
+  cardChoiceTitle: 'choice · choice card (unselected, selected)',
+  cardInteractiveTitle: 'interactive and subtle',
+  tooltipTitle: 'position · top, bottom, left, right, auto · align start',
+  tooltipHint: 'Hover or focus with the keyboard. The bubble is portalled out, so no scroll container clips it.',
+  tableHighlightTitle: 'highlightedRowKey · highlighted row (order #52006)',
+  toastPlacementTitle: 'placement · bottom-end',
+  chartLineTitle: 'Line · cumulative savings',
+  chartDumbbellTitle: 'Dumbbell · consumption before and after',
+  hintOverlays: 'Popover, sticky bar and sheet bar: surfaces anchored to content. Each shown in all its states.',
+  hintMeters: 'Meters share one scale and the action tokens; before/after only changes the tone.',
+  hintContent: 'Supporting content for the simulations: callouts, accordions, links and summary lists.',
+  hintForms: 'Slider with value, unit and end labels; sizes follow the control tokens.',
+  hintPatterns: 'Sarevi patterns: compositions of v2 primitives (afi-* selectors, no -v2 suffix).',
 };
 
 export const WORKBENCH_COPY: Record<Lang, WorkbenchCopy> = { es: ES, en: EN };

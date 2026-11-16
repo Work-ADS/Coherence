@@ -1,0 +1,47 @@
+// afi-callout-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → Callout.
+
+:host {
+  display: block;
+}
+
+.afi-callout-v2 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dimension-3);
+  padding: var(--dimension-3) var(--dimension-4);
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--radius-lg);
+  background: var(--control-background-default);
+  color: var(--content-secondary);
+  font-size: var(--dimension-3-25);
+
+  &__icon {
+    flex: none;
+    display: inline-flex;
+    color: var(--content-secondary);
+    margin-block-start: var(--dimension-0-25);
+
+    svg {
+      inline-size: var(--dimension-4);
+      block-size: var(--dimension-4);
+    }
+  }
+
+  &__title {
+    display: block;
+    color: inherit;
+    font-weight: 600;
+    font-size: var(--dimension-3-5);
+  }
+
+  &--error {
+    background: var(--error-background);
+    border-color: var(--error-border);
+    color: var(--error-foreground);
+
+    .afi-callout-v2__icon {
+      color: inherit;
+    }
+  }
+}

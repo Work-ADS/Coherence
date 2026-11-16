@@ -43,13 +43,57 @@ import {
 } from '@coherence/ui';
 
 import {
+  AccordionV2Component,
+  AnimatedNumberV2Component,
+  CalloutV2Component,
+  ChartDumbbellComponent,
+  ChartLineComponent,
+  ComparisonMeterV2Component,
+  LinkV2Component,
+  MeterPillV2Component,
+  OfferCardV2Component,
+  PopoverV2Component,
+  ProgressSegmentsV2Component,
+  PromptLinkV2Component,
+  SheetBarV2Component,
+  SliderV2Component,
+  StickyBarV2Component,
+  SummaryListV2Component,
+  TooltipComponent,
+  BudgetMenuComponent,
+  ChoiceCardComponent,
+  ChoiceCardGroupComponent,
+  ComparisonCardComponent,
+  CustomMeasureFormComponent,
+  FinancingBentoComponent,
+  LandingHeroComponent,
+  MeasureRowComponent,
+  PreviewLayoutComponent,
+  PreviewPanelComponent,
+  PropertyModelComponent,
+  ProviderCardComponent,
+  RecoverPopoverComponent,
+  ResultsRowComponent,
+  ResumenHeroComponent,
+  SelectAllBarComponent,
   ChartBarComponent,
   LogoComponent,
   NavbarItemV2Component,
   ToastV2Component,
   TopBarComponent,
 } from '@coherence/ui';
-import type { BarDatum } from '@coherence/ui';
+import type {
+  BarDatum,
+  BudgetMenuOption,
+  ChoiceCardOption,
+  ComparisonMeterV2Row,
+  DumbbellDatum,
+  FinancingFeature,
+  FinancingTile,
+  LandingHeroStep,
+  LineSeries,
+  SummaryListV2Row,
+} from '@coherence/ui';
 
 import { PlannerNavbarV2Component } from '../shared/planner-navbar-v2.component';
 import type {
@@ -150,6 +194,39 @@ interface FilterOption {
     TagV2Component,
     ToggleV2Component,
     HyperTextDirective,
+    AccordionV2Component,
+    AnimatedNumberV2Component,
+    CalloutV2Component,
+    ChartDumbbellComponent,
+    ChartLineComponent,
+    ComparisonMeterV2Component,
+    LinkV2Component,
+    MeterPillV2Component,
+    OfferCardV2Component,
+    PopoverV2Component,
+    ProgressSegmentsV2Component,
+    PromptLinkV2Component,
+    SheetBarV2Component,
+    SliderV2Component,
+    StickyBarV2Component,
+    SummaryListV2Component,
+    TooltipComponent,
+    BudgetMenuComponent,
+    ChoiceCardComponent,
+    ChoiceCardGroupComponent,
+    ComparisonCardComponent,
+    CustomMeasureFormComponent,
+    FinancingBentoComponent,
+    LandingHeroComponent,
+    MeasureRowComponent,
+    PreviewLayoutComponent,
+    PreviewPanelComponent,
+    PropertyModelComponent,
+    ProviderCardComponent,
+    RecoverPopoverComponent,
+    ResultsRowComponent,
+    ResumenHeroComponent,
+    SelectAllBarComponent,
   ],
   templateUrl: './foundations-modern-workbench.page.html',
   styleUrls: ['./foundations-modern-workbench.page.scss'],
@@ -510,6 +587,111 @@ export class FoundationsModernWorkbenchPage {
   onCancelFilters(): void {
     this.filterDrawerOpen.set(false);
     this.filterOutcomeKey.set('cancelled');
+  }
+
+
+  // ─── Afi Apps primitives + Sarevi patterns ────────────────────────────────
+  // Data fixtures only: realistic Spanish specimens, untranslated on purpose
+  // (see the copy file's header). Section titles are code-style literals.
+
+  readonly tagLevels: (1 | 2 | 3)[] = [1, 2, 3];
+  readonly tooltipPositions = ['top', 'bottom', 'left', 'right', 'auto'] as const;
+  readonly badgeSizes = ['sm', 'md'] as const;
+  readonly meterValues = [20, 55, 100];
+
+  readonly tableHighlightKey = '52006';
+  readonly toastEndVisible = signal(false);
+
+  readonly animatedValue = signal(1240);
+  setAnimatedValue(value: number): void {
+    this.animatedValue.set(value);
+  }
+
+  readonly sliderValue = signal<number | null>(60);
+  readonly sliderEmpty = signal<number | null>(null);
+
+  readonly popoverOpen = signal(false);
+  readonly stuck = signal(false);
+  readonly sheetExpanded = signal(false);
+  readonly accordionOpen = signal(true);
+
+  readonly summaryRows: SummaryListV2Row[] = [
+    { label: 'Aislamiento de fachada', value: '8.400 €' },
+    { label: 'Ventanas de doble acristalamiento', value: '5.250 €' },
+    { label: 'Aerotermia', value: '11.900 €' },
+    { label: 'Total de la inversión', value: '25.550 €', total: true },
+  ];
+
+  readonly meterBefore: ComparisonMeterV2Row = { label: 'Antes', value: '186', unit: 'kWh/m²', amount: 186 };
+  readonly meterAfter: ComparisonMeterV2Row = { label: 'Después', value: '74', unit: 'kWh/m²', amount: 74 };
+
+  readonly budgetOptions: BudgetMenuOption[] = [
+    { value: 'afi', title: 'Con Afi', description: 'Le preparamos el presupuesto con instaladores de confianza.' },
+    { value: 'own', title: 'Con mi instalador', description: 'Introduzca los importes que ya le han dado.' },
+  ];
+
+  readonly choiceOptions: ChoiceCardOption[] = [
+    { value: 'edificio', title: 'Edificio completo', help: 'Comunidad de propietarios' },
+    { value: 'vivienda', title: 'Vivienda', help: 'Un solo propietario' },
+    { value: 'local', title: 'Local comercial', help: 'Próximamente', disabled: true },
+  ];
+  readonly choiceValue = signal<string | null>('vivienda');
+  readonly choiceSingle = signal(false);
+
+  readonly measureSelected = signal(true);
+  readonly measureDetails = signal(false);
+  readonly selectAllChecked = signal(false);
+  readonly lastMeasure = signal('—');
+
+  readonly financingTiles: FinancingTile[] = [
+    { label: 'Cuota mensual', value: '212', unit: '€/mes', span: 3, highlight: true },
+    { label: 'Cuota con ahorro', value: '148', unit: '€/mes', span: 3 },
+    { label: 'Comisión', value: '0,5', unit: '%', span: 2 },
+    { label: 'TIN', value: '3,9', unit: '%', span: 2 },
+    { label: 'TAE', value: '4,2', unit: '%', span: 2 },
+  ];
+  readonly financingFeature: FinancingFeature = {
+    overline: 'El ahorro paga',
+    percent: 68,
+    label: 'El ahorro cubre el 68 % de la cuota',
+    text: 'El ahorro energético cubre <b>el 68 %</b> de la cuota mensual.',
+    chip: 'Ahorro de 64 € al mes',
+  };
+
+  readonly heroSteps: LandingHeroStep[] = [
+    { title: 'Describa su edificio', description: 'Tres datos y su dirección.' },
+    { title: 'Elija las mejoras', description: 'Con el ahorro de cada una.' },
+    { title: 'Reciba su informe', description: 'Con presupuesto y financiación.' },
+  ];
+
+  readonly providerLines = ['Instalación en 6 semanas', 'Garantía de 10 años', 'Subvención incluida en el precio'];
+
+  readonly lineData: LineSeries[] = [
+    {
+      key: 'Ahorro acumulado',
+      points: [
+        { x: 2026, y: 0 },
+        { x: 2027, y: 1800 },
+        { x: 2028, y: 3700 },
+        { x: 2029, y: 5700 },
+        { x: 2030, y: 7800 },
+        { x: 2031, y: 10000 },
+      ],
+    },
+  ];
+  readonly dumbbellData: DumbbellDatum[] = [
+    { key: 'Calefacción', valueA: 92, valueB: 31 },
+    { key: 'Refrigeración', valueA: 38, valueB: 19 },
+    { key: 'Agua caliente', valueA: 41, valueB: 16 },
+    { key: 'Iluminación', valueA: 15, valueB: 9 },
+  ];
+
+  onMeasureAction(name: string): void {
+    this.lastMeasure.set(name);
+  }
+
+  toggleToastEnd(): void {
+    this.toastEndVisible.update((v) => !v);
   }
 
   readonly simulating = signal(false);

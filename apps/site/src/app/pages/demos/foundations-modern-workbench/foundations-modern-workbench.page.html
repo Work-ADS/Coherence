@@ -27,6 +27,7 @@
     </header>
 
     <h2 #wbGroup class="workbench__group-title">Button</h2>
+    <p class="workbench__hint">{{ t().radiiHint }}</p>
 
     @for (variant of variants; track variant) {
       <section class="workbench__section">
@@ -150,6 +151,7 @@
     }
 
     <h2 #wbGroup class="workbench__group-title">Input</h2>
+    <p class="workbench__hint">{{ t().radiiHint }}</p>
 
     @for (size of inputSizes; track size) {
       <section class="workbench__section">
@@ -325,6 +327,7 @@
     </section>
 
     <h2 #wbGroup class="workbench__group-title">Select</h2>
+    <p class="workbench__hint">{{ t().radiiHint }}</p>
 
     @for (size of selectSizes; track size) {
       <section class="workbench__section">
@@ -522,6 +525,17 @@
     </section>
     <p class="workbench__hint">{{ t().tagHint }}</p>
 
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">{{ t().tagImpactTitle }}</h3>
+      <div class="workbench__row workbench__row--toggles">
+        <afi-tag-v2 label="Sin impacto" [level]="0" />
+        @for (level of tagLevels; track level) {
+          <afi-tag-v2 [label]="level === 1 ? 'Impacto bajo' : level === 2 ? 'Impacto medio' : 'Impacto alto'" [level]="level" />
+        }
+        <afi-tag-v2 kind="system" label="Impacto alto" [level]="3" />
+      </div>
+    </section>
+
     <h2 #wbGroup class="workbench__group-title">Chip</h2>
 
     <section class="workbench__section">
@@ -640,6 +654,18 @@
       </div>
     </section>
     <p class="workbench__hint">{{ t().badgeHint }}</p>
+
+    @for (size of badgeSizes; track size) {
+      <section class="workbench__section">
+        <h3 class="workbench__section-title">size="{{ size }}" · {{ t().badgeSizeTitle }}</h3>
+        <div class="workbench__row workbench__row--toggles">
+          @for (badge of badgeTones(); track badge.tone) {
+            <afi-badge-v2 [tone]="badge.tone" [label]="badge.label" [size]="size" />
+          }
+          <afi-badge-v2 tone="success" [label]="t().active" [size]="size" [dot]="true" />
+        </div>
+      </section>
+    }
 
     <h2 #wbGroup class="workbench__group-title">Tabs</h2>
 
@@ -806,6 +832,30 @@
       <p class="workbench__hint">{{ t().cardHint }}</p>
     </section>
 
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">{{ t().cardChoiceTitle }}</h3>
+      <div class="workbench__grid">
+        <afi-card-v2 [choice]="true" choiceTitle="Edificio completo" choiceHelp="Comunidad de propietarios" [selected]="false">
+          <afi-checkbox-v2 slot="choice-control" ariaLabel="Edificio completo" />
+        </afi-card-v2>
+        <afi-card-v2 [choice]="true" choiceTitle="Vivienda" choiceHelp="Un solo propietario" [selected]="true">
+          <afi-checkbox-v2 slot="choice-control" ariaLabel="Vivienda" [checked]="true" />
+        </afi-card-v2>
+      </div>
+    </section>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">{{ t().cardInteractiveTitle }}</h3>
+      <div class="workbench__grid">
+        <afi-card-v2 [interactive]="true" heading="interactive" supportingText="Toda la tarjeta es clicable">
+          <p class="workbench__card-body">{{ t().cardPortfolioBody }}</p>
+        </afi-card-v2>
+        <afi-card-v2 [subtle]="true" heading="subtle" supportingText="Superficie atenuada">
+          <p class="workbench__card-body">{{ t().cardPortfolioBody }}</p>
+        </afi-card-v2>
+      </div>
+    </section>
+
     <h2 #wbGroup class="workbench__group-title">Table</h2>
 
     <section class="workbench__section">
@@ -886,6 +936,17 @@
     <section class="workbench__section">
       <h3 class="workbench__section-title">{{ t().tableLoadingTitle }}</h3>
       <afi-table-v2 [columns]="tableColumns()" [rows]="tableData()" [loading]="true" />
+    </section>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">{{ t().tableHighlightTitle }}</h3>
+      <afi-table-v2
+        [ariaLabel]="t().tableAriaLabel"
+        [columns]="orderColumns()"
+        [rows]="orderData().slice(0, 4)"
+        [highlightedRowKey]="tableHighlightKey"
+        density="compact"
+      />
     </section>
 
     <h2 #wbGroup class="workbench__group-title">Table apron</h2>
@@ -1190,6 +1251,10 @@
           {{ t().toastMessageOnly }}
         </afi-button-v2>
       </div>
+      <h3 class="workbench__section-title">{{ t().toastPlacementTitle }}</h3>
+      <div class="workbench__row">
+        <afi-button-v2 variant="secondary" size="sm" (clicked)="toggleToastEnd()">placement="bottom-end"</afi-button-v2>
+      </div>
       <p class="workbench__hint">{{ t().toastHint }}</p>
     </section>
 
@@ -1241,6 +1306,374 @@
       </div>
     </section>
 
+    <h2 #wbGroup class="workbench__group-title">Tooltip</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">{{ t().tooltipTitle }}</h3>
+      <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+        @for (position of tooltipPositions; track position) {
+          <afi-tooltip [position]="position" text="Cuota mensual estimada, sin seguros">
+            <afi-button-v2 variant="secondary" size="sm">{{ position }}</afi-button-v2>
+          </afi-tooltip>
+        }
+        <afi-tooltip align="start" text="Alineado al inicio del disparador">
+          <afi-button-v2 variant="secondary" size="sm">align="start"</afi-button-v2>
+        </afi-tooltip>
+        <afi-tooltip term="Certificado energético" text="Documento oficial que califica la eficiencia de un edificio de la A a la G." [multiline]="true" [pinnable]="true" />
+        <afi-tooltip text="Guardar" [shortcut]="['⌘', 'S']">
+          <afi-button-v2 variant="ghost" size="sm">{{ t().save }}</afi-button-v2>
+        </afi-tooltip>
+        <afi-tooltip text="Desactivado" [disabled]="true">
+          <afi-button-v2 variant="ghost" size="sm">disabled</afi-button-v2>
+        </afi-tooltip>
+      </div>
+      <p class="workbench__hint">{{ t().tooltipHint }}</p>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Popover</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">align="start" · align="end" · title + description + footer</h3>
+      <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+        <afi-popover-v2 title="Cuota mensual" description="Calculada a 15 años con un TIN del 3,9 %.">
+          <afi-button-v2 slot="trigger" variant="secondary" size="sm">align="start"</afi-button-v2>
+          <p class="workbench__card-body">Incluye la cuota de la financiación y no incluye los seguros.</p>
+        </afi-popover-v2>
+        <afi-popover-v2 align="end" title="Subvención estimada" width="20rem" [(open)]="popoverOpen">
+          <afi-button-v2 slot="trigger" variant="secondary" size="sm">align="end" · width</afi-button-v2>
+          <p class="workbench__card-body">Hasta el 40 % del coste en rehabilitación integral.</p>
+          <afi-button-v2 slot="footer" variant="ghost" size="sm" (clicked)="popoverOpen.set(false)">{{ t().cancel }}</afi-button-v2>
+          <afi-button-v2 slot="footer" variant="primary" size="sm" (clicked)="popoverOpen.set(false)">{{ t().confirm }}</afi-button-v2>
+        </afi-popover-v2>
+        <afi-popover-v2>
+          <afi-button-v2 slot="trigger" variant="ghost" size="sm">sin título</afi-button-v2>
+          <p class="workbench__card-body">Panel anclado solo con contenido.</p>
+        </afi-popover-v2>
+      </div>
+      <p class="workbench__hint">{{ t().hintOverlays }}</p>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Sticky bar</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">stuckChange · {{ stuck() ? 'stuck' : 'at rest' }}</h3>
+      <div class="workbench__scroll-frame">
+        <afi-sticky-bar-v2 (stuckChange)="stuck.set($event)">
+          <afi-select-all-bar label="Seleccionar todas" count="3 de 5" [(checked)]="selectAllChecked" />
+        </afi-sticky-bar-v2>
+        @for (row of summaryRows; track row.label) {
+          <p class="workbench__card-body">{{ row.label }} · {{ row.value }}</p>
+        }
+        @for (row of summaryRows; track row.label) {
+          <p class="workbench__card-body">{{ row.label }} · {{ row.value }}</p>
+        }
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Sheet bar</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">expanded=false · expanded=true</h3>
+      <div class="workbench__stack">
+        <afi-sheet-bar-v2 text="Ahorro anual estimado: 1.240 €" [expanded]="false" />
+        <afi-sheet-bar-v2 text="Ahorro anual estimado: 1.240 €" [expanded]="true" />
+        <afi-sheet-bar-v2 text="Toque para ver el resumen" [expanded]="sheetExpanded()" (clicked)="sheetExpanded.set(!sheetExpanded())" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Animated number</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">prefix · suffix · decimals · duration</h3>
+      <div class="workbench__row workbench__row--toggles">
+        <span class="workbench__figure"><afi-animated-number-v2 [value]="animatedValue()" suffix=" €" /></span>
+        <span class="workbench__figure"><afi-animated-number-v2 [value]="animatedValue() / 100" [decimals]="1" suffix=" %" /></span>
+        <span class="workbench__figure"><afi-animated-number-v2 [value]="animatedValue()" prefix="+" suffix=" €/año" [duration]="1200" /></span>
+        <afi-button-v2 variant="secondary" size="sm" (clicked)="setAnimatedValue(animatedValue() === 1240 ? 8650 : 1240)">value</afi-button-v2>
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Meter pill</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">tone="before" · tone="after" · value 20 / 55 / 100</h3>
+      <div class="workbench__grid">
+        @for (tone of ['before', 'after']; track tone) {
+          <div class="workbench__cell">
+            <span class="workbench__cell-label">tone="{{ tone }}"</span>
+            @for (value of meterValues; track value) {
+              <afi-meter-pill-v2 [value]="value" [max]="100" [tone]="tone === 'before' ? 'before' : 'after'" [label]="value + ' kWh/m²'" ariaLabel="Consumo energético" />
+            }
+          </div>
+        }
+      </div>
+      <p class="workbench__hint">{{ t().hintMeters }}</p>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Comparison meter</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">before + after · segments=20 / 10 · only after</h3>
+      <div class="workbench__grid">
+        <afi-comparison-meter-v2 [before]="meterBefore" [after]="meterAfter" />
+        <afi-comparison-meter-v2 [before]="meterBefore" [after]="meterAfter" [segments]="10" />
+        <afi-comparison-meter-v2 [after]="meterAfter" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Progress segments</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">total · done · label</h3>
+      <div class="workbench__grid">
+        <afi-progress-segments-v2 [total]="3" [done]="0" label="Paso 0 de 3" />
+        <afi-progress-segments-v2 [total]="3" [done]="1" label="Paso 1 de 3" />
+        <afi-progress-segments-v2 [total]="3" [done]="3" label="Completado" />
+        <afi-progress-segments-v2 [total]="5" [done]="2" label="Paso 2 de 5" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Slider</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">value · unit · minLabel/maxLabel · empty</h3>
+      <div class="workbench__grid">
+        <afi-slider-v2 label="Plazo de la financiación" [min]="5" [max]="25" [step]="1" unit="años" minLabel="5" maxLabel="25" [(value)]="sliderValue" />
+        <afi-slider-v2 label="Porcentaje de entrada" [min]="0" [max]="100" [step]="5" unit="%" [(value)]="sliderEmpty" />
+      </div>
+      <p class="workbench__hint">{{ t().hintForms }}</p>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Callout</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">tone · icon · title</h3>
+      <div class="workbench__grid">
+        <afi-callout-v2 title="Antes de continuar" icon="info">Los importes son una estimación y pueden variar tras la visita técnica.</afi-callout-v2>
+        <afi-callout-v2 tone="error" title="No hemos podido calcularlo" icon="alert">Revise la superficie construida e inténtelo de nuevo.</afi-callout-v2>
+        <afi-callout-v2>Sin título ni icono: solo texto de apoyo.</afi-callout-v2>
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Accordion</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">tone="default" · tone="info" · open · name (grupo exclusivo)</h3>
+      <div class="workbench__grid">
+        <div class="workbench__cell">
+          <afi-accordion-v2 summary="¿Cómo se calcula el ahorro?" [(open)]="accordionOpen">Comparamos la demanda energética antes y después de las mejoras con la tarifa vigente.</afi-accordion-v2>
+          <afi-accordion-v2 summary="¿Qué subvenciones aplican?">Dependen de la comunidad autónoma y del ahorro energético conseguido.</afi-accordion-v2>
+        </div>
+        <div class="workbench__cell">
+          <afi-accordion-v2 tone="info" name="faq" summary="¿Puedo cambiar de instalador?">Sí, puede introducir su propio presupuesto en cualquier momento.</afi-accordion-v2>
+          <afi-accordion-v2 tone="info" name="faq" summary="¿Cuánto tarda la obra?">Entre cuatro y ocho semanas según las medidas elegidas.</afi-accordion-v2>
+        </div>
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Link</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">standalone · inline · disabled · target</h3>
+      <div class="workbench__row workbench__row--toggles">
+        <afi-link-v2 href="#workbench">Ver condiciones</afi-link-v2>
+        <p class="workbench__card-body">Consulte las <afi-link-v2 href="#workbench" [inline]="true">bases de la subvención</afi-link-v2> antes de firmar.</p>
+        <afi-link-v2 href="#workbench" [disabled]="true">Deshabilitado</afi-link-v2>
+        <afi-link-v2 href="https://www.afi.es" target="_blank" rel="noopener">Abre en pestaña nueva</afi-link-v2>
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Prompt link</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">text + linkLabel · href / click</h3>
+      <div class="workbench__grid">
+        <afi-prompt-link-v2 text="¿Ya tiene un presupuesto?" linkLabel="Introdúzcalo aquí" href="#workbench" />
+        <afi-prompt-link-v2 text="¿Prefiere otra opción?" linkLabel="Cambiar de medida" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Summary list</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">rows · total row</h3>
+      <div class="workbench__grid">
+        <afi-summary-list-v2 [rows]="summaryRows" />
+        <afi-summary-list-v2 [rows]="summaryRows.slice(0, 2)" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Offer card</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">band · intro · title · content</h3>
+      <div class="workbench__grid">
+        <afi-offer-card-v2 band="Oferta recomendada" intro="Válida hasta fin de mes, sujeta a visita técnica." title="Rehabilitación integral">
+          <afi-summary-list-v2 [rows]="summaryRows" />
+          <afi-button-v2 variant="primary">Solicitar esta oferta</afi-button-v2>
+        </afi-offer-card-v2>
+        <afi-offer-card-v2 band="Oferta recomendada">
+          <p class="workbench__card-body">Solo banda y contenido.</p>
+        </afi-offer-card-v2>
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Select all bar</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">unchecked · checked · indeterminate · count · slot=stuck</h3>
+      <div class="workbench__grid">
+        <afi-select-all-bar />
+        <afi-select-all-bar [checked]="true" count="5 de 5" />
+        <afi-select-all-bar [indeterminate]="true" count="2 de 5" />
+        <afi-select-all-bar count="0 de 5">
+          <afi-tag-v2 slot="stuck" kind="system" label="Ahorro 1.240 €" />
+        </afi-select-all-bar>
+      </div>
+      <p class="workbench__hint">{{ t().hintPatterns }}</p>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Choice card</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">afi-choice-card-group · columns=3 · disabled option · value</h3>
+      <afi-choice-card-group label="Tipo de inmueble" name="inmueble" [options]="choiceOptions" [(value)]="choiceValue" />
+      <h3 class="workbench__section-title">afi-choice-card · checked · disabled · hasMedia</h3>
+      <div class="workbench__grid">
+        <afi-choice-card title="Edificio completo" help="Comunidad de propietarios" value="a" [checked]="choiceSingle()" name="solo" (picked)="choiceSingle.set(true)" />
+        <afi-choice-card title="Vivienda" help="Seleccionada" value="b" [checked]="true" name="solo" />
+        <afi-choice-card title="Local" help="No disponible" value="c" [disabled]="true" name="solo" />
+        <afi-choice-card title="Con imagen" help="Slot media" value="d" [hasMedia]="true" name="solo">
+          <afi-property-model class="workbench__model" slot="media" type="vivienda" />
+        </afi-choice-card>
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Property model</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">type · active · label</h3>
+      <div class="workbench__row workbench__row--toggles">
+        <afi-property-model class="workbench__model" type="edificio" label="Edificio" />
+        <afi-property-model class="workbench__model" type="edificio" [active]="true" label="Edificio activo" />
+        <afi-property-model class="workbench__model" type="vivienda" label="Vivienda" />
+        <afi-property-model class="workbench__model" type="vivienda" [active]="true" label="Vivienda activa" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Measure row</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">selected · blocked · locked · fee · details drawer · {{ lastMeasure() }}</h3>
+      <div class="workbench__stack">
+        <afi-measure-row name="Aislamiento de fachada" note="Reduce la demanda de calefacción" amount="8.400 €" fee="Comisión 2 %" [(selected)]="measureSelected" (actionClicked)="onMeasureAction('Detalles')">
+          <afi-tag-v2 slot="tags" label="Impacto alto" [level]="3" />
+        </afi-measure-row>
+        <afi-measure-row name="Ventanas" note="Doble acristalamiento" amount="5.250 €" [selected]="false">
+          <afi-tag-v2 slot="tags" label="Impacto medio" [level]="2" />
+        </afi-measure-row>
+        <afi-measure-row name="Aerotermia" note="Incompatible con la caldera actual" amount="11.900 €" [blocked]="true">
+          <afi-tag-v2 slot="tags" label="Impacto alto" [level]="3" />
+        </afi-measure-row>
+        <afi-measure-row name="Placas solares" note="Incluida en el paquete" amount="6.800 €" [selected]="true" [locked]="true" />
+        <afi-measure-row name="Cubierta" amount="9.100 €" [hasDetails]="true" [(detailsOpen)]="measureDetails" actionLabel="Ver detalle">
+          <afi-tag-v2 slot="tags" label="Impacto bajo" [level]="1" />
+          <div slot="details"><p class="workbench__card-body">Aislamiento térmico de la cubierta con panel sándwich.</p></div>
+        </afi-measure-row>
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Budget menu</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">size="md" · size="sm"</h3>
+      <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+        <afi-budget-menu [options]="budgetOptions" size="md" (selected)="onMeasureAction($event)" />
+        <afi-budget-menu [options]="budgetOptions" size="sm" label="Presupuesto" title="¿Quién lo prepara?" (selected)="onMeasureAction($event)" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Custom measure form</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">saved · cancelled · validation (guarde vacío)</h3>
+      <div class="workbench__row--stretch workbench__row">
+        <afi-custom-measure-form (saved)="onMeasureAction($event.name)" (cancelled)="onMeasureAction('Cancelado')" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Recover popover</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">size="sm" · size="md" · errores (código vacío o inexistente)</h3>
+      <div class="workbench__row workbench__row--toggles workbench__row--roomy">
+        <afi-recover-popover />
+        <afi-recover-popover size="md" triggerLabel="Recuperar mi informe" />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Results row</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">afi-resumen-hero + 2 × afi-comparison-card</h3>
+      <afi-results-row>
+        <afi-resumen-hero value="1.240" foot="Con las medidas elegidas, frente a su consumo actual.">
+          <span slot="grade">B</span>
+        </afi-resumen-hero>
+        <afi-comparison-card title="Consumo de energía" value="−60 %" caption="kWh por m² y año" [before]="meterBefore" [after]="meterAfter" />
+        <afi-comparison-card title="Emisiones" value="−58 %" caption="kg de CO₂ por m² y año" [before]="{ label: 'Antes', value: '41', unit: 'kg', amount: 41 }" [after]="{ label: 'Después', value: '17', unit: 'kg', amount: 17 }" />
+      </afi-results-row>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Financing bento</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">tiles · feature · note · busy</h3>
+      <afi-financing-bento [tiles]="financingTiles" [feature]="financingFeature" note="Importes orientativos, sujetos a la aprobación de la entidad." />
+      <afi-financing-bento [tiles]="financingTiles" [feature]="financingFeature" [busy]="true" />
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Provider card</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">description · lines · question · slot action</h3>
+      <div class="workbench__grid">
+        <afi-provider-card description="Instalador certificado con más de 400 obras de rehabilitación." [lines]="providerLines" question="¿Quiere que le llamemos?">
+          <span slot="logo" class="workbench__figure">Solargia</span>
+          <afi-button-v2 slot="action" variant="primary" size="sm">Solicitar contacto</afi-button-v2>
+        </afi-provider-card>
+        <afi-provider-card description="Solo descripción, sin acción." />
+      </div>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Landing hero</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">eyebrow · title · lead · steps · question · cards</h3>
+      <afi-landing-hero eyebrow="Simulador de rehabilitación" title="Descubra cuánto puede ahorrar su edificio" lead="En cinco minutos, con su dirección y tres datos." [steps]="heroSteps" question="¿Qué quiere simular?">
+        <afi-choice-card title="Edificio completo" help="Comunidad de propietarios" value="e" name="hero" />
+        <afi-choice-card title="Vivienda" help="Un solo propietario" value="v" name="hero" />
+        <afi-button-v2 slot="footer" variant="primary">Empezar</afi-button-v2>
+      </afi-landing-hero>
+    </section>
+
+    <h2 #wbGroup class="workbench__group-title">Preview layout</h2>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">afi-preview-layout · afi-preview-panel (live · empty · busy · note)</h3>
+      <afi-preview-layout>
+        <afi-card-v2 heading="Medidas" supportingText="Elija las que quiera incluir">
+          <p class="workbench__card-body">Contenido principal del formulario.</p>
+        </afi-card-v2>
+        <afi-preview-panel slot="panel" title="Resumen en directo" live="Ahorro estimado: 1.240 € al año" note="Se actualiza al cambiar las medidas." />
+        <afi-button-v2 slot="actions" variant="primary">Continuar</afi-button-v2>
+      </afi-preview-layout>
+      <div class="workbench__grid">
+        <afi-preview-panel title="Sin selección" empty="Elija una medida para ver el resumen." />
+        <afi-preview-panel title="Calculando" [busy]="true" busyLabel="Calculando el ahorro…" />
+      </div>
+    </section>
+
     <h2 #wbGroup class="workbench__group-title">{{ t().chartGroupTitle }}</h2>
 
     <!--
@@ -1270,6 +1703,30 @@
       <p class="workbench__hint">{{ t().chartPatrimonioHint }}</p>
     </section>
 
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">afi-chart-line · {{ t().chartLineTitle }}</h3>
+      <div class="workbench__chart">
+        <afi-chart-line
+          [data]="lineData"
+          [baselineZero]="true"
+          [showMarkers]="true"
+          [title]="t().chartLineTitle"
+          [locale]="lang() === 'es' ? 'es-ES' : 'en-GB'"
+        />
+      </div>
+    </section>
+
+    <section class="workbench__section">
+      <h3 class="workbench__section-title">afi-chart-dumbbell · {{ t().chartDumbbellTitle }}</h3>
+      <div class="workbench__chart">
+        <afi-chart-dumbbell
+          [data]="dumbbellData"
+          [title]="t().chartDumbbellTitle"
+          [locale]="lang() === 'es' ? 'es-ES' : 'en-GB'"
+        />
+      </div>
+    </section>
+
     <!-- Horizontal bar chart parked 2026-07-30. The Figma ideas for charts
          (AFI-FOUNDATIONS-MODERN, node 3308:17639) are all vertical stacked
          bars, so horizontal is out of scope until that lands. Kept here rather
@@ -1297,6 +1754,13 @@
     -->
 
   </div>
+  <afi-toast-v2
+    placement="bottom-end"
+    [message]="t().toastReportReady"
+    [visible]="toastEndVisible()"
+    [showUndo]="false"
+    (dismissed)="toastEndVisible.set(false)"
+  />
   <afi-toast-v2
     [message]="toastMessage()"
     [visible]="toastVisible()"

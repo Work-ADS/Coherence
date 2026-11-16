@@ -1,0 +1,65 @@
+// afi-comparison-card — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → ComparisonCard (bundle.css, v90).
+
+.afi-comparison-card-host {
+  display: flex;
+}
+
+.afi-comparison-card-host > .afi-comparison-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.afi-comparison-card > .afi-card-v2__body {
+  display: contents;
+}
+
+.afi-comparison-card.afi-card-v2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--dimension-1-5);
+  padding: var(--dimension-8) var(--dimension-6) var(--dimension-6);
+}
+
+.afi-comparison-card.afi-card-v2 > .afi-card-v2__body > * {
+  flex: none;
+}
+
+.afi-comparison-card__title {
+  font: 500 var(--dimension-3) / var(--dimension-4-5) var(--font-family-primary);
+  color: var(--content-primary);
+}
+
+.afi-comparison-card__value {
+  font: 600 var(--dimension-12) / normal var(--font-family-primary);
+  letter-spacing: var(--font-letter-spacing-figure, -0.03em);
+  color: var(--content-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.afi-comparison-card__caption {
+  margin-bottom: var(--dimension-4);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line-height);
+  color: var(--content-secondary);
+}
+
+.afi-comparison-card .afi-comparison-card__meter {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-1);
+  box-sizing: border-box;
+  min-block-size: calc(var(--dimension-32) + var(--dimension-0-25));
+  padding-top: var(--dimension-3);
+  border-top: var(--stroke-default) solid var(--borders-default);
+
+  .afi-comparison-meter-v2__row {
+    line-height: var(--dimension-4-5);
+  }
+
+  .afi-comparison-meter-v2__segments + .afi-comparison-meter-v2__row {
+    margin-top: var(--dimension-2);
+  }
+}

@@ -1,0 +1,22 @@
+<afi-card-v2 class="afi-provider-card" [showHeader]="false">
+  <div class="afi-provider-card__logo" [attr.role]="logo() ? null : 'img'" [attr.aria-label]="logo() ? null : logoLabel()">
+    @if (logo()) {
+      <img [src]="logo()" [alt]="logoLabel()" />
+    } @else {
+      <ng-content select="[slot=logo]" />
+      <span class="afi-provider-card__logo-label">{{ logoLabel() }}</span>
+    }
+  </div>
+  <div class="afi-provider-card__body">
+    @if (description()) {
+      <p class="afi-provider-card__description">{{ description() }}</p>
+    }
+    @for (l of lines(); track $index) {
+      <p>{{ l }}</p>
+    }
+    @if (question()) {
+      <p class="afi-provider-card__question">{{ question() }}</p>
+    }
+    <ng-content select="[slot=action]" />
+  </div>
+</afi-card-v2>

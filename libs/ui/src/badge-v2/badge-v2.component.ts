@@ -59,5 +59,8 @@ export class BadgeV2Component {
   readonly label = input.required<string>();
   readonly dot = input<boolean>(false);
 
-  readonly classes = computed(() => `afi-badge-v2 afi-badge-v2--${this.tone()}`);
+  /** `sm` 20 px (on its own) or `md` 24 px (in a row of Tags). */
+  readonly size = input<'sm' | 'md'>('sm');
+
+  readonly classes = computed(() => `afi-badge-v2 afi-badge-v2--${this.tone()}${this.size() === 'md' ? ' afi-badge-v2--md' : ''}`);
 }

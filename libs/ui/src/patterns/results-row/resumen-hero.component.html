@@ -1,0 +1,20 @@
+<afi-card-v2 class="afi-resumen-hero" [showHeader]="false" role="region" [attr.aria-label]="label()">
+  <div class="afi-resumen-hero__main">
+    <span class="afi-resumen-hero__label">{{ label() }}</span>
+    <div class="afi-resumen-hero__value">
+      {{ value() }}
+      @if (unit()) {
+        <small>{{ unit() }}</small>
+      }
+    </div>
+    @if (foot()) {
+      <p class="afi-resumen-hero__foot">{{ foot() }}</p>
+    }
+  </div>
+  <div class="afi-resumen-hero__grade">
+    @if (gradeTitle()) {
+      <span class="afi-resumen-hero__grade-title">{{ gradeTitle() }}</span>
+    }
+    <ng-content select="[slot=grade]" />
+  </div>
+</afi-card-v2>

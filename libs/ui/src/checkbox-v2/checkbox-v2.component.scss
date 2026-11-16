@@ -23,7 +23,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--gap-control-label);
-  min-block-size: var(--height-component-md);
+  min-block-size: 0;
   font-family: var(--font-family-primary);
   cursor: pointer;
 
@@ -53,7 +53,7 @@
   box-sizing: border-box;
   inline-size: var(--size-checkbox);
   block-size: var(--size-checkbox);
-  border: var(--stroke-default) solid var(--borders-default);
+  border: var(--stroke-default) solid var(--borders-control);
   border-radius: var(--radius-sm);
   background: var(--background-canvas);
   color: var(--content-inverse);
@@ -87,7 +87,7 @@
 
   // Hover (pointer over the whole row) — only on an enabled control.
   .afi-checkbox-v2:hover:not(.afi-checkbox-v2--disabled) & {
-    border-color: var(--borders-hover);
+    border-color: var(--borders-control-hover);
   }
 
   .afi-checkbox-v2:hover:not(.afi-checkbox-v2--disabled) &--active {
@@ -156,9 +156,9 @@
 }
 
 .afi-checkbox-v2__label {
-  font-size: var(--type-body-small-size);
+  font-size: var(--dimension-3-25);
   font-weight: var(--type-body-small-weight);
-  line-height: var(--type-body-small-line-height);
+  line-height: var(--dimension-4-5);
   color: var(--content-primary);
 
   .afi-checkbox-v2--disabled & {

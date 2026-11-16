@@ -15,7 +15,8 @@
   flex-direction: column;
   background: var(--surface-subtle);
   opacity: 0.85;
-  animation: fade-in var(--duration-fast) var(--easing-enter) forwards;
+  // Waits 200 ms before it fades in, so a fast load never flashes the veil.
+  animation: fade-in var(--motion-duration-base, var(--duration-fast)) var(--motion-easing-move, var(--easing-enter)) 200ms both;
 }
 
 .overlay--transparent {
@@ -34,8 +35,8 @@
   border: var(--dimension-0-75) solid var(--control-track-background);
   border-top-color: var(--brand-secondary-background-default);
   border-radius: var(--radius-full);
-  // One turn takes as long as the line reveal plus a beat.
-  animation: spin calc(var(--duration-reveal-light) + var(--duration-slow)) linear infinite;
+  // One turn of the spinner: the shared --mo-dur-spin (800 ms).
+  animation: spin var(--mo-dur-spin, calc(var(--duration-reveal-light) + var(--duration-slow))) linear infinite;
 }
 
 .line-reveal-bar {

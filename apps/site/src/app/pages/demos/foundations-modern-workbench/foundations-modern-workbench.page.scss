@@ -132,9 +132,35 @@
     max-width: var(--layout-width-readable, 48rem);
   }
 
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gap-default);
+  }
+
+  // Scrolling frame so the sticky bar has something to stick against.
+  &__scroll-frame {
+    max-block-size: 14rem;
+    overflow-y: auto;
+    border: var(--stroke-hairline) solid var(--borders-default);
+    border-radius: var(--radius-sm);
+  }
+
+  &__model {
+    display: block;
+    inline-size: 12rem;
+  }
+
+  &__figure {
+    font-size: var(--type-h3-size);
+    font-weight: var(--type-h3-weight);
+    line-height: var(--type-h3-line-height);
+    color: var(--content-primary);
+  }
+
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--width-menu-min), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-menu-min)), 1fr));
     gap: var(--layout-gap-default);
   }
 
@@ -169,6 +195,11 @@
 
     &--toggles {
       gap: var(--layout-gap-comfortable);
+    }
+
+    // Room below so a tooltip or popover panel has somewhere to open.
+    &--roomy {
+      padding-block-end: var(--layout-gap-comfortable);
     }
   }
 

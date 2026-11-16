@@ -21,7 +21,12 @@
   box-sizing: border-box;
   padding: var(--gap-control-xs);
   border-radius: var(--radius-lg);
-  background: var(--control-background-default);
+  // Afi look: white track with a hairline, navy sliding pill, white selected text.
+  max-inline-size: 100%;
+  align-self: flex-start;
+  inline-size: fit-content;
+  background: var(--background-surface);
+  box-shadow: inset 0 0 0 var(--stroke-hairline) var(--borders-default);
   font-family: var(--font-family-primary);
 
   // ── Sliding pill ───────────────────────────────────────────────────────────
@@ -33,7 +38,7 @@
     inset-inline-start: var(--dimension-0);
     z-index: 0;
     border-radius: var(--radius-md);
-    background: var(--control-background-active);
+    background: var(--brand-background-default);
     will-change: transform, width;
 
     // hover-tint / positional slide (motion-skill §4.1): only animate after the
@@ -86,7 +91,7 @@
     }
 
     &--selected {
-      color: var(--content-primary);
+      color: var(--content-inverse);
     }
 
     &:disabled {

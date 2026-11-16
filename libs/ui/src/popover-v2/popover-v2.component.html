@@ -1,0 +1,37 @@
+<span #root class="afi-popover-v2__root">
+  <span #trigger class="afi-popover-v2__trigger" (click)="toggle()">
+    <ng-content select="[slot=trigger]" />
+  </span>
+  @if (presence.mounted()) {
+    <div
+      #panel
+      [id]="panelId"
+      role="dialog"
+      aria-modal="false"
+      [attr.aria-labelledby]="title() ? titleId : null"
+      tabindex="-1"
+      [class]="panelClasses()"
+      [style.inline-size]="width()"
+    >
+      <div class="afi-popover-v2__head">
+        @if (title()) {
+          <span [id]="titleId" class="afi-popover-v2__title">{{ title() }}</span>
+        }
+        <button type="button" class="afi-popover-v2__close" [attr.aria-label]="closeLabel()" (click)="close()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      @if (description()) {
+        <p class="afi-popover-v2__description">{{ description() }}</p>
+      }
+      <div class="afi-popover-v2__body">
+        <ng-content />
+      </div>
+      <div class="afi-popover-v2__footer">
+        <ng-content select="[slot=footer]" />
+      </div>
+    </div>
+  }
+</span>

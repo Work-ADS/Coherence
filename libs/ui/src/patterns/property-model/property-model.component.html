@@ -1,0 +1,5 @@
+<img class="afi-property-model__base" [src]="base()" alt="" draggable="false" />
+<img class="afi-property-model__color" [src]="base()" alt="" draggable="false" />
+@for (t of shape().trees; track t.key) {
+  <img class="afi-property-model__tree {{ t.cls }}" [src]="images[t.key]" alt="" draggable="false" />
+}

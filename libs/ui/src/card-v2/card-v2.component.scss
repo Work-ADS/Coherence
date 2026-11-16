@@ -46,6 +46,7 @@
   font-size: var(--type-h4-size);
   font-weight: var(--type-h4-weight);
   line-height: var(--type-h4-line-height);
+  letter-spacing: var(--font-letter-spacing-heading);
   color: var(--content-primary);
 }
 
@@ -77,4 +78,83 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--gap-control-sm);
+}
+
+// ── Subtle: a card inside a bordered container takes the lighter inner line ──
+:host(.afi-card-v2--subtle) {
+  border-color: var(--borders-subtle);
+}
+
+// ── Interactive: whole surface is the control ───────────────────────────────
+// Mouse hover lifts 1 px with --elevation-2; press settles to 99 % in 80 ms and
+// springs back.
+@media (prefers-reduced-motion: no-preference) {
+  :host(.afi-card-v2--interactive) {
+    transition:
+      background-color var(--motion-duration-base) var(--motion-easing-standard),
+      border-color var(--motion-duration-base) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-base) var(--motion-easing-standard),
+      translate var(--motion-duration-base) var(--motion-easing-standard),
+      scale var(--motion-duration-spring) var(--motion-easing-spring);
+  }
+
+  :host(.afi-card-v2--interactive:active) {
+    scale: 0.99;
+    translate: 0 0;
+    transition-duration: var(--mo-dur-press);
+    transition-timing-function: var(--motion-easing-standard);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :host(.afi-card-v2--interactive:hover) {
+    translate: 0 calc(var(--dimension-0-25) * -1);
+    box-shadow: var(--elevation-2);
+  }
+}
+
+// ── Choice: a whole-card radio option ───────────────────────────────────────
+// The projected `[slot=choice-control]` radio covers the card (afi-radio-v2 reads
+// :host-context of this class), so the whole card clicks. Hover
+// tints border + surface; selected = strong border.
+:host(.afi-card-v2--choice) {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--dimension-1) var(--dimension-3);
+  padding: var(--dimension-3) var(--dimension-4);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-duration-base) var(--motion-easing-standard),
+    background-color var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+:host(.afi-card-v2--choice.afi-card-v2--selected) {
+  border-color: var(--borders-strong);
+}
+
+:host(.afi-card-v2--choice:not(.afi-card-v2--selected):hover) {
+  border-color: var(--borders-hover);
+  background: var(--background-hover);
+}
+
+.afi-card-v2__choice-text {
+  min-inline-size: 0;
+}
+
+.afi-card-v2__choice-title {
+  display: block;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line-height);
+  color: var(--content-primary);
+}
+
+.afi-card-v2__choice-help {
+  display: block;
+  margin-top: var(--dimension-0-5);
+  color: var(--content-secondary);
+  font-size: var(--type-help-size);
+  line-height: var(--type-help-line-height);
 }

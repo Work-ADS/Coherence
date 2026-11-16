@@ -1,0 +1,124 @@
+// afi-accordion-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → Accordion. ViewEncapsulation.None: every
+// selector is rooted at .afi-accordion-v2 so it reaches the projected <p>/<ul>.
+
+afi-accordion-v2 {
+  display: block;
+}
+
+.afi-accordion-v2 {
+  interpolate-size: allow-keywords;
+  border: var(--stroke-default) solid var(--borders-default);
+  border-radius: var(--radius-lg);
+  background: var(--control-background-default);
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dimension-3);
+    list-style: none;
+    cursor: pointer;
+    padding: var(--dimension-3) var(--dimension-4);
+    font-weight: 500;
+    font-size: var(--type-body-small-size);
+    border-radius: var(--radius-lg);
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--control-background-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: calc(-1 * var(--stroke-focus));
+    }
+  }
+
+  &[open] > &__summary {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-block-end: var(--stroke-default) solid var(--borders-default);
+    margin-block-end: var(--dimension-3);
+  }
+
+  &__chev {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--dimension-5);
+    block-size: var(--dimension-5);
+    transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  }
+
+  &[open] > &__summary &__chev {
+    transform: rotate(180deg);
+  }
+
+  p {
+    padding: 0 var(--dimension-4) var(--dimension-4);
+    margin: 0;
+    color: var(--content-secondary);
+    font-size: var(--type-body-small-size);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 var(--dimension-4) var(--dimension-4) calc(var(--dimension-4) * 2);
+    color: var(--content-secondary);
+    font-size: var(--type-body-small-size);
+    display: grid;
+    gap: var(--dimension-2);
+  }
+
+  &--info {
+    background: var(--info-background);
+    border-color: var(--info-border);
+    color: var(--info-foreground);
+
+    .afi-accordion-v2__summary,
+    p,
+    ul {
+      color: var(--info-foreground);
+    }
+
+    &[open] > .afi-accordion-v2__summary {
+      border-block-end-color: var(--info-border);
+    }
+
+    .afi-accordion-v2__summary:hover {
+      background: color-mix(in srgb, var(--info-border) 30%, var(--info-background));
+    }
+  }
+
+  // Opens on the spring, closes on the exit curve.
+  &::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--motion-duration-close) var(--motion-easing-close),
+      content-visibility var(--motion-duration-close) allow-discrete;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+    transition:
+      block-size var(--motion-duration-spring) var(--motion-easing-spring),
+      content-visibility var(--motion-duration-spring) allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-accordion-v2__summary,
+  .afi-accordion-v2__chev,
+  .afi-accordion-v2::details-content {
+    transition: none;
+  }
+}

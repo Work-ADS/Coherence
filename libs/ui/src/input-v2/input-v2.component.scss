@@ -22,9 +22,9 @@
 }
 
 .afi-input-v2__label {
-  font-size: var(--type-label-size);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-line-height);
+  font-size: var(--type-field-label-size);
+  font-weight: var(--type-field-label-weight);
+  line-height: var(--type-field-label-line-height);
   color: var(--content-primary);
 }
 
@@ -40,7 +40,7 @@
   align-items: center;
   gap: var(--gap-control-sm);
   inline-size: 100%;
-  border: var(--stroke-default) solid var(--borders-default);
+  border: var(--stroke-default) solid var(--borders-control);
   border-radius: var(--radius-lg);
   background: var(--background-surface);
   color: var(--content-primary);
@@ -52,12 +52,13 @@
   // MD/LG come straight from Figma; SM is extrapolated from the token scale.
   &--sm {
     block-size: var(--height-component-sm);
+    border-radius: var(--radius-control-sm);
     padding-inline: var(--pad-control-sm);
   }
 
   &--md {
-    block-size: var(--height-component-md);
-    padding-inline: var(--pad-control-md);
+    block-size: var(--height-component-lg);
+    padding-inline: var(--pad-control-lg);
   }
 
   &--lg {
@@ -68,7 +69,7 @@
   // ── Hover (hover-tint) — only in the plain editable resting state ───────────
   &:hover:not(.afi-input-v2__field--disabled):not(.afi-input-v2__field--readonly):not(.afi-input-v2__field--error) {
     background: var(--background-hover);
-    border-color: var(--borders-hover);
+    border-color: var(--borders-control-hover);
   }
 
   // ── Focus — inset ring so it never clips inside an overflow-hidden parent.
@@ -110,9 +111,9 @@
   background: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: var(--type-body-small-size);
+  font-size: var(--dimension-3-25);
   font-weight: var(--type-body-small-weight);
-  line-height: var(--type-body-small-line-height);
+  line-height: var(--dimension-4-5);
   padding: 0;
 
   &::placeholder {

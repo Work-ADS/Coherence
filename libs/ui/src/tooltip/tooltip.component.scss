@@ -21,8 +21,11 @@
   background: var(--tooltip-background);
   border-radius: var(--radius-control);
   box-shadow: var(--elevation-lg);
-  max-inline-size: var(--tooltip-max-width);
-  white-space: nowrap;
+  // Wraps at 240 px (never wider than 70 % of the viewport) and reads left-aligned.
+  inline-size: max-content;
+  max-inline-size: min(var(--tooltip-max-width), 70vw);
+  white-space: normal;
+  text-align: start;
   pointer-events: none;
 
   &--in {
@@ -33,8 +36,6 @@
   // Help text: wraps instead of running on one line, with leading set for two
   // or three lines. The bubble sizes to its content up to the cap.
   &--multiline {
-    inline-size: max-content;
-    white-space: normal;
     line-height: 1.45;
     text-wrap: pretty;
   }
@@ -52,5 +53,26 @@
 @media (prefers-reduced-motion: reduce) {
   .tooltip__pop--in {
     animation: none;
+  }
+}
+
+// The "definition" trigger (`term` input): a word with a dotted underline instead of an info icon.
+.tooltip__term {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-align: start;
+  text-decoration: underline dotted;
+  text-decoration-thickness: var(--stroke-hairline);
+  text-underline-offset: var(--dimension-0-75);
+
+  &:focus-visible {
+    outline: var(--stroke-focus) solid var(--borders-focus);
+    outline-offset: var(--dimension-0-5);
+    border-radius: var(--radius-xs);
   }
 }

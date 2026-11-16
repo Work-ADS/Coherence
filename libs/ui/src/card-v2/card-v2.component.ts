@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 /**
  * Card — identity v2 (foundations-modern).
@@ -51,7 +51,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './card-v2.component.html',
   styleUrls: ['./card-v2.component.scss'],
-  host: { class: 'afi-card-v2' },
+  host: { class: 'afi-card-v2', '[class.afi-card-v2--interactive]': 'interactive()', '[class.afi-card-v2--subtle]': 'subtle()', '[class.afi-card-v2--choice]': 'choice()', '[class.afi-card-v2--selected]': 'choice() && selected()' },
 })
 export class CardV2Component {
   /** H4 heading text in the header row. Empty → the heading node is omitted. */
@@ -65,4 +65,22 @@ export class CardV2Component {
 
   /** Visibility of the entire footer section (divider, action row). */
   readonly showFooter = input<boolean>(false);
+
+  /** The whole surface is the control (selectable list rows): lifts on hover, settles on press. */
+  readonly interactive = input<boolean>(false);
+
+  /** A card inside a bordered container (stat cards in a panel): lighter inner line. */
+  readonly subtle = input<boolean>(false);
+
+  /** Whole-card radio option: project an `afi-radio-v2` with `slot="choice-control"`; the card renders `choiceTitle` / `choiceHelp`. */
+  readonly choice = input<boolean>(false);
+
+  /** Title of a `choice` card (14 medium). */
+  readonly choiceTitle = input<string>('');
+
+  /** Help line of a `choice` card (12 secondary). Empty → omitted. */
+  readonly choiceHelp = input<string>('');
+
+  /** Selected state of a `choice` card (strong border). */
+  readonly selected = input<boolean>(false);
 }

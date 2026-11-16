@@ -23,7 +23,7 @@
   border: none;
   cursor: pointer;
   white-space: nowrap;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control, var(--radius-md));
   font-family: var(--font-family-primary);
   font-size: var(--type-button-size);
   font-weight: var(--type-button-weight);
@@ -67,6 +67,7 @@
   // ── Sizes ──────────────────────────────────────────────────────────────────
   &--xs {
     block-size: var(--height-component-xs);
+    border-radius: var(--radius-control-xs);
     padding-inline: var(--pad-control-xs);
     gap: var(--gap-control-xs);
     font-size: var(--button-font-size-xs);
@@ -75,6 +76,7 @@
 
   &--sm {
     block-size: var(--height-component-sm);
+    border-radius: var(--radius-control-sm);
     padding-inline: var(--pad-control-sm);
     gap: var(--gap-control-sm);
   }
@@ -146,11 +148,25 @@
     color: var(--content-primary);
 
     &:hover:not(:disabled) {
-      background-color: var(--control-background-hover); // hover-tint pattern
+      background-color: var(--button-ghost-hover); // navy 8 % tint
     }
 
     &:active:not(:disabled) {
-      background-color: var(--control-background-active);
+      background-color: var(--button-ghost-active); // navy 14 % tint
+    }
+  }
+
+  // ── Shine ──────────────────────────────────────────────────────────────────
+  // ONE light sweep across a primary button, for the single next step that
+  // matters on a screen. Never loop it. Delay with --button-shine-delay.
+  // Only when the user has not asked for reduced motion.
+  @media (prefers-reduced-motion: no-preference) {
+    &--shine {
+      background-image: linear-gradient(105deg, transparent 38%, var(--button-shine) 50%, transparent 62%);
+      background-size: 250% 100%;
+      background-repeat: no-repeat;
+      background-position: 120% 0;
+      animation: btn-v2-shine var(--button-shine-duration) linear var(--button-shine-delay, 0ms) 1 both;
     }
   }
 
@@ -205,7 +221,7 @@
     border: var(--stroke-focus) solid transparent;
     border-block-start-color: currentColor;
     border-inline-end-color: currentColor;
-    animation: btn-v2-spin calc(var(--motion-duration-slow) * 2) linear infinite;
+    animation: btn-v2-spin var(--mo-dur-spin) linear infinite;
   }
 
   &--xs &__spinner {
@@ -229,6 +245,16 @@
   }
 }
 
+@keyframes btn-v2-shine {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -20% 0;
+  }
+}
+
 // reduced-motion-collapse (motion-skill §4.6): transitions collapse; the
 // spinner keeps communicating the loading state, slowed down.
 @media (prefers-reduced-motion: reduce) {
@@ -238,6 +264,6 @@
   }
 
   .btn-v2__spinner {
-    animation-duration: calc(var(--motion-duration-slow) * 6);
+    animation-duration: var(--mo-dur-spin);
   }
 }

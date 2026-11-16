@@ -187,3 +187,45 @@ export { AnimatedChartComponent } from './src/animated-chart';
 export type { AnimatedChartSize, AnimatedChartSeries, ChartColumn } from './src/animated-chart';
 export { StepperComponent } from './src/stepper';
 export type { StepperItem, StepperLayout, StepperOrientation, StepperSize, StepperState } from './src/stepper';
+
+// ── Afi Apps DS v90 ports (v2) ──
+export {
+  closeWithMotion,
+  openWithMotion,
+  presenceV2,
+  prefersReducedMotion,
+  appBarsOffset,
+  observeAppBars,
+  scrollThreshold,
+} from './src/motion-v2';
+export type {
+  CloseMotionKind,
+  CloseWithMotionOptions,
+  PresenceV2,
+  PresenceV2Options,
+  AppBarsOffset,
+  AppBarsOffsetOptions,
+  ScrollThresholdOptions,
+  ScrollThresholdStop,
+} from './src/motion-v2';
+export { PopoverV2Component } from './src/popover-v2';
+export type { PopoverV2Align } from './src/popover-v2';
+export { AnimatedNumberV2Component } from './src/animated-number-v2';
+export { MeterPillV2Component } from './src/meter-pill-v2';
+export type { MeterPillV2Tone } from './src/meter-pill-v2';
+export { StickyBarV2Component } from './src/sticky-bar-v2';
+export { CalloutV2Component } from './src/callout-v2';
+export type { CalloutV2Tone, CalloutV2Icon } from './src/callout-v2';
+export { AccordionV2Component } from './src/accordion-v2';
+export type { AccordionV2Tone } from './src/accordion-v2';
+export { LinkV2Component } from './src/link-v2';
+export { PromptLinkV2Component } from './src/prompt-link-v2';
+export { SummaryListV2Component } from './src/summary-list-v2';
+export type { SummaryListV2Row } from './src/summary-list-v2';
+export { SheetBarV2Component } from './src/sheet-bar-v2';
+export { ProgressSegmentsV2Component } from './src/progress-segments-v2';
+export { SliderV2Component } from './src/slider-v2';
+export { ComparisonMeterV2Component } from './src/comparison-meter-v2';
+export type { ComparisonMeterV2Row } from './src/comparison-meter-v2';
+export { OfferCardV2Component } from './src/offer-card-v2';
+export * from './src/patterns';

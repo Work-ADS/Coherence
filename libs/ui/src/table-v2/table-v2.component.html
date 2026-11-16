@@ -4,7 +4,12 @@
   overflow ⋯ menu renders position:fixed so it escapes the horizontal-scroll
   region; only one is open at a time.
 -->
-<div class="afi-table-v2__scroll" [class.afi-table-v2__scroll--loading]="state() === 'loading'">
+<div
+  class="afi-table-v2__scroll"
+  [class.afi-table-v2__scroll--loading]="state() === 'loading'"
+  [class.afi-table-v2__scroll--subtle]="outline() === 'subtle'"
+  [class.afi-table-v2__scroll--raised]="outline() === 'raised'"
+>
   <table [class]="tableClasses()" [attr.aria-label]="ariaLabel()">
     <thead>
       <tr class="afi-table-v2__head-row">

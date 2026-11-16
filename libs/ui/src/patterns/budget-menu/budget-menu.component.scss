@@ -1,0 +1,148 @@
+// afi-budget-menu — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → BudgetMenu (bundle.css, v90).
+// The panel is an `afi-menu-v2`; rows are `afi-menu-item-v2` (the inner button
+// carries `.afi-menu-item-v2`, so the row chrome targets that).
+
+.afi-budget-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.afi-budget-menu__chevron {
+  transition: transform var(--motion-duration-spring) var(--motion-easing-spring);
+}
+
+.afi-budget-menu [aria-expanded='true'] .afi-budget-menu__chevron {
+  transform: rotate(180deg);
+}
+
+afi-menu-v2.afi-budget-menu__panel {
+  position: absolute;
+  z-index: 40;
+  inset-block-end: calc(100% + var(--dimension-3-5));
+  inline-size: calc(var(--dimension-84) + var(--dimension-1));
+  max-inline-size: calc(100vw - var(--dimension-8));
+  padding: var(--dimension-3);
+  gap: var(--dimension-2);
+  text-align: start;
+  transform-origin: 75% 100%;
+}
+
+.afi-budget-menu__panel--end {
+  inset-inline-end: 0;
+  transform-origin: 75% 100%;
+}
+
+.afi-budget-menu__panel--start {
+  inset-inline-start: 0;
+  transform-origin: 25% 100%;
+}
+
+.afi-budget-menu__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--type-body-small-size);
+  color: var(--content-primary);
+}
+
+.afi-budget-menu__item {
+  display: block;
+
+  // Two classes + the host: outranks the item's own encapsulated rule.
+  .afi-menu-item-v2.afi-menu-item-v2 {
+    block-size: auto;
+    inline-size: 100%;
+    align-items: flex-start;
+    padding: var(--dimension-2-5) var(--dimension-3);
+    border: var(--stroke-default) solid var(--borders-default);
+    border-radius: var(--radius-lg);
+
+    &:is(:hover, :focus-visible) {
+      border-color: var(--borders-strong);
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0-5);
+    }
+  }
+}
+
+.afi-budget-menu__item-text {
+  display: grid;
+  gap: var(--dimension-0-5);
+  min-inline-size: 0;
+  white-space: normal;
+
+  b {
+    font-weight: 600;
+    color: var(--content-primary);
+  }
+
+  span {
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line-height);
+    color: var(--content-secondary);
+  }
+}
+
+@keyframes afi-budget-menu-in {
+  from {
+    opacity: 0;
+    filter: blur(var(--dimension-1-5));
+    transform: translateY(var(--dimension-4-5)) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes afi-budget-menu-opt {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dimension-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  afi-menu-v2.afi-budget-menu__panel:not([data-state='closing']) {
+    animation: afi-budget-menu-in var(--motion-duration-spring) var(--motion-easing-spring) both;
+  }
+
+  .afi-budget-menu__panel .afi-budget-menu__item {
+    animation: afi-budget-menu-opt var(--motion-duration-base) var(--motion-easing-standard) both;
+
+    &:nth-of-type(1) {
+      animation-delay: 90ms;
+    }
+
+    &:nth-of-type(2) {
+      animation-delay: 150ms;
+    }
+
+    &:nth-of-type(n + 3) {
+      animation-delay: 210ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .afi-budget-menu__item .afi-menu-item-v2.afi-menu-item-v2 {
+    transition:
+      border-color var(--motion-duration-base) var(--motion-easing-standard),
+      background-color var(--motion-duration-base) var(--motion-easing-standard),
+      transform var(--motion-duration-spring) var(--motion-easing-spring);
+
+    &:is(:hover, :focus-visible) {
+      transform: translateY(calc(-1 * var(--dimension-0-75))) scale(1.015);
+    }
+  }
+}

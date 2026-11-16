@@ -1,0 +1,162 @@
+// afi-popover-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → Popover (Dialog surface, anchored; bottom
+// sheet on phones). The DS class prefix `afi-popover` is `afi-popover-v2` here.
+
+:host {
+  position: relative;
+  display: inline-flex;
+}
+
+.afi-popover-v2__root {
+  display: contents;
+}
+
+.afi-popover-v2__trigger {
+  display: inline-flex;
+}
+
+.afi-popover-v2 {
+  &__panel {
+    position: absolute;
+    inset-block-start: calc(100% + var(--dimension-2));
+    z-index: var(--z-overlay);
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-3);
+    box-sizing: border-box;
+    inline-size: min(var(--dimension-90), calc(100vw - var(--dimension-8)));
+    padding: var(--dimension-4);
+    background: var(--background-surface);
+    color: var(--content-primary);
+    border: var(--stroke-default) solid var(--borders-default);
+    border-radius: var(--radius-surface);
+    box-shadow: var(--elevation-3);
+    text-align: start;
+    outline: none;
+    transform-origin: var(--dimension-6) 0;
+
+    &--start {
+      inset-inline-start: 0;
+    }
+
+    &--end {
+      inset-inline-end: 0;
+      transform-origin: calc(100% - var(--dimension-6)) 0;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--dimension-3);
+  }
+
+  &__title {
+    font-size: var(--type-body-default-size);
+    line-height: var(--type-body-default-line-height);
+    font-weight: 600;
+  }
+
+  &__close {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--height-component-sm);
+    block-size: var(--height-component-sm);
+    margin: calc(var(--dimension-1-5) * -1) calc(var(--dimension-1-5) * -1) 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--content-secondary);
+    cursor: pointer;
+
+    svg {
+      inline-size: var(--dimension-4);
+      block-size: var(--dimension-4);
+    }
+
+    &:hover {
+      background: var(--control-background-hover);
+      color: var(--content-primary);
+    }
+
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0-5);
+    }
+  }
+
+  &__description {
+    margin: 0;
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    color: var(--content-secondary);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-3);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--dimension-2);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+@keyframes afi-popover-v2-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--dimension-2-5))) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes afi-popover-v2-sheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 561px) {
+  .afi-popover-v2__panel {
+    animation: afi-popover-v2-in var(--motion-reveal-duration-heavy) var(--motion-easing-spring) both;
+  }
+}
+
+// Phones: the panel becomes a bottom sheet.
+@media (max-width: 560px) {
+  .afi-popover-v2__panel {
+    position: fixed;
+    inset: auto 0 0 0;
+    inline-size: 100% !important;
+    padding: var(--dimension-6) var(--dimension-6) calc(var(--dimension-6) + env(safe-area-inset-bottom, calc(var(--dimension-1) * 0)));
+    border: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: var(--elevation-4);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .afi-popover-v2__panel {
+      animation: afi-popover-v2-sheet var(--motion-duration-slow) var(--motion-easing-enter) both;
+    }
+  }
+}

@@ -5,6 +5,15 @@
   is always present. Dividers are decorative (aria-hidden). The header action
   and footer buttons are projected — the card supplies only the layout.
 -->
+@if (choice()) {
+  <ng-content select="[slot=choice-control]" />
+  <span class="afi-card-v2__choice-text">
+    <span class="afi-card-v2__choice-title">{{ choiceTitle() }}</span>
+    @if (choiceHelp()) {
+      <span class="afi-card-v2__choice-help">{{ choiceHelp() }}</span>
+    }
+  </span>
+} @else {
 @if (showHeader()) {
   <div class="afi-card-v2__header">
     <div class="afi-card-v2__header-content">
@@ -35,4 +44,5 @@
       <ng-content select="[slot=footer]" />
     </div>
   </div>
+}
 }

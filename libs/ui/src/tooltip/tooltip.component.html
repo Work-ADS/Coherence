@@ -8,7 +8,11 @@
   (focusout)="onLeave()"
   (click)="onClick()"
 >
-  <ng-content />
+  @if (term()) {
+    <button type="button" class="tooltip__term">{{ term() }}</button>
+  } @else {
+    <ng-content />
+  }
   @if (!disabled()) {
     <!-- Always in the DOM so aria-describedby resolves; hidden until shown, then
          portalled by FloatingPanel so no scroll container can clip or widen. -->

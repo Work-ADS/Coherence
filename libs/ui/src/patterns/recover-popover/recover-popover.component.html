@@ -1,0 +1,15 @@
+<afi-popover-v2 class="afi-recover" [open]="open()" (openChange)="setOpen($event)" align="start" width="min(var(--dimension-90), calc(100vw - var(--dimension-8)))">
+  <afi-button-v2 slot="trigger" variant="secondary" [size]="size()">{{ triggerLabel() }}</afi-button-v2>
+  <div (keydown)="onKey($event)">
+    <afi-input-v2
+      [label]="label()"
+      [value]="code()"
+      [placeholder]="placeholder()"
+      [error]="error() || null"
+      [hint]="error() ? null : help()"
+      autocomplete="off"
+      (valueChange)="setCode($event)"
+    />
+  </div>
+  <afi-button-v2 slot="footer" [fullWidth]="true" [loading]="busy()" (clicked)="go()">{{ submitLabel() }}</afi-button-v2>
+</afi-popover-v2>

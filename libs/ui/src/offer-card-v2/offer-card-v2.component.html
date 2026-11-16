@@ -1,0 +1,14 @@
+<section class="afi-offer-card-v2" [attr.aria-label]="band()">
+  @if (band()) {
+    <div class="afi-offer-card-v2__band">{{ band() }}</div>
+  }
+  @if (intro()) {
+    <p class="afi-offer-card-v2__intro">{{ intro() }}</p>
+  }
+  <div class="afi-offer-card-v2__body">
+    @if (title()) {
+      <h4 class="afi-offer-card-v2__title">{{ title() }}</h4>
+    }
+    <ng-content />
+  </div>
+</section>

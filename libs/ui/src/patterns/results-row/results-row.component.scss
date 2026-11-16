@@ -1,0 +1,26 @@
+// afi-results-row — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → ResultsRow (bundle.css, v90).
+// The DS wraps each child in a div; here each projected host is that cell.
+
+.afi-results-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--dimension-4);
+  align-items: stretch;
+}
+
+.afi-results-row > * {
+  min-width: 0;
+  display: flex;
+}
+
+.afi-results-row > * > * {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .afi-results-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

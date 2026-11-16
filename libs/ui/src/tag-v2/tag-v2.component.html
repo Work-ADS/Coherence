@@ -1,4 +1,11 @@
 <span [class]="classes()">
   <ng-content select="[slot=iconStart]" />
+  @if (level() > 0) {
+    <span class="afi-tag-v2__level" aria-hidden="true">
+      @for (bar of bars; track bar) {
+        <span class="afi-tag-v2__bar" [class.afi-tag-v2__bar--on]="bar <= level()"></span>
+      }
+    </span>
+  }
   <span class="afi-tag-v2__label">{{ label() }}</span>
 </span>

@@ -34,6 +34,14 @@
   --button-destructive-background: var(--color-error-700);
   --button-destructive-background-hover: var(--color-error-500);
 
+  // ── Ghost tint (Afi navy 8 % hover, 14 % pressed) ──────────────────────────
+  --button-ghost-hover: color-mix(in srgb, var(--color-afi-navy-700) 8%, transparent);
+  --button-ghost-active: color-mix(in srgb, var(--color-afi-navy-700) 14%, transparent);
+
+  // ── Shine: one light sweep (btn-v2--shine) ─────────────────────────────────
+  --button-shine: #ffffff40;
+  --button-shine-duration: 1100ms;
+
   // ── XS type override ────────────────────────────────────────────────────────
   // Figma binds button text at 12/16 for XS (13/18 for SM–LG via --type-button-*).
   --button-font-size-xs: var(--dimension-3);

@@ -1,0 +1,143 @@
+// afi-landing-hero — pattern (foundations-modern tokens only).
+// Source: Afi Apps Design System → Patterns → LandingHero (bundle.css, v90).
+
+.afi-landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--dimension-16);
+  max-width: calc(var(--dimension-285) - var(--dimension-5));
+  margin-inline: auto;
+  padding: var(--dimension-14) var(--dimension-8) var(--dimension-16);
+  box-sizing: border-box;
+}
+
+.afi-landing-hero__eyebrow {
+  display: inline-flex;
+  margin: 0 0 var(--dimension-4);
+}
+
+.afi-landing-hero__title {
+  margin: 0;
+  font: 600 clamp(calc(var(--dimension-8) - var(--dimension-0-5)), 3.2vw, var(--type-display-size)) / 1.15 var(--font-family-primary);
+  letter-spacing: var(--font-letter-spacing-figure, -0.03em);
+  color: var(--content-primary);
+  text-wrap: balance;
+}
+
+.afi-landing-hero__lead {
+  margin: var(--dimension-3) 0 0;
+  max-width: var(--dimension-130);
+  font-size: var(--type-body-large-size);
+  line-height: var(--type-body-large-line-height);
+  color: var(--content-secondary);
+}
+
+// The steps as a vertical timeline.
+.afi-landing-hero__steps {
+  list-style: none;
+  margin: var(--dimension-8) 0 0;
+  padding: 0;
+
+  li {
+    position: relative;
+    display: flex;
+    gap: var(--dimension-4);
+    padding-bottom: var(--dimension-5);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 15.5px;
+      top: var(--dimension-8);
+      bottom: 0;
+      width: var(--dimension-0-25);
+      background: var(--borders-default);
+    }
+
+    &.is-current .afi-landing-hero__num {
+      border-color: transparent;
+      background: var(--brand-background-default);
+      color: var(--content-inverse);
+    }
+  }
+}
+
+.afi-landing-hero__num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--dimension-8);
+  height: var(--dimension-8);
+  border-radius: var(--radius-full);
+  border: var(--stroke-default) solid var(--borders-default);
+  background: var(--background-surface);
+  color: var(--content-secondary);
+  font-size: var(--dimension-3-5);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.afi-landing-hero__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-1);
+  padding-top: var(--dimension-1-5);
+}
+
+.afi-landing-hero__step-title {
+  font-size: var(--type-body-large-size);
+  line-height: var(--type-body-large-line-height);
+  font-weight: 600;
+  color: var(--content-primary);
+}
+
+.afi-landing-hero__step-text {
+  font-size: var(--type-body-default-size);
+  line-height: var(--type-body-default-line-height);
+  color: var(--content-secondary);
+}
+
+.afi-landing-hero__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dimension-4);
+}
+
+.afi-landing-hero__question {
+  margin: 0;
+  font-size: var(--type-body-default-size);
+  line-height: var(--type-body-default-line-height);
+  font-weight: 600;
+  color: var(--content-primary);
+}
+
+.afi-landing-hero__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dimension-4);
+}
+
+.afi-landing-hero__choices .afi-prompt-link-v2 {
+  margin-top: var(--dimension-1);
+}
+
+@media (max-width: 899px) {
+  .afi-landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dimension-10);
+    padding: var(--dimension-10) var(--dimension-6) var(--dimension-14);
+  }
+}
+
+@media (max-width: 480px) {
+  .afi-landing-hero {
+    padding: var(--dimension-8) var(--dimension-6) var(--dimension-12);
+  }
+}

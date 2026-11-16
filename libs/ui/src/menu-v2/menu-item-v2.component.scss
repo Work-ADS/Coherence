@@ -20,7 +20,7 @@
   flex-shrink: 0;
   padding-inline: var(--dimension-2);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control, var(--radius-md));
   background: transparent;
   color: var(--content-primary);
   font-family: var(--font-family-primary);

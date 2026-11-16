@@ -1,0 +1,199 @@
+// afi-meter-card-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → MeterCard.
+@use '../styles/metric-card-v2' as *;
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.afi-meter-card-v2 {
+  @include metric-card-v2;
+  block-size: 100%;
+
+  // Header: controls sit right after the title; the title keeps its own width.
+  &__top {
+    column-gap: var(--dimension-1);
+  }
+  &__title {
+    flex: 0 1 auto;
+  }
+  &__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dimension-0-5);
+    flex: none;
+    margin-inline-start: 0;
+  }
+
+  &__figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--dimension-3);
+    row-gap: var(--dimension-1);
+  }
+  &__delta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--dimension-1-5);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+  }
+  &__delta-value {
+    flex: none;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+
+    &--good { color: var(--success-foreground); }
+    &--bad { color: var(--error-foreground); }
+  }
+  &__delta-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--content-secondary);
+  }
+
+  &__meter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dimension-1-5);
+    margin-block-start: auto;
+  }
+  &__max {
+    align-self: flex-end;
+    font-size: var(--type-label-size);
+    line-height: var(--type-label-line-height);
+    font-weight: var(--font-weight-regular);
+    font-variant-numeric: tabular-nums;
+    color: var(--content-tertiary);
+  }
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--dimension-1-5);
+    block-size: var(--dimension-7);
+  }
+  &__fill {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: none;
+    box-sizing: border-box;
+    block-size: 100%;
+    min-inline-size: var(--dimension-2);
+    padding-inline: var(--dimension-2-5);
+    border-radius: var(--radius-lg);
+    background: var(--chart-primary-primary);
+    transition: inline-size var(--motion-duration-move) var(--motion-easing-move);
+  }
+  &__fill-label {
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--content-inverse);
+    white-space: nowrap;
+  }
+  &__marker {
+    position: relative;
+    flex: none;
+    inline-size: var(--stroke-strong);
+    block-size: calc(100% + var(--dimension-2));
+    border-radius: var(--radius-full);
+    background: var(--content-primary);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 50%;
+      inline-size: var(--dimension-1-5);
+      block-size: var(--dimension-1-5);
+      border-radius: var(--radius-full);
+      background: var(--content-primary);
+      transform: translate(-50%, -50%);
+    }
+  }
+  &__track {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    block-size: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--borders-default) 0 var(--stroke-strong),
+      transparent var(--stroke-strong) var(--dimension-2)
+    );
+
+    &--counted {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      background: none;
+    }
+  }
+  &__tick {
+    flex: none;
+    inline-size: var(--stroke-strong);
+    background: var(--borders-default);
+  }
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dimension-2);
+    inline-size: 100%;
+    box-sizing: border-box;
+    min-block-size: var(--height-component-lg);
+    padding-block: var(--dimension-2);
+    padding-inline: var(--dimension-4) var(--dimension-3);
+    border: none;
+    border-radius: var(--radius-xl);
+    background: var(--control-background-default);
+    font-family: var(--font-family-primary);
+    font-size: var(--type-body-default-size);
+    line-height: var(--type-body-default-line-height);
+    color: var(--content-primary);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+    &:hover { background: var(--control-background-hover); }
+    &:active { background: var(--control-background-active); }
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0);
+    }
+
+    &--static {
+      padding-inline-end: var(--dimension-4);
+      cursor: default;
+
+      &:hover,
+      &:active { background: var(--control-background-default); }
+    }
+  }
+  &__summary-text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  &__chevron {
+    flex: none;
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    color: var(--content-secondary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-meter-card-v2__fill,
+  .afi-meter-card-v2__summary {
+    transition: none;
+  }
+}

@@ -15,6 +15,10 @@
     @if (gradeTitle()) {
       <span class="afi-resumen-hero__grade-title">{{ gradeTitle() }}</span>
     }
-    <ng-content select="[slot=grade]" />
+    @if (from() && to()) {
+      <afi-energy-scale-v2 [from]="from()!" [to]="to()!" [fill]="true" [inverse]="true" [still]="true" />
+    } @else {
+      <ng-content select="[slot=grade]" />
+    }
   </div>
 </afi-card-v2>

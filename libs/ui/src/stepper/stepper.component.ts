@@ -1,11 +1,19 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
+  ElementRef,
+  inject,
+  Injector,
   input,
   output,
+  untracked,
 } from '@angular/core';
+
+import { stepperAdvance } from './stepper-advance';
 
 import type {
   StepperItem,
@@ -43,6 +51,11 @@ import type {
  * steps are buttons (when interactive); `current` and `todo` are plain text.
  * Keys must be unique within `steps`. Reduced motion collapses transitions per
  * `docs/rules/component-skill.md` §11.
+ *
+ * Motion: when `current` goes up, `stepperAdvance` plays (DS `stepperAdvance`): the
+ * connector fills, the number of the step just finished blurs into its check on the
+ * spring, and the new current marker blurs in with a glow ring. Web Animations on the
+ * live styles; nothing under `prefers-reduced-motion`.
  */
 @Component({
   selector: 'afi-stepper',
@@ -76,6 +89,10 @@ export class StepperComponent {
 
   readonly stepClicked = output<{ key: string; index: number }>();
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private previous: number | null = null;
+
   readonly rootClasses = computed(
     () =>
       `afi-stepper afi-stepper--${this.orientation()} afi-stepper--${this.layout()}` +
@@ -88,6 +105,21 @@ export class StepperComponent {
     if (zero !== null) return zero + 1;
     return this.current() ?? 0;
   });
+
+  constructor() {
+    effect(() => {
+      const now = this.currentOneBased();
+      untracked(() => {
+        const prev = this.previous;
+        this.previous = now;
+        if (prev === null || now <= prev) return;
+        afterNextRender(
+          () => stepperAdvance(this.host.nativeElement.querySelector<HTMLElement>('.afi-stepper'), prev, now),
+          { injector: this.injector },
+        );
+      });
+    });
+  }
 
   /** Per-item state. `index` is 1-based to match the user-facing labels. */
   stateFor(index: number, step?: StepperItem): StepperState {

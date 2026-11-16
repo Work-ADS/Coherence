@@ -1,0 +1,33 @@
+<ng-template #body>
+  <span class="afi-media-card-v2__head">
+    <span class="afi-media-card-v2__title" [id]="ids.t">{{ title() }}</span>
+    @if (subtitle()) {
+      <span class="afi-media-card-v2__subtitle" [id]="ids.s">{{ subtitle() }}</span>
+    }
+  </span>
+  <span class="afi-media-card-v2__media" aria-hidden="true"><ng-content select="[slot=media]" /></span>
+  <span class="afi-media-card-v2__foot">
+    @if (caption()) {
+      <span class="afi-media-card-v2__caption" [id]="ids.c">{{ caption() }}</span>
+    }
+    @if (action()) {
+      <span class="afi-media-card-v2__pill" [class.afi-media-card-v2__pill--ghost]="actionStyle() === 'ghost'" [id]="ids.a">
+        <span>{{ action() }}
+          @if (actionStyle() === 'ghost') {
+            <svg class="afi-media-card-v2__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          }
+        </span>
+      </span>
+    }
+  </span>
+</ng-template>
+
+@if (tag() === 'a') {
+  <a [class]="classes()" [attr.href]="href()" [attr.aria-labelledby]="labelledBy()" [attr.aria-describedby]="describedBy()" (click)="clicked.emit({ event: $event })">
+    <ng-container *ngTemplateOutlet="body" />
+  </a>
+} @else {
+  <button type="button" [class]="classes()" [attr.aria-labelledby]="labelledBy()" [attr.aria-describedby]="describedBy()" (click)="clicked.emit({ event: $event })">
+    <ng-container *ngTemplateOutlet="body" />
+  </button>
+}

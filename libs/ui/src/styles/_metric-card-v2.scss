@@ -1,0 +1,101 @@
+// Shared surface for MeterCard / TrendCard / KpiTrendCard (Afi Apps DS: the
+// `.afi-card.afi-*-card` family). Include INSIDE the card's own block selector:
+// `.afi-meter-card-v2 { @include metric-card-v2; }`. Size container: the
+// figure scales with the card width, so place the card in a block or grid cell.
+@mixin metric-card-v2 {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: var(--dimension-6);
+  padding: var(--dimension-6);
+  min-inline-size: 0;
+  border: var(--stroke-hairline) solid var(--borders-default);
+  border-radius: var(--radius-xl);
+  background: var(--background-surface);
+  color: var(--content-primary);
+  font-family: var(--font-family-primary);
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--dimension-2);
+    row-gap: var(--dimension-2);
+    min-block-size: var(--height-component-sm);
+  }
+
+  &__title {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--type-body-large-size);
+    line-height: var(--type-body-large-line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--content-primary);
+  }
+
+  &__value {
+    display: inline-flex;
+    align-items: baseline;
+    max-inline-size: 100%;
+    font-size: clamp(var(--type-h1-size), 13cqi, var(--dimension-11));
+    line-height: 1.05;
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--font-letter-spacing-figure);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--content-primary);
+  }
+
+  &__unit {
+    margin-inline-start: 0.2em;
+    font-size: 0.4em;
+    font-weight: var(--font-weight-regular);
+    letter-spacing: 0;
+    color: var(--content-secondary);
+  }
+
+  // Quiet period pill (TrendCard / KpiTrendCard); a button when interactive.
+  &__period {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--dimension-1);
+    flex: none;
+    block-size: var(--height-component-xs);
+    padding-inline: var(--dimension-2-5);
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--control-background-default);
+    font-family: var(--font-family-primary);
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--content-secondary);
+    white-space: nowrap;
+  }
+  button#{&}__period {
+    cursor: pointer;
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+    &:hover {
+      background: var(--control-background-hover);
+    }
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: var(--dimension-0);
+    }
+  }
+
+  &__sr {
+    position: absolute;
+    inline-size: var(--dimension-0-25);
+    block-size: var(--dimension-0-25);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

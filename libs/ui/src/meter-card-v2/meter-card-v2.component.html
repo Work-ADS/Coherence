@@ -1,0 +1,60 @@
+<div class="afi-meter-card-v2">
+  <div class="afi-meter-card-v2__top">
+    <span class="afi-meter-card-v2__title" [attr.title]="title()">{{ title() }}</span>
+    @if (info() || menu()) {
+      <span class="afi-meter-card-v2__actions">
+        @if (info()) {
+          <afi-icon-button-v2 variant="ghost" size="sm" [ariaLabel]="info()!" (clicked)="infoClicked.emit()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+          </afi-icon-button-v2>
+        }
+        @if (menu()) {
+          <afi-icon-button-v2 variant="ghost" size="sm" [ariaLabel]="menuLabel()" (clicked)="menuClicked.emit()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+          </afi-icon-button-v2>
+        }
+      </span>
+    }
+  </div>
+  <div class="afi-meter-card-v2__figure">
+    <span class="afi-meter-card-v2__value">{{ value() }}@if (unit()) {<span class="afi-meter-card-v2__unit">{{ unit() }}</span>}</span>
+    @if (delta() || deltaLabel()) {
+      <span class="afi-meter-card-v2__delta">
+        @if (delta()) {
+          <span class="afi-meter-card-v2__delta-value" [class.afi-meter-card-v2__delta-value--good]="deltaTone() === 'good'" [class.afi-meter-card-v2__delta-value--bad]="deltaTone() === 'bad'">{{ delta() }}</span>
+        }
+        @if (deltaLabel()) {
+          <span class="afi-meter-card-v2__delta-label">{{ deltaLabel() }}</span>
+        }
+      </span>
+    }
+  </div>
+  <div class="afi-meter-card-v2__meter" role="meter" [attr.aria-label]="title()" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="p()" [attr.aria-valuetext]="pct()">
+    <span class="afi-meter-card-v2__max" aria-hidden="true">100 %</span>
+    <div class="afi-meter-card-v2__bar" aria-hidden="true">
+      <div class="afi-meter-card-v2__fill" [style.inline-size.%]="p()">
+        @if (p() >= 15) {
+          <span class="afi-meter-card-v2__fill-label">{{ pct() }}</span>
+        }
+      </div>
+      <span class="afi-meter-card-v2__marker"></span>
+      <div class="afi-meter-card-v2__track" [class.afi-meter-card-v2__track--counted]="ticks() !== null">
+        @for (i of tickList(); track i) {
+          <span class="afi-meter-card-v2__tick"></span>
+        }
+      </div>
+    </div>
+  </div>
+  @if (summary()) {
+    @if (summaryInteractive()) {
+      <button type="button" class="afi-meter-card-v2__summary" (click)="summaryClicked.emit()">
+        <span class="afi-meter-card-v2__summary-text">{{ summary() }}</span>
+        <svg class="afi-meter-card-v2__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </button>
+    } @else {
+      <div class="afi-meter-card-v2__summary afi-meter-card-v2__summary--static">
+        <span class="afi-meter-card-v2__summary-text">{{ summary() }}</span>
+      </div>
+    }
+  }
+</div>

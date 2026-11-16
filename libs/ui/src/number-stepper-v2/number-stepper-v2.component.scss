@@ -1,0 +1,185 @@
+// afi-number-stepper-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → NumberStepper (`afi-numstep`): the Input field
+// look plus a stacked up/down chevron column the height of the input.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-field-label);
+  font-family: var(--font-family-primary);
+}
+
+.afi-number-stepper-v2__label {
+  font-size: var(--type-field-label-size);
+  font-weight: var(--type-field-label-weight);
+  line-height: var(--type-field-label-line-height);
+  color: var(--content-primary);
+}
+.afi-number-stepper-v2__required {
+  color: var(--error-foreground);
+}
+
+.afi-number-stepper-v2 {
+  display: flex;
+  align-items: stretch;
+  gap: var(--dimension-2);
+
+  > .afi-number-stepper-v2__field {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    inline-size: auto;
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-control-sm);
+    block-size: var(--height-component-lg);
+    padding-inline: var(--pad-control-lg);
+    border: var(--stroke-default) solid var(--borders-control);
+    border-radius: var(--radius-lg);
+    background: var(--background-surface);
+    color: var(--content-primary);
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      background-color var(--motion-duration-fast) var(--motion-easing-standard);
+
+    &:hover:not(&--disabled):not(&--readonly):not(&--error) {
+      background: var(--background-hover);
+      border-color: var(--borders-control-hover);
+    }
+    &:focus-within:not(&--disabled):not(&--error) {
+      border-color: var(--borders-focus);
+      box-shadow: inset 0 0 0 var(--stroke-focus) var(--borders-focus);
+    }
+    &--error {
+      background: var(--error-background);
+      border-color: var(--error-border);
+
+      &:focus-within {
+        box-shadow: inset 0 0 0 var(--stroke-focus) var(--error-border);
+      }
+    }
+    &--disabled {
+      background: var(--disabled-background);
+      border-color: var(--borders-disabled);
+      cursor: not-allowed;
+    }
+    &--readonly {
+      cursor: default;
+    }
+  }
+
+  &__control {
+    flex: 1 0 0;
+    min-inline-size: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--dimension-3-25);
+    font-weight: var(--type-body-small-weight);
+    line-height: var(--dimension-4-5);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+
+    &:focus-visible { outline: none; }
+    &:disabled {
+      color: var(--content-disabled);
+      cursor: not-allowed;
+    }
+  }
+  &__affix {
+    flex-shrink: 0;
+    color: var(--content-secondary);
+    font-size: var(--type-body-small-size);
+    font-weight: var(--type-body-small-weight);
+    line-height: var(--type-body-small-line-height);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  // The chevron column: one hairline divider between the buttons.
+  &__spin {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    inline-size: var(--dimension-9);
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 0 var(--stroke-default) var(--borders-control);
+    background: var(--background-surface);
+  }
+  &__btn {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-block-size: 0;
+    margin: 0;
+    padding: var(--dimension-0);
+    border: 0;
+    background: transparent;
+    color: var(--content-secondary);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition:
+      background-color var(--motion-duration-base) var(--motion-easing-standard),
+      color var(--motion-duration-base) var(--motion-easing-standard);
+
+    + .afi-number-stepper-v2__btn {
+      border-block-start: var(--stroke-default) solid var(--borders-control);
+    }
+    > svg {
+      display: block;
+      inline-size: var(--icon-xs);
+      block-size: var(--icon-xs);
+    }
+    &:hover:not(:disabled) {
+      background: var(--background-hover);
+      color: var(--content-primary);
+    }
+    &:active:not(:disabled) {
+      background: var(--background-active);
+      color: var(--content-primary);
+    }
+    &:focus-visible {
+      outline: var(--stroke-focus) solid var(--borders-focus);
+      outline-offset: calc(-1 * var(--stroke-focus));
+    }
+    &:disabled {
+      color: var(--content-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  &--disabled &__spin {
+    background: var(--disabled-background);
+    box-shadow: inset 0 0 0 var(--stroke-default) var(--borders-disabled);
+  }
+  &--disabled &__btn + &__btn {
+    border-block-start-color: var(--borders-disabled);
+  }
+}
+
+.afi-number-stepper-v2__help {
+  margin: 0;
+  font-size: var(--type-help-size);
+  font-weight: var(--type-help-weight);
+  line-height: var(--type-help-line-height);
+  color: var(--content-secondary);
+
+  &--error {
+    color: var(--error-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afi-number-stepper-v2__btn,
+  .afi-number-stepper-v2__field {
+    transition: none;
+  }
+}

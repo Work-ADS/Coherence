@@ -1,0 +1,68 @@
+// afi-copy-code-v2 — identity v2 (foundations-modern tokens only).
+// Source: Afi Apps Design System → CopyCode. Unencapsulated: it styles the
+// inner Button v2 label and icon that the copy swap animates.
+
+.afi-copy-code-v2 {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--dimension-1) var(--dimension-2);
+  white-space: nowrap;
+  font-family: var(--font-family-primary);
+  font-size: var(--type-body-small-size);
+  color: var(--content-secondary);
+
+  &__value {
+    font-family: var(--font-family-mono);
+    font-weight: var(--font-weight-semibold);
+    color: var(--content-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // The button keeps its width so "Copiado" never makes the row jump.
+  &__btn {
+    flex: none;
+    min-inline-size: var(--dimension-24);
+    text-align: center;
+
+    .btn-v2 {
+      inline-size: 100%;
+      block-size: var(--height-component-sm);
+      white-space: nowrap;
+    }
+    .btn-v2__label {
+      white-space: nowrap;
+    }
+  }
+  &__icon {
+    display: inline-flex;
+
+    svg {
+      display: block;
+      inline-size: var(--icon-sm);
+      block-size: var(--icon-sm);
+    }
+  }
+
+  // Visually hidden live region.
+  &__status {
+    position: absolute;
+    inline-size: var(--dimension-0-25);
+    block-size: var(--dimension-0-25);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .afi-copy-code-v2__btn {
+    min-inline-size: 0;
+  }
+}
+@media (max-width: 360px) {
+  .afi-copy-code-v2 {
+    gap: var(--dimension-1);
+  }
+}

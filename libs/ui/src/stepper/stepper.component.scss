@@ -79,9 +79,9 @@
     font: var(--type-body-md-600);
     font-variant-numeric: tabular-nums;
     transition:
-      background-color var(--duration-base) var(--easing-standard),
-      color var(--duration-base) var(--easing-standard),
-      border-color var(--duration-base) var(--easing-standard);
+      background-color var(--motion-duration-base) var(--motion-easing-standard),
+      color var(--motion-duration-base) var(--motion-easing-standard),
+      border-color var(--motion-duration-base) var(--motion-easing-standard);
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
@@ -115,7 +115,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    transition: color var(--duration-fast) var(--easing-standard);
+    transition: color var(--motion-duration-fast) var(--motion-easing-standard);
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
@@ -138,7 +138,7 @@
     height: var(--stepper-connector-width);
     min-width: var(--space-md);
     background: var(--border-subtle);
-    transition: background-color var(--duration-fast) var(--easing-standard);
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;

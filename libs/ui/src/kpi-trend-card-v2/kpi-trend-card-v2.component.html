@@ -1,0 +1,63 @@
+<div class="afi-kpi-trend-card-v2" [class.afi-kpi-trend-card-v2--good]="tone() === 'good'" [class.afi-kpi-trend-card-v2--bad]="tone() === 'bad'" [class.afi-kpi-trend-card-v2--chart]="n() > 0">
+  @if (n() > 0) {
+    <div class="afi-kpi-trend-card-v2__chart" role="img" [attr.aria-label]="aria()">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient [attr.id]="gid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" class="afi-kpi-trend-card-v2__stop afi-kpi-trend-card-v2__stop--top" />
+            <stop offset="100%" class="afi-kpi-trend-card-v2__stop afi-kpi-trend-card-v2__stop--bottom" />
+          </linearGradient>
+        </defs>
+        <path [attr.d]="area()" [attr.fill]="'url(#' + gid + ')'" />
+        <path class="afi-kpi-trend-card-v2__line" [attr.d]="line()" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="afi-kpi-trend-card-v2__guide" [style.inset-inline-start.%]="atX()" [style.inset-block-start.%]="atY()" aria-hidden="true"></span>
+      <span class="afi-kpi-trend-card-v2__point" [style.inset-inline-start.%]="atX()" [style.inset-block-start.%]="atY()" aria-hidden="true"></span>
+      @if (point(); as p) {
+        @if (p.label || p.date) {
+          <span class="afi-kpi-trend-card-v2__tip" [style.inset-inline-start.%]="atX()" [style.inset-block-start.%]="atY()" aria-hidden="true">
+            @if (p.label) { <strong>{{ p.label }}</strong> }
+            @if (p.date) { <span>{{ p.date }}</span> }
+          </span>
+        }
+      }
+    </div>
+  }
+  <div class="afi-kpi-trend-card-v2__top">
+    <span class="afi-kpi-trend-card-v2__title" [attr.title]="title()">{{ title() }}</span>
+    @if (delta() || period()) {
+      <span class="afi-kpi-trend-card-v2__meta">
+        @if (delta()) {
+          <span class="afi-kpi-trend-card-v2__delta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              @if (dir() === 'down') { <path d="M7 7l10 10" /><path d="M17 8v9H8" /> } @else { <path d="M7 17 17 7" /><path d="M7 7h10v10" /> }
+            </svg>
+            {{ delta() }}
+          </span>
+        }
+        @if (period()) {
+          @if (periodInteractive()) {
+            <button type="button" class="afi-kpi-trend-card-v2__period" aria-haspopup="listbox" (click)="periodClicked.emit()">
+              <span>{{ period() }}</span>
+              <svg class="afi-kpi-trend-card-v2__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          } @else {
+            <span class="afi-kpi-trend-card-v2__period">{{ period() }}</span>
+          }
+        }
+      </span>
+    }
+  </div>
+  <div class="afi-kpi-trend-card-v2__figure">
+    <span class="afi-kpi-trend-card-v2__value">{{ value() }}@if (unit()) {<span class="afi-kpi-trend-card-v2__unit">{{ unit() }}</span>}</span>
+    @if (sub()) {
+      <span class="afi-kpi-trend-card-v2__sub">
+        @if (subParts(); as sp) {
+          <span class="afi-kpi-trend-card-v2__sub-figure">{{ sp.figure }}</span>{{ sp.rest }}
+        } @else {
+          {{ sub() }}
+        }
+      </span>
+    }
+  </div>
+</div>

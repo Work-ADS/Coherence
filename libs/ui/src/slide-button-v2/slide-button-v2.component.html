@@ -1,0 +1,13 @@
+<afi-button-v2
+  [class]="classes()"
+  [variant]="appearance() === 'outline' ? 'ghost' : 'primary'"
+  [size]="size()"
+  [loading]="loading()"
+  [disabled]="disabled()"
+  [fullWidth]="fullWidth()"
+  [ariaLabel]="ariaLabel()"
+  (clicked)="clicked.emit($event)"
+>
+  <span class="afi-slide-button-v2__fill" aria-hidden="true"></span>
+  <span class="afi-slide-button-v2__label"><ng-content /></span>
+</afi-button-v2>

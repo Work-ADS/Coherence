@@ -62,20 +62,31 @@ afi-accordion-v2 {
     transform: rotate(180deg);
   }
 
-  p {
+  // The projected content (plain text, <p>, <ul>) sits in one body so it is
+  // padded and typeset the same whatever the consumer passes in.
+  &__body {
     padding: 0 var(--dimension-4) var(--dimension-4);
-    margin: 0;
     color: var(--content-secondary);
     font-size: var(--type-body-small-size);
-  }
+    line-height: var(--type-body-small-line-height);
 
-  ul {
-    margin: 0;
-    padding: 0 var(--dimension-4) var(--dimension-4) calc(var(--dimension-4) * 2);
-    color: var(--content-secondary);
-    font-size: var(--type-body-small-size);
-    display: grid;
-    gap: var(--dimension-2);
+    p {
+      margin: 0;
+      padding: 0;
+    }
+
+    p + p,
+    p + ul,
+    ul + p {
+      margin-block-start: var(--dimension-2);
+    }
+
+    ul {
+      margin: 0;
+      padding: 0 0 0 var(--dimension-4);
+      display: grid;
+      gap: var(--dimension-2);
+    }
   }
 
   &--info {
@@ -84,8 +95,7 @@ afi-accordion-v2 {
     color: var(--info-foreground);
 
     .afi-accordion-v2__summary,
-    p,
-    ul {
+    .afi-accordion-v2__body {
       color: var(--info-foreground);
     }
 
